@@ -792,3 +792,17 @@ table.data td.r,table.data th.r{text-align:right}
 .talk-sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:8px;padding:16px 18px;background:var(--ice2);border-top:4px solid var(--line)}
 .talk-sum.ready{border-top-color:var(--t1)}
 .talk-sum p{margin:0}.talk-sum>div{flex:1 1 420px}
+
+/* Families: more tips */
+.fam-tips{border-top:1px solid var(--line);padding-top:28px;margin-bottom:24px}
+.fam-tips h2{font-size:28px;margin-bottom:4px}
+.tip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:900px){.tip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tip-grid{grid-template-columns:minmax(0,1fr)}}
+.tip-card{background:var(--paper);padding:16px 18px;border-top:4px solid var(--orange)}
+.tip-card h3{font-size:18px;margin:0 0 8px}
+.tip-card ul{margin:0;padding-left:19px}.tip-card li{margin-bottom:7px}
+.hand-h{font-size:18px;margin:26px 0 8px}
+.hand-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 24px}
+.hand{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.hand b{color:var(--blue)}

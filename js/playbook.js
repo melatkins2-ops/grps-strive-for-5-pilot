@@ -187,7 +187,7 @@
       worryT: 'Go, and tell us', worryP: 'Being at school helps worry get smaller, and staying home can make it grow. Tell the teacher or counselor; they can help your child feel ready.',
       stayT: 'Stay home today', stayP: 'Keep your child home and call the school to report the absence. If you\'re unsure or symptoms are serious, call your doctor or the school nurse.',
       mathH: 'Why every day counts', mathP: 'Missing just 2 days a month adds up to about 18 days in a school year. That\'s chronic absence, and it means missing important learning.', a: '2 days a month', b: '≈ 18 days a year', c: 'chronically absent',
-      tipsH: 'Tips that help', tipsP: 'Simple routines make mornings easier: lay out clothes the night before, keep a regular bedtime, and have a backup plan for getting to school.', k5: 'K–5 attendance tips', g612: '6–12 attendance tips',
+      tipsH: 'Tips that help', tipsP: 'Simple routines make mornings easier: lay out clothes the night before, keep a regular bedtime, and have a backup plan for getting to school. More tips by age are below.', k5: 'K–5 attendance tips', g612: '6–12 attendance tips',
       helpH: 'Need help?', helpP: 'If something makes it hard to get to school (a ride, housing, food, health or worries), tell your school. Your Family Support Specialist can help. You can also find free help nearby:', pu: 'Parent University', src: 'Based on the GRPS Attendance Playbook. This is general guidance, not medical advice.'
     },
     es: {
@@ -196,7 +196,7 @@
       worryT: 'Que vaya, y avísenos', worryP: 'Estar en la escuela ayuda a que la preocupación disminuya; quedarse en casa puede aumentarla. Hable con el maestro o el consejero escolar; ellos pueden ayudar a su hijo a sentirse preparado.',
       stayT: 'Quedarse en casa hoy', stayP: 'Deje a su hijo en casa y llame a la escuela para avisar de la ausencia. Si tiene dudas o los síntomas son graves, llame a su médico o a la enfermera escolar.',
       mathH: 'Por qué cada día cuenta', mathP: 'Faltar solo 2 días al mes suma unos 18 días en el año escolar. Eso es ausentismo crónico y significa perder aprendizaje importante.', a: '2 días al mes', b: '≈ 18 días al año', c: 'ausentismo crónico',
-      tipsH: 'Consejos que ayudan', tipsP: 'Las rutinas sencillas facilitan las mañanas: prepare la ropa la noche anterior, mantenga una hora fija para dormir y tenga un plan de respaldo para llegar a la escuela.', k5: 'Consejos K–5 (inglés)', g612: 'Consejos 6–12 (inglés)',
+      tipsH: 'Consejos que ayudan', tipsP: 'Las rutinas sencillas facilitan las mañanas: prepare la ropa la noche anterior, mantenga una hora fija para dormir y tenga un plan de respaldo para llegar a la escuela. Abajo hay más consejos por edad.', k5: 'Consejos K–5 (inglés)', g612: 'Consejos 6–12 (inglés)',
       helpH: '¿Necesita ayuda?', helpP: 'Si algo dificulta llegar a la escuela (transporte, vivienda, comida, salud o preocupaciones), dígale a la escuela. Su Especialista de Apoyo Familiar puede ayudar. También puede encontrar ayuda gratuita cerca:', pu: 'Parent University', src: 'Basado en el Manual de Asistencia de GRPS. Es orientación general, no consejo médico.'
     }
   };
@@ -365,6 +365,67 @@
     $$('[data-sym]', el).forEach((c) => c.addEventListener('change', upd));
   }
   let famLang = store.get('pb_lang', 'en');
+  /* Family tips adapted (reworded) from Attendance Works family handouts:
+     Preschool & Kindergarten, Elementary, Middle & Secondary, Anxiety and Health handouts. Ages: pk, el, ms. */
+  const FAM_AGES = { en: [['all', 'All ages'], ['pk', 'Preschool–K'], ['el', 'Elementary'], ['ms', 'Middle and high']], es: [['all', 'Todas las edades'], ['pk', 'Preescolar–K'], ['el', 'Primaria'], ['ms', 'Secundaria y preparatoria']] };
+  const FAM_TIPS = [
+    { en: 'Mornings and routines', es: 'Mañanas y rutinas', tips: [
+      ['Keep the same bedtime and wake-up time every school night.', 'Mantenga la misma hora de dormir y de levantarse todas las noches de escuela.', 'pk el ms'],
+      ['Lay out clothes and pack the backpack the night before.', 'Prepare la ropa y la mochila la noche anterior.', 'pk el'],
+      ['Count down to the first day of school together and make it something to look forward to.', 'Cuenten juntos los días que faltan para el primer día de clases y háganlo algo especial.', 'pk'],
+      ['Put phones and screens away at night so sleep comes first.', 'Guarden los teléfonos y pantallas en la noche para que el sueño sea lo primero.', 'ms'],
+      ['Help your teen keep a steady routine for homework and sleep.', 'Ayude a su adolescente a mantener una rutina fija para la tarea y el sueño.', 'ms']] },
+    { en: 'Getting to school', es: 'Cómo llegar a la escuela', tips: [
+      ['Have a backup plan for days when the usual ride falls through: a neighbor, a relative or another family.', 'Tenga un plan de respaldo para los días en que falle el transporte: un vecino, un familiar u otra familia.', 'pk el ms'],
+      ['Share on-time ideas with other parents, and take turns walking or driving.', 'Comparta ideas con otros padres para llegar a tiempo y túrnense para caminar o manejar.', 'pk el'],
+      ['If rides, housing, money or food get in the way, tell the school. Your Family Support Specialist can help.', 'Si el transporte, la vivienda, el dinero o la comida son un problema, avise a la escuela. Su Especialista de Apoyo Familiar puede ayudar.', 'pk el ms']] },
+    { en: 'Staying healthy', es: 'Salud', tips: [
+      ['Keep vaccinations up to date.', 'Mantenga las vacunas al día.', 'pk el ms'],
+      ['Book doctor and dentist visits, and long trips, for days when school is out.', 'Programe las citas médicas y dentales, y los viajes largos, para los días sin clases.', 'pk el ms'],
+      ['Not sure if your child is too sick? Use "Should my child go to school today?" above, or call the school nurse or your doctor.', '¿No sabe si su hijo está demasiado enfermo? Use "¿Debe ir mi hijo a la escuela hoy?" arriba, o llame a la enfermera de la escuela o a su médico.', 'pk el ms'],
+      ['If your child has asthma, diabetes or another ongoing condition, make a plan with the school nurse.', 'Si su hijo tiene asma, diabetes u otra condición de salud continua, haga un plan con la enfermera de la escuela.', 'pk el ms']] },
+    { en: 'Worries and feelings', es: 'Preocupaciones y sentimientos', tips: [
+      ['If your child doesn\'t want to go, gently ask what is worrying them, and listen.', 'Si su hijo no quiere ir, pregúntele con calma qué le preocupa y escúchelo.', 'pk el ms'],
+      ['Headaches or stomachaches on school mornings can be worry. If they keep happening, check with your doctor.', 'Los dolores de cabeza o de estómago en las mañanas de escuela pueden ser preocupación. Si siguen, consulte a su médico.', 'pk el ms'],
+      ['Try not to let worry become a day at home. A day off can make the next morning even harder.', 'Trate de que la preocupación no se convierta en un día en casa. Faltar puede hacer que la mañana siguiente sea aún más difícil.', 'pk el ms'],
+      ['Don\'t punish. Tell your child you believe they can do it, and work with the school counselor or social worker on a plan, even a gradual return.', 'No castigue. Dígale a su hijo que cree en él, y trabaje con el consejero o trabajador social de la escuela en un plan, incluso un regreso poco a poco.', 'pk el ms'],
+      ['Ask whether your child feels safe at school and whether anyone is bothering them.', 'Pregunte si su hijo se siente seguro en la escuela y si alguien lo está molestando.', 'el ms'],
+      ['Take care of yourself too. Your calm helps your child.', 'Cuídese usted también. Su calma ayuda a su hijo.', 'pk el ms']] },
+    { en: 'Staying connected to school', es: 'Conectados con la escuela', tips: [
+      ['Ask about the day: something they learned and who they played or sat with.', 'Pregunte por su día: algo que aprendió y con quién jugó o se sentó.', 'pk el'],
+      ['Ask whether they like their classes. If grades slip, get help early from teachers, counselors or tutors.', 'Pregunte si le gustan sus clases. Si bajan las calificaciones, pida ayuda pronto a maestros, consejeros o tutores.', 'ms'],
+      ['Notice friendships, and encourage clubs, sports or after-school activities.', 'Fíjese en sus amistades y anímelo a participar en clubes, deportes o actividades después de clases.', 'el ms'],
+      ['Make sure discipline isn\'t keeping your child out of class. If it is, talk with the school.', 'Asegúrese de que la disciplina no esté sacando a su hijo de clase. Si es así, hable con la escuela.', 'ms']] },
+    { en: 'Partnering with the school', es: 'Trabajar con la escuela', tips: [
+      ['Give teachers your current phone number and email.', 'Dé a los maestros su número de teléfono y correo electrónico actuales.', 'pk el ms'],
+      ['Check your child\'s attendance often so absences don\'t pile up.', 'Revise con frecuencia la asistencia de su hijo para que las faltas no se acumulen.', 'pk el ms'],
+      ['After an absence, ask the teacher how your child can catch up.', 'Después de una falta, pregunte al maestro cómo puede ponerse al día su hijo.', 'pk el ms'],
+      ['Go to orientation and open house to meet teachers and learn the routines.', 'Asista a la orientación y a la casa abierta para conocer a los maestros y las rutinas.', 'pk el'],
+      ['Learn the school\'s attendance rules and how good attendance is recognized.', 'Conozca las reglas de asistencia de la escuela y cómo se reconoce la buena asistencia.', 'el ms']] }
+  ];
+  const AW = 'https://attendanceworks.org/wp-content/uploads/2019/06/';
+  const FAM_HANDOUTS = [
+    ['Preschool and kindergarten', 'Preescolar y kínder', AW + 'Preschool-and-Kindergarten-Family-handout120525.pdf', AW + 'Preschool-and-Kindergarten-v1.zip', 'pk'],
+    ['Elementary', 'Primaria', AW + 'Elementary-handout120525.pdf', AW + 'Elementary-Handout-v1a.zip', 'el'],
+    ['Middle and high school', 'Secundaria y preparatoria', AW + 'Middle-and-Secondary-Family-handout120525.pdf', AW + 'Middle-and-Secondary-Handout-v1.zip', 'ms'],
+    ['When is sick too sick?', '¿Cuándo está demasiado enfermo?', AW + 'Attendance-Works-When-Is-Sick-Too-Sick-092524.pdf', AW + 'AW-When-is-Sick-Too-Sick-for-School-102924.zip', 'all'],
+    ['Health guidance for going to school', 'Guía de salud para ir a la escuela', AW + 'Health_Guidance_Handout_AW_2023_ENG_V13_092523.pdf', AW + 'Health_Guidance_Handout_AW_2023_SPN_V4_092523.pdf', 'all', true],
+    ['Tips for staying healthy', 'Consejos para mantenerse sano', AW + 'Attendance_Works_Tips_for_Staying_Healthy_103123.pdf', AW + 'Attendance-Works-Tips-for-Staying-Healthy-SPANISH_101923.pdf', 'all', true],
+    ['When school feels scary (anxiety)', 'Cuando la escuela da miedo (ansiedad)', AW + 'AW_Anxiety_Handout_2023_092523.pdf', AW + 'AW_Anxiety_Handout_2023.zip', 'all']
+  ];
+  const FAM_T = {
+    en: { h: 'More tips for your family', p: 'Small habits add up. Pick your child\'s age to see what helps most.', hand: 'Printable handouts from Attendance Works', en: 'English', es: 'Spanish', more: 'More languages', src: 'Tips adapted from Attendance Works family handouts.' },
+    es: { h: 'Más consejos para su familia', p: 'Los pequeños hábitos suman. Elija la edad de su hijo para ver lo que más ayuda.', hand: 'Folletos para imprimir de Attendance Works', en: 'Inglés', es: 'Español', more: 'Más idiomas (incluye español)', src: 'Consejos adaptados de los folletos para familias de Attendance Works.' }
+  };
+  let famAge = store.get('pb_fam_age', 'all');
+  function famTipsHtml(lang) {
+    const L = FAM_T[lang];
+    return `<section class="fam-tips" aria-labelledby="famTipsH"><h2 id="famTipsH">${esc(L.h)}</h2><p class="muted">${esc(L.p)}</p>
+      <div class="chips" role="group" aria-label="${esc(L.h)}">${FAM_AGES[lang].map(([k, l]) => `<button type="button" class="chip" data-fage="${k}" aria-pressed="${famAge === k}">${esc(l)}</button>`).join('')}</div>
+      <div class="tip-grid">${FAM_TIPS.map((g) => { const list = g.tips.filter((x) => famAge === 'all' || x[2].split(' ').includes(famAge)); return list.length ? `<div class="tip-card"><h3>${esc(g[lang])}</h3><ul>${list.map((x) => `<li>${esc(lang === 'es' ? x[1] : x[0])}</li>`).join('')}</ul></div>` : ''; }).join('')}</div>
+      <h3 class="hand-h">${esc(L.hand)}</h3><div class="hand-list">${FAM_HANDOUTS.filter((h) => famAge === 'all' || h[4] === 'all' || h[4] === famAge).map((h) => `<div class="hand"><b>${esc(lang === 'es' ? h[1] : h[0])}</b><span><a href="${h[2]}" target="_blank" rel="noopener">${esc(L.en)}</a> · <a href="${h[3]}" target="_blank" rel="noopener">${esc(h[5] ? L.es : L.more)}</a></span></div>`).join('')}</div>
+      <p class="hint">${esc(L.src)} <a href="https://www.attendanceworks.org/resources/handouts-for-families/" target="_blank" rel="noopener">attendanceworks.org</a></p></section>`;
+  }
   function renderFamilies() {
     const t = T[famLang];
     document.documentElement.lang = famLang;
@@ -372,8 +433,10 @@
       <div class="wrap"><div class="fam-more"><div><h3>${esc(t.mathH)}</h3><div class="math"><b>2</b>${esc(t.a)}</div><div class="math"><b>18</b>${esc(t.b.replace('≈ 18 ', ''))}</div><p>${esc(t.mathP)}</p></div>
       <div><h3>${esc(t.tipsH)}</h3><p>${esc(t.tipsP)}</p><div class="readmore"><a href="https://drive.google.com/file/d/1YjBbAqap5u7RN-4EayWhiVp9rwKQczzn/view" target="_blank" rel="noopener">${esc(t.k5)}</a><a href="https://drive.google.com/file/d/12YPW9UZ1AJrDj-0idnBp1cgqZRyikPTh/view" target="_blank" rel="noopener">${esc(t.g612)}</a></div></div>
       <div><h3>${esc(t.helpH)}</h3><p>${esc(t.helpP)}</p><div class="readmore"><a href="https://findhelp.org/" target="_blank" rel="noopener">Findhelp</a><a href="https://www.hwmuw.org/211" target="_blank" rel="noopener">2-1-1</a><a href="https://parents.grps.org/" target="_blank" rel="noopener">${esc(t.pu)}</a></div></div></div>
+      ${famTipsHtml(famLang)}
       <p class="hint" style="padding-bottom:30px">${esc(t.src)}</p></div>`;
     wireStayHome($('#famBox'), famLang);
+    $$('[data-fage]', $('#famBox')).forEach((b) => b.onclick = () => { famAge = b.dataset.fage; store.set('pb_fam_age', famAge); const y = window.scrollY; renderFamilies(); window.scrollTo(0, y); });
     $$('[data-lang]', $('#famBox')).forEach((b) => b.onclick = () => { famLang = b.dataset.lang; store.set('pb_lang', famLang); renderFamilies(); });
   }
 
