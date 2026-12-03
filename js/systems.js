@@ -61,6 +61,8 @@
 
   function suggestion() {
     const r = ratings();
+    const f = typeof talkFocus === 'function' ? talkFocus(talk()) : null;
+    if (f && !f.keep) { const p = TIER1.find((x) => x.k === f.k); if (p && r[p.k] !== 'yes') return p; }
     return TIER1.find((p) => r[p.k] === 'no') || TIER1.find((p) => r[p.k] === 'partly') || TIER1.find((p) => !r[p.k]) || null;
   }
   function rateSeg(p, scope) {
@@ -100,6 +102,69 @@
       <div class="readmore">${p.go.map(([l, h]) => `<a href="${esc(h)}"${/\.md$/.test(h) ? ' download' : ''}>${esc(l)}</a>`).join('')}</div>`;
   }
 
+  /* ---------- Step 1: guided data talk (reports stay in Synergy) ---------- */
+  const mKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+  const prevKey = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+  const talks = () => store.get('s5_talk', {});
+  const talk = () => talks()[mKey()] || {};
+  function setTalk(k, v) { const all = talks(), t = all[mKey()] || {}; if (t[k] === v) delete t[k]; else t[k] = v; all[mKey()] = t; store.set('s5_talk', all); }
+  const TALK = [
+    { k: 'rate', q: 'What share of your scholars are chronically absent?', how: 'U-CHRON 028 (Cumulative CA Status): add Moderate and Severe chronic, then divide by all scholars.', reps: ['U-CHRON-028'],
+      opts: [['low', 'Under 20%'], ['mid', '20–39%'], ['high', '40% or more']],
+      say: {
+        low: ['Tier 1 is mostly working.', 'Keep it strong, and use early, personal outreach so scholars close to 10% don\'t cross it.', 'outreach'],
+        mid: ['A large group is missing school.', 'Strengthen one Tier 1 practice schoolwide before adding more individual plans. Individual plans alone can\'t reach this many scholars.', 'engage'],
+        high: ['Chronic absence is the norm here, not the exception.', 'Only schoolwide change will move this number: positive conditions for learning, a steady family message and recognition. Keep Tier 2 and 3 plans for those who need them most.', 'conditions'] } },
+    { k: 'where', q: 'Where is it highest?', how: 'U-CHRON 032 (Chronic by Section) shows the share at risk or satisfactory in each section. Compare grades and classrooms.', reps: ['U-CHRON-032'],
+      opts: [['stand', 'One or two grades or sections stand out'], ['even', 'It\'s spread across the school'], ['unsure', 'Not sure yet']],
+      say: {
+        stand: ['Target the group, not only the scholars.', 'Plan a group fix for the grades or sections that stand out in step 3: a grade-level challenge, a caring adult for every scholar in that grade, or a fix for a shared barrier.', null],
+        even: ['It\'s a schoolwide pattern.', 'Put your energy into this month\'s Tier 1 move so every classroom does it.', null],
+        unsure: ['Run U-CHRON 032 before the meeting.', 'It shows which sections have the most scholars at risk, so the team can see where to aim.', null] } },
+    { k: 'trend', q: 'Compared with last month, is it better or worse?', how: 'U-CHRON 031 (Chronic DATT) tracks school and district rates over time.', reps: ['U-CHRON-031'],
+      opts: [['better', 'Better'], ['same', 'About the same'], ['worse', 'Worse'], ['first', 'First month we\'re checking']],
+      say: {
+        better: ['Something is working.', 'Keep last month\'s schoolwide move going and recognize the progress with staff and scholars.', 'keep'],
+        same: ['No change yet.', 'Check whether last month\'s move actually happened in every classroom. If it did, adjust it or choose a different practice.', null],
+        worse: ['It\'s slipping.', 'Look at the calendar: breaks, half days and illness season pull attendance down. Choose a move that fits this time of year, like a before-break family message.', 'engage'],
+        first: ['This is your starting point.', 'Write today\'s rate on the meeting notes. Next month you\'ll compare.', null] } },
+    { k: 'near', q: 'Who is close to becoming chronically absent?', how: '', reps: ['ATD406', 'ATP405'],
+      opts: [['done', 'List pulled and each scholar has an adult assigned'], ['todo', 'Not yet']],
+      say: {
+        done: ['Good. That\'s Tier 1 outreach.', 'Each adult makes a personal, caring contact this week: "We missed you. Is everything OK?" Check back at the next meeting.', null],
+        todo: ['Pull the list before you leave the meeting.', 'Run it in Synergy, then give each scholar one adult who will reach out this week. Names stay in Synergy.', null] } }
+  ];
+  function nearHow() {
+    const days = window.S5 && S5.schoolDays ? S5.schoolDays() : 0;
+    const n = days ? Math.max(2, Math.floor(days * 0.08)) : 0;
+    return `In Synergy, run <b>ATD406</b> (daily attendance, K–8) or <b>ATP405</b> (period attendance, 6–12), Student List by Attendance.${n ? ` With ${days} school days so far, set the minimum absence count to <b>${n}</b>: that finds scholars at about 8% who are close to 10%.` : ''}`;
+  }
+  function talkFocus(t) {
+    const fromRate = t.rate ? TALK[0].say[t.rate][2] : null, fromTrend = t.trend ? TALK[2].say[t.trend][2] : null;
+    const mv = move();
+    if (fromTrend === 'keep' && mv) return { keep: true, k: mv.k };
+    const k = fromTrend && fromTrend !== 'keep' ? fromTrend : fromRate;
+    return k ? { k } : null;
+  }
+  function renderStep1() {
+    const box = $('#talkBox'); if (!box) return;
+    const t = talk(), last = talks()[prevKey()] || {}, mv = move();
+    const repChip = (c) => { const r = SYN_INDEX[c]; return `<span class="rep"><b>${esc(c.replace('U-CHRON-', 'U-CHRON '))}</b>${r ? ' ' + esc(r) : ''}</span>`; };
+    const answered = TALK.filter((x) => t[x.k]).length;
+    const f = talkFocus(t), fp = f && TIER1.find((p) => p.k === f.k);
+    box.innerHTML = `<div class="talk-open"><span class="muted">Open in Synergy:</span>${['U-CHRON-028', 'U-CHRON-032', 'U-CHRON-031', 'ATD406', 'ATP405'].map(repChip).join('')}<a href="#ch/5/synergy">Report guide</a></div>
+      <ol class="talk">${TALK.map((x, i) => { const a = t[x.k], s = a ? x.say[a] : null, lastA = last[x.k] ? (x.opts.find((o) => o[0] === last[x.k]) || [])[1] : '';
+        return `<li class="tq ${a ? 'answered' : ''}"><div class="tq-num">${i + 1}</div><div class="tq-body"><h3>${esc(x.q)}</h3><p class="how">${x.k === 'near' ? nearHow() : esc(x.how)}</p>
+          ${x.k === 'trend' && lastA ? `<p class="small muted">Last month your team said: <b>${esc((TALK[0].opts.find((o) => o[0] === last.rate) || [])[1] || lastA)}</b>${mv ? `, and chose <b>${esc((TIER1.find((p) => p.k === mv.k) || {}).name || '')}</b>` : ''}.</p>` : ''}
+          <div class="seg talk-seg" role="radiogroup" aria-label="${esc(x.q)}">${x.opts.map(([v, l]) => `<label><input type="radio" name="talk-${x.k}" value="${v}" data-talk="${x.k}" ${a === v ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
+          ${s ? `<div class="tq-say"><b>${esc(s[0])}</b> ${esc(s[1])}${x.k === 'where' && a === 'stand' ? ' <a href="#team/3">Plan the group fix →</a>' : ''}</div>` : ''}</div></li>`; }).join('')}</ol>
+      <div class="talk-sum ${answered === TALK.length ? 'ready' : ''}"><div><p class="eyebrow">This month's read · ${answered} of ${TALK.length} answered</p>
+        ${f ? (f.keep ? `<p><b>Keep going with ${esc(fp ? fp.name : 'last month\'s move')}.</b> It's working; confirm it's happening in every classroom.</p>` : `<p>Suggested Tier 1 focus: <b>${esc(fp ? fp.name : '')}</b>. ${fp ? esc(fp.why) : ''}</p>`) : '<p>Answer the questions to get a suggested focus.</p>'}</div>
+        <button type="button" class="btn orange" data-cyc="2">Next: choose this month's move →</button></div>
+      <p class="hint">Answers are saved on this device by month, so next month's meeting can compare. Reports with names stay in Synergy.</p>`;
+  }
+  const SYN_INDEX = { 'U-CHRON-028': 'Cumulative CA Status', 'U-CHRON-032': 'Chronic by Section', 'U-CHRON-031': 'Chronic DATT', 'ATD406': 'Student List by Attendance (daily)', 'ATP405': 'Student List by Attendance (period)' };
+
   /* ---------- Team Room cycle ---------- */
   let step = 1;
   function cycStatus() {
@@ -108,9 +173,9 @@
     const m = move(), s = summaryLine(), due = window.S5 && S5.dueList ? S5.dueList().length : 0;
     const grp = groupStats(sch).filter((g) => g.rate >= 30).length;
     return [
-      chronic == null ? 'Load your export' : `${chronic}% chronically absent`,
+      (() => { const t = talk(), n = TALK.filter((x) => t[x.k]).length; return n ? (t.rate ? (TALK[0].opts.find((o) => o[0] === t.rate) || [])[1] + ' chronic' : n + ' of 4 answered') : '10-minute data talk'; })(),
       m ? 'Move: ' + ((TIER1.find((p) => p.k === m.k) || {}).short || 'chosen') : s.rated ? `${s.rated} of ${TIER1.length} rated · choose a move` : 'Rate and choose a move',
-      chronic == null ? 'Needs step 1 data' : grp ? `${grp} group${grp === 1 ? '' : 's'} at 30%+` : 'Groups and early warning',
+      talk().where === 'stand' ? 'Grades stand out: plan a fix' : 'Groups and early warning',
       due ? `${due} review${due === 1 ? '' : 's'} due` : 'Tier 2 and 3 plans'
     ];
   }
@@ -125,6 +190,7 @@
     if (!$('#cycNav')) return;
     renderCycle();
     $$('.cyc-panel').forEach((p) => { p.hidden = Number(p.dataset.panel) !== step; });
+    if (step === 1) renderStep1();
     if (step === 2) renderStep2();
     if (step === 3) renderStep3();
     const sch = window.S5 && S5.scholars ? S5.scholars() : [];
@@ -141,7 +207,7 @@
     $('#t1Move').innerHTML = m && !m.editing ? `<div class="move-card"><p class="eyebrow">This month's schoolwide move</p><h3>${esc(mp ? mp.name : '')}</h3>
         ${m.what ? `<p>${esc(m.what)}</p>` : ''}<p class="small">${m.owner ? `<b>Owner:</b> ${esc(m.owner)} · ` : ''}${m.check ? `<b>Check at:</b> ${esc(niceDate(m.check))}` : ''}</p>
         <div class="row"><button class="btn secondary small" type="button" id="mvEdit">Edit</button><button class="btn secondary small" type="button" id="mvDone">Done: choose next month's move</button></div></div>`
-      : `<div class="card move-form"><h3>Choose one schoolwide move for this month</h3>${sug && !m ? `<p class="muted small">Suggested from your ratings: <b>${esc(sug.name)}</b>.</p>` : ''}
+      : `<div class="card move-form"><h3>Choose one schoolwide move for this month</h3>${sug && !m ? `<p class="muted small">Suggested from your ${Object.keys(ratings()).length ? 'ratings and ' : ''}step 1 data talk: <b>${esc(sug.name)}</b>.</p>` : ''}
         <div class="grid g2">
           <div><label class="field" for="mvK">Tier 1 practice</label><select class="input" id="mvK">${TIER1.map((p) => `<option value="${p.k}" ${p.k === pick ? 'selected' : ''}>${esc(p.name)}${r[p.k] ? ' (' + RATE.find((x) => x[0] === r[p.k])[1].toLowerCase() + ')' : ''}</option>`).join('')}</select></div>
           <div><label class="field" for="mvOwner">Owner</label><input class="input" id="mvOwner" value="${esc(m ? m.owner : '')}" placeholder="Name or role, like Principal or 3rd-grade team"></div>
@@ -185,7 +251,9 @@
     const fixes = `<div class="card section"><h3>Systemic fixes for shared patterns</h3><p class="muted small">Match the fix to the pattern you see. One program can reach a whole group at once.</p>
       <div class="fix-grid">${FIXES.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>
       <div class="readmore"><a href="#ch/6/roots">Root causes</a><a href="#ch/6/align">Align interventions to reasons</a><a href="#library">Find a resource</a></div></div>`;
-    if (!sch.length) { $('#groupBox').innerHTML = `<div class="empty">Load your attendance export in step 1 to see which grades and groups are highest and who is close to crossing a tier line.<br><button class="btn orange" type="button" data-cyc="1" style="margin-top:12px">Go to step 1</button></div>${fixes}`; return; }
+    if (!sch.length) { const t = talk();
+      $('#groupBox').innerHTML = `<div class="grid g2"><div class="card"><h3>Where to aim</h3>${t.where === 'stand' ? '<p>Your team said <b>one or two grades or sections stand out</b>. Name them in the meeting (from U-CHRON 032) and choose one group fix below for each.</p>' : t.where === 'even' ? '<p>Your team said chronic absence is <b>spread across the school</b>. Keep the focus on this month\'s Tier 1 move; use a group fix only where a shared barrier shows up.</p>' : '<p>Run <b>U-CHRON 032</b> (Chronic by Section) to see which sections have the most scholars at risk, then answer question 2 in step 1.</p>'}<p class="hint">Patterns show where to look, not why. Ask scholars and families before choosing a fix.</p></div>
+        <div class="card"><h3>Early warning</h3><p>Scholars close to 10% get <b>Tier 1 outreach now</b>: one adult, one caring contact this week.</p><p>${nearHow()}</p><p class="small muted">${t.near === 'done' ? 'Your team has pulled the list and assigned adults this month.' : 'Not pulled yet this month.'} Names stay in Synergy.</p></div></div>${fixes}`; return; }
     const groups = groupStats(sch);
     const overall = Math.round(sch.filter((s) => s.pct >= 10).length / sch.length * 1000) / 10;
     const atRisk = sch.filter((s) => s.pct >= 5 && s.pct < 10), sev = sch.filter((s) => s.pct >= 20);
@@ -210,6 +278,7 @@
     else if (t.dataset.cyc) { e.preventDefault(); const n = Number(t.dataset.cyc); if (location.hash !== '#team/' + n) history.replaceState(null, '', '#team/' + n); team(n); const b = $('#cycNav'); if (b && window.scrollY > b.getBoundingClientRect().top + window.scrollY) b.scrollIntoView({ block: 'start' }); }
   });
   document.addEventListener('change', (e) => {
+    const tk = e.target.closest('[data-talk]'); if (tk) { setTalk(tk.dataset.talk, tk.value); renderStep1(); renderCycle(); return; }
     const t = e.target.closest('[data-rate]'); if (!t) return;
     setRating(t.dataset.rate, t.value);
     if ($('#view-home.active')) renderHome();
