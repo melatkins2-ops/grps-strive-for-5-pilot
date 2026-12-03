@@ -7,7 +7,7 @@
 <meta name="description" content="The GRPS Attendance Playbook, made interactive: learn it chapter by chapter, support a scholar with a matched plan and Day 10/20/30 reviews, run your Attendance Team, and help families.">
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=20261203f">
+<link rel="stylesheet" href="css/app.css?v=20261203h">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -15,7 +15,7 @@
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#home" aria-label="GRPS Strive for Less Than 5 Attendance Playbook, home"><img class="logo-grps" src="grps-logo.png?v=20261203f" alt="GRPS My Choice, Grand Rapids Public Schools" width="120" height="68"><span class="brand-div" aria-hidden="true"></span><img class="logo-s5" src="strive5-logo.png?v=20261203f" alt="Strive for Less Than Five" width="44" height="55"><span class="brand-name">Attendance Playbook</span></a>
+    <a class="brand" href="#home" aria-label="GRPS Strive for Less Than 5 Attendance Playbook, home"><img class="logo-grps" src="grps-logo.png?v=20261203h" alt="GRPS My Choice, Grand Rapids Public Schools" width="120" height="68"><span class="brand-div" aria-hidden="true"></span><img class="logo-s5" src="strive5-logo.png?v=20261203h" alt="Strive for Less Than Five" width="44" height="55"><span class="brand-name">Attendance Playbook</span></a>
     <nav class="tabs" aria-label="Main">
       <a href="#home" data-tab="home"><span class="ico" aria-hidden="true">●</span>My role</a>
       <a href="#team" data-tab="team"><span class="ico" aria-hidden="true">▦</span>Schoolwide</a>
@@ -159,26 +159,29 @@
 
 <!-- SEARCH (engine-driven; IDs required by js/engine.js and the QA runner) -->
 <section class="view" id="view-library" aria-labelledby="libTitle">
-  <div class="band"><div class="wrap"><p class="eyebrow">Library</p><h1 id="libTitle">Playbook, lessons and resources</h1><p class="lead">Read the Playbook chapter by chapter, take a short lesson for your role, or describe a situation to find what to do.</p></div></div>
+  <div class="band"><div class="wrap"><p class="eyebrow">Library</p><h1 id="libTitle">Resource library</h1><p class="lead">Scripts, letters, family handouts, templates, Synergy reports, interventions and guides for every part of attendance work. Search, or filter by type.</p></div></div>
   <div class="wrap page">
-  <div class="lib-feature"><a href="#messages" class="lib-card"><b>Family message bank</b><span>Ready-to-send texts, emails and call scripts for every attendance moment, in English and Español.</span></a><a href="#interventions" class="lib-card"><b>Intervention library</b><span>Step-by-step interventions by root cause, with an owner and signs it's working.</span></a></div>
-  <nav class="lib-jump" aria-label="In the library"><button type="button" data-jump="lib-pb">The Playbook</button><button type="button" data-jump="lib-learn">Lessons by role</button><button type="button" data-jump="lib-search">Find a resource</button><button type="button" data-jump="lib-scripts">Scripts and handouts</button><a href="#ch/5/synergy">Synergy report guide</a></nav>
-  <section class="lib-sec" id="lib-pb"><p class="eyebrow">The Playbook</p><h2>Chapter by chapter</h2><p class="muted">Each chapter is a short read with something to try. Chapters you've opened are marked.</p><div class="spine" id="spine"></div></section>
-  <section class="lib-sec" id="lib-learn"><p class="eyebrow">Lessons</p><h2>Short lessons by role</h2><div id="lessonList"></div></section>
-  <section id="resources" class="lib-sec"><p class="eyebrow" id="lib-search">Find a resource</p><h2>Describe the situation</h2><p class="muted">Try "misses every Monday," "caregiver says absences are excused," or "no ride after a schedule change."</p>
+  <div class="lib-feature">
+    <a href="#messages" class="lib-card"><b>Family message bank</b><span>Ready-to-send texts, emails and call scripts, English and Español.</span></a>
+    <a href="#interventions" class="lib-card"><b>Intervention library</b><span>Step-by-step interventions by root cause.</span></a>
+    <a href="#ch/5/synergy" class="lib-card"><b>Synergy report guide</b><span>Which report to run, daily or period, counts or names.</span></a>
+    <a href="#families" class="lib-card"><b>Families page</b><span>Should my child go today? Tips by age, English and Español.</span></a>
+  </div>
+  <section id="resources" class="lib-sec" style="margin-top:8px"><h2 class="sr">Search all resources</h2>
     <div class="search-bar">
-      <div class="q"><label class="field" for="q">Describe the need</label><input class="input" id="q" type="search" autocomplete="off" placeholder="e.g., scholar has missed 14% and the family's car broke down"></div>
+      <div class="q"><label class="field" for="q">Search all resources</label><input class="input" id="q" type="search" autocomplete="off" placeholder="e.g., scholar has missed 14% and the family's car broke down"></div>
       <div><label class="field" for="topic">Topic</label><select class="input" id="topic"><option value="">All topics</option></select></div>
       <div><label class="field" for="role">Role</label><select class="input" id="role"><option value="">All roles</option></select></div>
       <button class="btn secondary" id="reset" type="button">Clear</button>
     </div>
-    <div class="chips" id="libChips" aria-label="Common needs"></div>
-    <div id="pbHits"></div>
+    <div class="chips" id="libChips" aria-label="Common needs" hidden></div>
+    <div id="catBox"></div>
+    <div class="lib-sec"><h2>Practice guides</h2><p class="muted">How-to guides for common attendance situations: what it is, when to use it, and the steps.</p>
+    <div id="pbHits" hidden></div>
     <div id="meta" aria-live="polite"></div>
-    <div id="resourceGrid"></div>
+    <div id="resourceGrid"></div></div>
   </section>
-    <div class="section lib-sec" id="lib-scripts"><p class="eyebrow">Ready to use</p><h2>Scripts, letters &amp; handouts</h2>
-      <div class="readmore"><a href="https://drive.google.com/file/d/10csNmw6Jk6imqUhQyjwgJI5HV5RpfySD/view" target="_blank" rel="noopener">Phone call scripts</a><a href="https://drive.google.com/file/d/1ovJDrZJnd7O3kUrF7DcY9JrxiYoI54Gs/view" target="_blank" rel="noopener">Robocall script</a><a href="https://drive.google.com/file/d/1oChZkNGgm8356GYjHxZ44ZB22RiEEtVT/view" target="_blank" rel="noopener">Script for Tier II</a><a href="https://drive.google.com/file/d/1J2AaSOxpfirDoZHMWPt1J784af0fr3HY/view" target="_blank" rel="noopener">"Over 10 days or 5 in a row" letter</a><a href="https://drive.google.com/drive/folders/1oGadjP_ptnrLB5fbD7iIqitSX1Xfq1Ar" target="_blank" rel="noopener">GRPS break letters</a><a href="https://www.attendanceworks.org/resources/student-attendance-success-plans/" target="_blank" rel="noopener">Scholar success plans</a><a href="https://drive.google.com/file/d/1YjBbAqap5u7RN-4EayWhiVp9rwKQczzn/view" target="_blank" rel="noopener">K–5 tips handout</a><a href="https://drive.google.com/file/d/12YPW9UZ1AJrDj-0idnBp1cgqZRyikPTh/view" target="_blank" rel="noopener">6–12 tips handout</a><a href="tools/10_20_30_Day_Review_Template.csv">10/20/30 review template</a><a href="https://www.attendanceworks.org/resources/self-assessment/" target="_blank" rel="noopener">Self-assessments</a></div></div>
+  <section class="lib-sec" id="lib-pb"><h2>The Playbook</h2><p class="muted">The GRPS Strive for Less Than 5 Attendance Playbook, chapter by chapter. <a href="Strive_for_Less_Than_5_Playbook.pdf" target="_blank" rel="noopener">Original Playbook (PDF)</a></p><div class="spine" id="spine"></div></section>
   </div>
 </section>
 
@@ -188,11 +191,11 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer class="site"><div class="wrap"><span>Grand Rapids Public Schools · GRPS Attendance Playbook · Strive for Less Than 5 · Pilot</span><span>Information you enter stays on this device. Use local IDs, not names. <a href="Strive_for_Less_Than_5_Playbook.pdf" target="_blank" rel="noopener">Original Playbook (PDF)</a></span></div></footer>
 
-<script src="js/engine.js?v=20261203f"></script>
-<script src="js/playbook.js?v=20261203f"></script>
-<script src="js/systems.js?v=20261203f"></script>
-<script src="js/roles.js?v=20261203f"></script>
-<script src="js/kit.js?v=20261203f"></script>
-<script src="js/app.js?v=20261203f"></script>
+<script src="js/engine.js?v=20261203h"></script>
+<script src="js/playbook.js?v=20261203h"></script>
+<script src="js/systems.js?v=20261203h"></script>
+<script src="js/roles.js?v=20261203h"></script>
+<script src="js/kit.js?v=20261203h"></script>
+<script src="js/app.js?v=20261203h"></script>
 </body>
 </html>

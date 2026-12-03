@@ -134,6 +134,7 @@
   const linkA = (h) => h.charAt(0) === '#' ? '' : /\.(md|csv)$/.test(h) ? ' download' : ' target="_blank" rel="noopener"';
   function renderInterventions(id) {
     const box = $('#interventionsBox'); if (!box) return;
+    if (id && typeof matcherNeeds !== 'undefined') { Object.keys(matcherNeeds).forEach((r) => { if (matcherNeeds[r].some((n) => n.replace(/\W+/g, '-').toLowerCase() === id)) ivRoot = r; }); }
     const needs = (typeof matcherNeeds !== 'undefined' && matcherNeeds[ivRoot]) || [];
     const map = typeof interventionMap !== 'undefined' ? interventionMap : {};
     const comm = typeof communityLinks !== 'undefined' ? communityLinks : {};
@@ -154,5 +155,53 @@
     if (id) { const el = $('#iv-' + id); if (el) { el.open = true; setTimeout(() => el.scrollIntoView({ block: 'start' }), 120); } }
   }
 
-  window.KIT = { messages: renderMessages, interventions: renderInterventions, msgIds: MSGS.map((m) => m.id) };
+
+  /* ---------- library catalog: every tool and document, filterable by type ---------- */
+  const CATS = [['all', 'All'], ['msg', 'Messages and scripts'], ['letter', 'Letters'], ['fam', 'Family handouts'], ['tpl', 'Templates and checklists'], ['iv', 'Interventions'], ['data', 'Reports and data'], ['guide', 'Guides and toolkits'], ['slides', 'Slides and training']];
+  const CAT_OF = { Script: 'msg', Letter: 'letter', Handout: 'fam', Template: 'tpl', Checklist: 'tpl', Form: 'tpl', Intervention: 'iv', Report: 'data', Guide: 'guide', Toolkit: 'guide', Tool: 'guide', Website: 'guide', Slides: 'slides' };
+  function typeFromLink(l) {
+    const u = l.url, t = l.label;
+    if (/letter/i.test(t)) return 'Letter';
+    if (/script/i.test(t)) return 'Script';
+    if (/handout|tips|flyer|brochure|for families|parents/i.test(t)) return 'Handout';
+    if (/template|form|plan\b|checklist|tracker/i.test(t)) return 'Template';
+    if (/assessment|reflection tool/i.test(t)) return 'Checklist';
+    if (/synergy|report|dashboard|data/i.test(t)) return 'Report';
+    if (/presentation/.test(u)) return 'Slides';
+    if (/spreadsheets/.test(u)) return 'Template';
+    if (/toolkit/i.test(t)) return 'Toolkit';
+    if (/docs\.google|drive\.google|sharepoint|\.pdf/.test(u)) return 'Guide';
+    return 'Website';
+  }
+  function catalog() {
+    const out = [], seen = new Set();
+    const urls = new Set(), add = (t, type, note, links, byUrl) => { const u = links[0][1], key = byUrl ? u : t + '|' + u; if (type === 'Lesson' || seen.has(key) || (byUrl && urls.has(u))) return; seen.add(key); urls.add(u); out.push({ t, type, note, links }); };
+    MSGS.forEach((m) => add(m.t + ' (message)', 'Script', 'Text, email' + (m.en.call ? ', call script' : '') + '. English and Español.', [['Open', '#messages/' + m.id]]));
+    if (typeof matcherNeeds !== 'undefined' && typeof interventionMap !== 'undefined') Object.keys(matcherNeeds).forEach((r) => matcherNeeds[r].forEach((n) => { const p = (interventionMap[n] || [])[0]; add(n + ': ' + (p ? p.name : 'intervention'), 'Intervention', r + ' · ' + (p ? p.owner : ''), [['Open', '#interventions/' + n.replace(/\W+/g, '-').toLowerCase()]]); }));
+    const R = window.SYS && SYS.res ? SYS.res() : {};
+    Object.values(R).forEach(([t, type, note, links]) => add(t, type, note, links));
+    (window.PB && PB.links || []).forEach((l) => add(l.label, typeFromLink(l), 'Playbook ch. ' + l.ch + ' · ' + l.sec, [['Open', l.url]], true));
+    return out;
+  }
+  let libCat = 'all';
+  function renderLibrary() {
+    const box = $('#catBox'); if (!box) return;
+    const q = (($('#q') || {}).value || '').trim().toLowerCase();
+    const all = catalog();
+    const STOP = /^(scholar|scholars|student|students|school|schools|has|have|had|missed|miss|misses|missing|days?|weeks?|three|two|one|says?|said|they|their|them|the|and|for|with|because|caregiver|parent|family|families|reports?|problems?|attendance|absent|absences?|absence|from|that|this|what|when|about|does|not|our|are|is|was|of|to|in|on|at|a|an|or|but|so|very|keep|keeps|coming|getting|get|work|works|working|job|schedule|caregivers|trouble|having|broke|down|route|does)$/;
+    const words = q.replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.test(w) && !/^\d/.test(w));
+    const SYN = { anxious: 'anxiety', anxiety: 'anxiety', worried: 'anxiety', worry: 'anxiety', scared: 'anxiety', ride: 'transportation', car: 'transportation', bus: 'transportation', sick: 'illness', ill: 'illness', illness: 'health', spanish: 'español', espanol: 'español', bully: 'safety', bullied: 'safety', fight: 'peer', evicted: 'housing', homeless: 'housing', shelter: 'housing', late: 'tardiness', tardy: 'tardiness', tardies: 'tardiness', failing: 'failure', grades: 'academic', bored: 'motivation', mentor: 'connection', };
+    words.slice().forEach((w) => { if (SYN[w]) words.push(SYN[w]); });
+    const hay = (x) => (x.t + ' ' + x.type + ' ' + x.note).toLowerCase();
+    const hits = all.filter((x) => (libCat === 'all' || CAT_OF[x.type] === libCat) && (!q || (words.length && words.some((w) => hay(x).includes(w.length > 6 ? w.slice(0, 6) : w)))));
+    const count = (c) => all.filter((x) => c === 'all' || CAT_OF[x.type] === c).length;
+    box.innerHTML = `<div class="chips cat-chips" role="group" aria-label="Filter by type">${CATS.map(([k, l]) => `<button type="button" class="chip" data-libcat="${k}" aria-pressed="${libCat === k}">${esc(l)} <span class="n">${count(k)}</span></button>`).join('')}</div>
+      <div class="lib-sec" style="margin-top:14px"><div class="spread"><h2>Tools and documents</h2><span class="muted small">${hits.length} of ${all.length}${q ? ` matching "${esc(q)}"` : ''}</span></div>
+      ${hits.length ? `<div class="res-grid">${hits.map((x) => `<div class="res"><span class="res-type rt-${x.type.toLowerCase()}">${esc(x.type)}</span><b>${esc(x.t)}</b>${x.note ? `<p>${esc(x.note)}</p>` : ''}<div class="res-links">${x.links.map(([l, h]) => `<a href="${esc(h)}"${linkA(h)}>${esc(l)}</a>`).join('')}</div></div>`).join('')}</div>` : '<p class="muted">Nothing matches. Try a different word or choose All.</p>'}</div>`;
+    $$('[data-libcat]', box).forEach((b) => b.onclick = () => { libCat = b.dataset.libcat; renderLibrary(); });
+  }
+  document.addEventListener('input', (e) => { if (e.target && e.target.id === 'q') renderLibrary(); });
+  document.addEventListener('click', (e) => { if (e.target && e.target.id === 'reset') setTimeout(renderLibrary, 0); });
+
+  window.KIT = { library: renderLibrary, messages: renderMessages, interventions: renderInterventions, msgIds: MSGS.map((m) => m.id) };
 })();

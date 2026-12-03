@@ -385,5 +385,5 @@
     const inp = lab.querySelector('input'); if (inp && inp.checked) { e.preventDefault(); setRating(inp.dataset.rate, inp.value); if ($('#view-home.active')) renderHome(); if ($('#view-team.active')) { renderStep2(); renderCycle(); } }
   });
 
-  window.SYS = { home: renderHome, team, dataChanged() { if ($('#view-team.active')) team(); }, tier1: TIER1 };
+  window.SYS = { res: () => RES, home: renderHome, team, dataChanged() { if ($('#view-team.active')) team(); }, tier1: TIER1 };
 })();
