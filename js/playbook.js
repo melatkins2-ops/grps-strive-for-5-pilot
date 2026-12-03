@@ -153,12 +153,14 @@
   };
 
   /* ---------- Team Room ---------- */
+  /* Meeting agenda follows the team cycle (step = which Team Room step it opens).
+     Adapted from the Strive for 5 Attendance Toolkit (Attendance Works). */
   const AGENDA = [
-    { min: 10, t: 'Early warning scholars', d: 'Scholars on the cusp of moving to the next tier: reasons, an intervention, and who will do it.' },
-    { min: 25, t: 'Tier 2 intervention strategy', d: 'Common causes and patterns across groups; systemic fixes (e.g., walking school bus); progress on current interventions.' },
-    { min: 15, t: 'Tier 1 prevention strategy', d: 'Status and impact of universal strategies, the grade-level challenge, and the year-long calendar.' },
-    { min: 5, t: 'Assignments & next steps', d: 'Who does what by when. Check Day 10/20/30 reviews that are due.' },
-    { min: 30, t: 'Individual scholar review (if time)', d: 'Tier 1 and 2 scholars: causes, new interventions, progress, community and agency support.', opt: true }
+    { min: 10, step: 1, t: 'Look schoolwide', d: 'Chronic absence rate, the tier mix, and which grades or groups are highest. What changed since last month?' },
+    { min: 15, step: 2, t: 'Strengthen Tier 1', d: 'Check last month\'s schoolwide move, the grade-level challenge, and choose this month\'s move.' },
+    { min: 15, step: 3, t: 'Target groups & early warning', d: 'Shared patterns and systemic fixes (e.g., walking school bus); scholars close to crossing 10% or 20%.' },
+    { min: 10, step: 4, t: 'Individual plans & reviews', d: 'Day 10/20/30 reviews that are due; new Tier 2 and 3 plans.' },
+    { min: 5, step: 4, t: 'Assignments & next steps', d: 'Who does what by when, for the schoolwide move and for each plan.' }
   ];
   const FRAMEWORK = [
     { t: 'Tier 1', n: 'Universal prevention', b: '0–9% · Satisfactory', own: 'All school staff', items: ['Attendance Team: meet regularly, review data, celebrate good and improving attendance in PBIS+', 'Teachers: daily attendance; positive outreach on consecutive absences', 'FSS: preventative outreach and communication', 'KSSN: host CSLT meetings, team support', 'Principal: oversee all tiers; positive conditions for learning', 'Secretary: contact families on unverified absences'], trig: 'Escalate when a scholar crosses 10%' },
@@ -176,6 +178,7 @@
     const due = window.S5 && S5.dueCount ? S5.dueCount() : 0, active = window.S5 && S5.activeCount ? S5.activeCount() : 0;
     $('#doorPlans').textContent = active ? `${active} active plan${active === 1 ? '' : 's'}${due ? ' · ' + due + ' due' : ''}` : 'Start a plan with Day 10/20/30 reviews';
     counterUpdate();
+    if (window.SYS) SYS.home();
   }
   let cDays = store.get('pb_cdays', 7), cEnr = store.get('pb_cenr', 180);
   function counterUpdate() {
@@ -340,15 +343,14 @@
   }
   function challenge(sch) {
     const host = $('#chal'); if (!host) return;
-    if (!sch || !sch.length) { host.innerHTML = `<div class="room-empty">Load your school's attendance export below (or try sample data) to see this month's <b>Strive for 5 grade-level challenge</b> and scholars on the cusp.</div>`; return; }
+    if (!sch || !sch.length) { host.innerHTML = `<div class="room-empty">Load your school's attendance export in step 1 (or try sample data) to see this month's <b>Strive for 5 grade-level challenge</b>.</div>`; return; }
     const hasDays = sch.some((s) => !Number.isNaN(s.daysAbs));
     const key = sch.some((s) => s.grade) ? 'grade' : sch.some((s) => s.school) ? 'school' : null;
     const groups = {}; sch.forEach((s) => { const k = key ? (s[key] || '—') : 'All'; (groups[k] = groups[k] || []).push(s); });
     const ok = (s) => hasDays ? s.daysAbs < 5 : s.pct < 5;
     const rows = Object.entries(groups).map(([k, g]) => ({ k, v: Math.round(g.filter(ok).length / g.length * 100), n: g.length })).sort((a, b) => b.v - a.v);
     const cusp = sch.filter((s) => (s.pct >= 8 && s.pct < 10) || (s.pct >= 18 && s.pct < 20)).sort((a, b) => b.pct - a.pct).slice(0, 8);
-    host.innerHTML = `<p class="muted" style="color:#9dbbd4;margin:0 0 10px">Share of scholars ${hasDays ? 'with fewer than 5 days absent' : 'under 5% absent'}, by ${key || 'school'}.</p>${rows.map((r, i) => `<div class="lb-row ${i === 0 ? "top1" : ""}"><span class="gr">${esc(key === 'grade' && /^\d+$/.test(r.k) ? ordinal(r.k) : r.k)}</span><span class="bar"><i style="width:${r.v}%"></i></span><span class="v">${r.v}%</span></div>`).join('')}
-      <div class="cusp"><p class="eyebrow">On the cusp · about to move up a tier</p>${cusp.length ? cusp.map((s) => `<div><span>${esc(s.label)}${s.grade ? ' · Grade ' + esc(s.grade) : ''}</span><span><em>${s.pct}%</em> <button class="btn secondary small" type="button" data-start="${esc(s.label)}" data-pct="${s.pct}" data-school="${esc(s.school)}">Start a plan</button></span></div>`).join('') : '<p class="hint">No scholars between 8–9.9% or 18–19.9%.</p>'}</div>`;
+    host.innerHTML = `<p class="muted" style="color:#9dbbd4;margin:0 0 10px">Share of scholars ${hasDays ? 'with fewer than 5 days absent' : 'under 5% absent'}, by ${key || 'school'}.</p>${rows.map((r, i) => `<div class="lb-row ${i === 0 ? "top1" : ""}"><span class="gr">${esc(key === 'grade' && /^\d+$/.test(r.k) ? ordinal(r.k) : r.k)}</span><span class="bar"><i style="width:${r.v}%"></i></span><span class="v">${r.v}%</span></div>`).join('')}`;
   }
   const ordinal = (n) => { n = Number(n); const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 
@@ -358,9 +360,9 @@
     if (!t) return;
     if (t.dataset.cstep) { cDays = Math.max(0, cDays + Number(t.dataset.cstep)); counterUpdate(); }
     else if (t.dataset.cstart) { e.preventDefault(); if (window.S5) S5.startSupport({ pct: t.dataset.cstart, daysAbs: t.dataset.cdays, daysEnr: t.dataset.cenr }); }
-    else if (t.dataset.ag !== undefined) { agGoto(Number(t.dataset.ag)); }
+    else if (t.dataset.ag !== undefined) { agGoto(Number(t.dataset.ag)); if (window.SYS) SYS.team(AGENDA[Number(t.dataset.ag)].step); }
     else if (t.id === 'agGo') { ag.run = !ag.run; clearInterval(agTimer); if (ag.run) agTimer = setInterval(agTick, 1000); renderAgenda(); }
-    else if (t.id === 'agNext') { if (ag.i < AGENDA.length - 1) agGoto(ag.i + 1); }
+    else if (t.id === 'agNext') { if (ag.i < AGENDA.length - 1) { agGoto(ag.i + 1); if (window.SYS) SYS.team(AGENDA[ag.i].step); } }
     else if (t.id === 'agReset') { ag = { i: 0, left: AGENDA[0].min * 60, run: false, done: [] }; clearInterval(agTimer); renderAgenda(); }
   });
   document.addEventListener('input', (e) => {

@@ -411,7 +411,7 @@
     }).filter((s) => !Number.isNaN(s.pct));
     if (!scholars.length) { renderMap(true); toast('Could not find attendance numbers. Check the column choices.'); return; }
     if (!dashState.group) dashState.group = m.grade >= 0 ? 'grade' : m.school >= 0 ? 'school' : '';
-    $('#dataDash').hidden = false; renderDash(); if (window.PB) PB.challenge(scholars);
+    $('#dataDash').hidden = false; renderDash(); if (window.PB) PB.challenge(scholars); if (window.SYS) SYS.dataChanged();
     $('#dataDash').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function renderDash() {
@@ -490,7 +490,7 @@
   }
 
   /* ---------- team room ---------- */
-  function renderTeam() { if (window.PB) { PB.render('team'); PB.challenge(scholars); } }
+  function renderTeam(arg) { if (window.PB) { PB.render('team'); PB.challenge(scholars); } if (window.SYS) SYS.team(arg && arg[0]); }
 
   /* ---------- router ---------- */
   const VIEWS = ['home', 'ch', 'support', 'cases', 'library', 'practice', 'team', 'families'];
@@ -513,7 +513,7 @@
     if (v === 'support') renderFlow();
     if (v === 'cases') { $('#casesList').hidden = false; $('#caseDetail').hidden = true; renderCases(); }
     if (v === 'practice') renderPractice();
-    if (v === 'team') renderTeam();
+    if (v === 'team') renderTeam(arg);
     if (v === 'ch' || v === 'families') PB.render(v, arg);
     const titles = { home: 'GRPS Attendance Playbook', ch: 'Playbook', support: 'Support a scholar', cases: 'My plans', library: 'Search', practice: 'Practice cases', team: 'Team Room', families: 'Families' };
     document.title = (titles[v] || 'GRPS Attendance Playbook') + ' | Strive for Less Than 5';
@@ -552,6 +552,7 @@
     toast,
     dueCount: () => dueCases().length,
     activeCount: () => allCases().filter((c) => c.status === 'active').length,
+    scholars: () => scholars,
     dueList: () => dueCases().map((u) => Object.assign({ when: statusText(u.st, u.r.due) }, u))
   };
 

@@ -31,27 +31,26 @@
 
 <!-- HOME -->
 <section class="view" id="view-home" aria-labelledby="homeTitle">
-  <div class="hero">
-    <div class="st1 stripes"></div><div class="st2 stripes"></div>
+  <div class="hero sys-hero">
+    <div class="st1 stripes"></div>
     <div class="wrap">
       <div>
-        <h1 id="homeTitle"><small>Strive for less than</small>5 days <em>absent</em></h1>
-        <p class="lead">The GRPS Attendance Playbook, made interactive. Learn it, use it with a scholar, and run your Attendance Team from it.</p>
-      </div>
-      <div class="counter" id="counter">
-        <h2>How many days has a scholar missed?</h2>
-        <div class="ctl"><button class="step" type="button" data-cstep="-1" aria-label="One fewer day">−</button><div class="num" aria-live="polite"><b id="cNum">7</b><span id="cUnit">days missed</span></div><button class="step" type="button" data-cstep="1" aria-label="One more day">+</button></div>
-        <input type="range" id="cRange" min="0" max="45" value="7" aria-label="Days missed">
-        <div class="track" id="cTrack" aria-hidden="true"></div>
-        <div class="track-lab" id="cLab"></div>
-        <div class="res" id="cRes" aria-live="polite"></div>
-        <details><summary>Partway through the year?</summary><div class="enr"><label for="cEnr">School days so far</label><input class="input" id="cEnr" type="number" min="1" max="200" value="180"></div><p class="hint">Use the days the scholar has been enrolled. 180 = a full school year.</p></details>
+        <h1 id="homeTitle"><small>Strive for less than 5</small>starts <em>schoolwide</em></h1>
+        <p class="lead">About 4 in 10 GRPS scholars were chronically absent in 2025-26. That's too many to reach one at a time, so strong Tier 1 systems come first. Tier 2 and Tier 3 supports are built on top of them.</p>
       </div>
     </div>
   </div>
+  <div class="wrap found">
+    <p class="eyebrow">How GRPS supports attendance</p>
+    <h2>Build the foundation, then layer support</h2>
+    <p class="muted">Tap a part of the foundation to see what it looks like, who owns it, and how strong yours is.</p>
+    <div class="pyr" id="pyr"></div>
+    <div id="t1Detail" class="t1-detail" aria-live="polite"></div>
+    <div id="t1Sum" class="t1-sum"></div>
+  </div>
   <div class="wrap" style="padding:0"><div class="doors">
-    <a class="door" href="#support"><b>Support a scholar</b><span>Find the root cause, match an intervention, track Day 10/20/30.</span><span class="cnt" id="doorPlans"></span></a>
-    <a class="door" href="#team"><b>Lead my team</b><span>Meeting agenda, grade-level challenge, who's on the cusp, and who owns what.</span></a>
+    <a class="door" href="#team"><b>Run your team's month</b><span>Look schoolwide, strengthen Tier 1, target groups, then individual plans.</span></a>
+    <a class="door" href="#support"><b>Support a scholar</b><span>Tier 2 and 3: find the root cause, match an intervention, track Day 10/20/30.</span><span class="cnt" id="doorPlans"></span></a>
     <a class="door" href="#families"><b>Families</b><span>Stay home or go? Tips, help, and why every day counts. English &amp; Español.</span></a>
   </div></div>
   <div class="wrap home-ch">
@@ -123,23 +122,24 @@
 
 <!-- TEAM ROOM -->
 <section class="view" id="view-team" aria-labelledby="teamTitle">
-  <div class="room"><div class="wrap">
-    <div>
-      <p class="eyebrow">Attendance Team meeting</p><h1 id="teamTitle" style="font-size:38px">Team Room</h1>
-      <div class="timer" id="agTime" aria-live="off"></div>
-      <div class="row" style="margin-top:12px"><button class="btn orange small" id="agGo" type="button">Start</button><button class="btn secondary small" id="agNext" type="button">Next item</button><button class="btn secondary small" id="agReset" type="button">Reset</button></div>
-      <div class="agenda" id="agList"></div>
-      <p class="hint" style="margin-top:10px">Agenda from the Strive for 5 Attendance Toolkit (Attendance Works). <a href="https://docs.google.com/document/d/1Lj5PQn7NOtlNpvXPDNYD_FQ0jGoF0FGdbzVRx7MP4pA/edit" target="_blank" rel="noopener" style="color:#fff">Blank agenda ↗</a></p>
+  <div class="room cyc-band"><div class="wrap">
+    <div class="cyc-intro">
+      <p class="eyebrow">Attendance Team</p><h1 id="teamTitle">Your team's month</h1>
+      <p class="lead">One repeatable cycle. Start with the whole school, strengthen Tier 1, then narrow to groups and individual scholars.</p>
     </div>
-    <div>
-      <p class="eyebrow">Strive for 5 grade-level challenge</p><h2>Who's leading this month?</h2>
-      <div id="chal"></div>
-      <div class="cusp" style="margin-top:26px"><p class="eyebrow">Plan reviews due this week</p><div id="teamDue"></div></div>
-    </div>
+    <nav class="cyc" id="cycNav" aria-label="Attendance Team cycle"></nav>
+    <details class="meet" id="meetBox"><summary>Run the meeting with a timer</summary>
+      <div class="meet-in">
+        <div><div class="timer" id="agTime" aria-live="off"></div>
+          <div class="row" style="margin-top:12px"><button class="btn orange small" id="agGo" type="button">Start</button><button class="btn secondary small" id="agNext" type="button">Next item</button><button class="btn secondary small" id="agReset" type="button">Reset</button></div>
+          <p class="hint" style="margin-top:10px">Follows the cycle. Adapted from the Strive for 5 Attendance Toolkit (Attendance Works). <a href="https://docs.google.com/document/d/1Lj5PQn7NOtlNpvXPDNYD_FQ0jGoF0FGdbzVRx7MP4pA/edit" target="_blank" rel="noopener" style="color:#fff">Blank agenda ↗</a></p></div>
+        <div class="agenda" id="agList"></div>
+      </div>
+    </details>
   </div></div>
   <div class="wrap page">
-    <p class="eyebrow">School data</p><h2>Load your attendance export</h2>
-    <p class="muted">Synergy U-CHRON 027 works best. The file is read only in this browser. Nothing is uploaded or saved.</p>
+    <div class="cyc-panel" data-panel="1">
+      <div class="panel-head"><p class="eyebrow">Step 1</p><h2>Look schoolwide</h2><p class="muted">Start with the whole school, not a list of names. How many scholars are chronically absent, and where is it concentrated? The file is read only in this browser. Nothing is uploaded or saved. Synergy U-CHRON 027 works best.</p></div>
     <div id="dataIntake">
       <div class="drop" id="dropZone">
         <p style="margin:0 0 10px"><strong>Drop a CSV file here</strong> or</p>
@@ -151,9 +151,27 @@
     </div>
     <div id="dataMap" hidden></div>
     <div id="dataDash" hidden></div>
-
+      <div class="flow-nav" id="p1Next" hidden><span></span><button class="btn orange" type="button" data-cyc="2">Next: strengthen Tier 1 →</button></div>
+    </div>
+    <div class="cyc-panel" data-panel="2" hidden>
+      <div class="panel-head"><p class="eyebrow">Step 2</p><h2>Strengthen Tier 1</h2><p class="muted">Tier 1 reaches every scholar, so it moves the schoolwide rate the most. Rate your foundation together, then choose one schoolwide move for the month.</p></div>
+      <div id="t1Move"></div>
+      <div class="t1-check" id="t1Check"></div>
+      <div class="room room-card section"><p class="eyebrow">Strive for 5 grade-level challenge</p><h3>Who's leading this month?</h3><div id="chal"></div></div>
+    </div>
+    <div class="cyc-panel" data-panel="3" hidden>
+      <div class="panel-head"><p class="eyebrow">Step 3</p><h2>Target groups</h2><p class="muted">When many scholars in a grade, group or route share a pattern, fix the system around them before writing individual plans.</p></div>
+      <div id="groupBox"></div>
+    </div>
+    <div class="cyc-panel" data-panel="4" hidden>
+      <div class="panel-head"><p class="eyebrow">Step 4</p><h2>Individual plans</h2><p class="muted">Tier 2 and Tier 3 scholars get a plan matched to their root cause, with Day 10/20/30 reviews. These plans build on the Tier 1 foundation; they don't replace it.</p></div>
+      <div class="grid g2">
+        <div class="room room-card"><p class="eyebrow">Plan reviews due this week</p><div class="cusp" style="margin:0"><div id="teamDue"></div></div></div>
+        <div class="card"><h3>Start or review a plan</h3><p class="muted">Guided steps from attendance level to a matched intervention.</p><div class="row"><a class="btn orange" href="#support">Support a scholar</a><a class="btn secondary" href="#cases">My plans</a></div></div>
+      </div>
     <div class="section"><p class="eyebrow">GRPS Attendance Support &amp; Escalation Framework · April 2026</p><h2>Who owns what, by tier</h2><div class="esc" id="escBox"></div>
       <div class="readmore"><a href="https://drive.google.com/file/d/1F-wNamt2IWeF1FkubeOC7-vZ2T1Elltc/view" target="_blank" rel="noopener">Framework one-sheet</a><a href="https://melatkins2-ops.github.io/grps-fss-kssn-integration-test/" target="_blank" rel="noopener">FSS + KSSN: how we work together</a><a href="#ch/6/team">Building an effective team (Playbook p. 34)</a></div></div>
+    </div>
     <div class="section"><p class="eyebrow">Ready to use</p><h2>Scripts, letters &amp; handouts</h2>
       <div class="readmore"><a href="https://drive.google.com/file/d/10csNmw6Jk6imqUhQyjwgJI5HV5RpfySD/view" target="_blank" rel="noopener">Phone call scripts</a><a href="https://drive.google.com/file/d/1ovJDrZJnd7O3kUrF7DcY9JrxiYoI54Gs/view" target="_blank" rel="noopener">Robocall script</a><a href="https://drive.google.com/file/d/1oChZkNGgm8356GYjHxZ44ZB22RiEEtVT/view" target="_blank" rel="noopener">Script for Tier II</a><a href="https://drive.google.com/file/d/1J2AaSOxpfirDoZHMWPt1J784af0fr3HY/view" target="_blank" rel="noopener">"Over 10 days or 5 in a row" letter</a><a href="https://drive.google.com/drive/folders/1oGadjP_ptnrLB5fbD7iIqitSX1Xfq1Ar" target="_blank" rel="noopener">GRPS break letters</a><a href="https://www.attendanceworks.org/resources/student-attendance-success-plans/" target="_blank" rel="noopener">Scholar success plans</a><a href="https://drive.google.com/file/d/1YjBbAqap5u7RN-4EayWhiVp9rwKQczzn/view" target="_blank" rel="noopener">K–5 tips handout</a><a href="https://drive.google.com/file/d/12YPW9UZ1AJrDj-0idnBp1cgqZRyikPTh/view" target="_blank" rel="noopener">6–12 tips handout</a><a href="tools/10_20_30_Day_Review_Template.csv">10/20/30 review template</a><a href="https://www.attendanceworks.org/resources/self-assessment/" target="_blank" rel="noopener">Self-assessments</a></div></div>
   </div>
@@ -189,6 +207,7 @@
 
 <script src="js/engine.js"></script>
 <script src="js/playbook.js"></script>
+<script src="js/systems.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
