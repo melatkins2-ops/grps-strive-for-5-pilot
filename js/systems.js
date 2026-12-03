@@ -102,6 +102,95 @@
       <div class="readmore">${p.go.map(([l, h]) => `<a href="${esc(h)}"${/\.md$/.test(h) ? ' download' : ''}>${esc(l)}</a>`).join('')}</div>`;
   }
 
+  /* ---------- Resource kit: concrete tools for each step and each Tier 1 practice ---------- */
+  const D = (id) => 'https://drive.google.com/file/d/' + id + '/view';
+  const AWU = 'https://attendanceworks.org/wp-content/uploads/';
+  const RES = {
+    agenda: ['GRPS Attendance Team agenda (blank)', 'Template', 'Copy it for each monthly meeting.', [['Open', 'https://docs.google.com/document/d/1Lj5PQn7NOtlNpvXPDNYD_FQ0jGoF0FGdbzVRx7MP4pA/edit']]],
+    agendaCycle: ['Meeting agenda in cycle order', 'Template', 'The four steps with times, roles and notes.', [['Download', 'tools/Attendance_Team_Agenda.md']]],
+    framework: ['GRPS Attendance Support and Escalation Framework', 'Guide', 'Who does what at each tier.', [['Open', D('1F-wNamt2IWeF1FkubeOC7-vZ2T1Elltc')]]],
+    strategic: ['GRPS and Attendance Works strategic plan', 'Guide', '', [['Open', D('1ZmDGBl0g6whzpTR10c5wGvrksXbJBrJu')]]],
+    synPage: ['Which Synergy report?', 'Guide', 'Searchable, daily or period, counts vs. names.', [['Open', '#ch/5/synergy']]],
+    synPdf: ['GRPS Synergy attendance report guide', 'Guide', 'The district\'s one-page report list.', [['Open', D('1QEwsX-Ac8NuTk_9O0v0Y-kGQggnZVEWn')]]],
+    synMore: ['Additional attendance Synergy reports', 'Guide', 'GRPS staff sign-in.', [['Open', 'https://grpublicschools.sharepoint.com/:b:/s/AtkinsShare/EcUKeMYdOulLkESzIHQB4UcBgG5rd-aFzW4-RbXr_LVUeQ?e=i6hWkm']]],
+    analytics: ['Synergy Analytics dashboard catalog', 'Guide', 'Dashboards for trends by grade and group.', [['Open', 'https://docs.google.com/document/d/1HHGuB9pJl2tNw50jkkS1B8ctIvIxEj6q-lIlKvVUJNw/edit']]],
+    awTeams: ['Guidance for school attendance teams', 'Guide', 'Attendance Works: who is on the team and how it runs.', [['PDF', 'https://www.attendanceworks.org/wp-content/uploads/2019/06/Attendance-Works-Guidance-for-SCHOOL-Attendance-Teams-1.14.2023.pdf']]],
+    teaming: ['Tier 1 attendance teaming routine checklist', 'Checklist', 'Meetings, roles, data routines (WA OSPI).', [['PDF', 'https://www.k12.wa.us/sites/default/files/2024-03/attendance-teaming-routine-checklist.pdf']]],
+    teamAssess: ['Attendance team self-assessment', 'Checklist', 'Rate how well your team works.', [['PDF', 'https://www.attendanceworks.org/wp-content/uploads/2019/02/Attendance-Team-Self-Assessment-rev-2-4-19.pdf']]],
+    selfAssess: ['School attendance self-assessment', 'Checklist', 'Attendance Works: rate your school\'s practices.', [['Open', 'https://www.attendanceworks.org/resources/self-assessment/']]],
+    condBrief: ['Using chronic absence data to improve conditions for learning', 'Guide', 'The four positive conditions, explained.', [['Open', D('1c0zjfUzVlD9OFdudHQ8DcVxpTMUSZmKA')]]],
+    pclSlides: ['Positive conditions: strategies and barriers', 'Slides', 'Use with staff.', [['Open', 'https://docs.google.com/presentation/d/1sEFCsZSZtVnaiOrCDr1nMUK2ERnaKxQ4/edit']]],
+    relmap: ['Relationship mapping', 'Tool', 'Find scholars with no connection to an adult, then assign one.', [['Open', 'https://mcc.gse.harvard.edu/educators-relationship-mapping']]],
+    welcome: ['Welcome students to school', 'Toolkit', 'Attendance Works: greetings, belonging, first days.', [['Open', 'https://www.attendanceworks.org/resources/welcome-students-to-school/']]],
+    circles: ['Community building circles', 'Guide', '', [['Open', D('18x_WMW3faQ44wx_XOuRpPNSTfPkByLOz')]]],
+    q50: ['50 community-building questions for scholars', 'Handout', '', [['Open', D('1qhp4Ccl70sJffmFoECVikOG6yfcSkD4I')]]],
+    recog: ['Attendance recognition: tips and ideas', 'Guide', 'Recognize good and improved attendance, not bribes.', [['Open', 'https://www.attendanceworks.org/?p=21041']]],
+    incent: ['Establishing schoolwide attendance incentives', 'Handout', 'Attendance Works tips.', [['PDF', 'https://www.attendanceworks.org/wp-content/uploads/2017/09/incentives.pdf']]],
+    cert: ['Attendance certificate template', 'Template', 'Tailor it for good or improved attendance.', [['Open', 'https://awareness.attendanceworks.org/attendance-incentives-contests/']]],
+    leader: ['U-CHRON 026 leaderboard', 'Report', 'For the grade-level challenge and data walls.', [['Report guide', '#ch/5/synergy']]],
+    merch: ['Order Strive for Less Than 5 merchandise', 'Form', '', [['Open', D('13G6vKtC-s870xmIABvXW4S5SP-Tz-9FI')]]],
+    brochure: ['Strive for Less Than 5 brochure', 'Handout', 'For families.', [['English', D('1EW_e2pjlZYIHKKT2coU0IsfnUAQr7ehm')], ['Español', D('1mFTYWpkaE0l1mZcI9deXWiuL_zD2AYRT')], ['KY', D('1k964VUd_lbJWJDrt9wIUVxOcvCwmZ8Hn')], ['SW', D('1dLJEzgXgNnAfeG95ZwxyUunQIFBGPIov')]]],
+    flyer: ['Strive for 5 flyer (8.5 × 11)', 'Handout', '', [['English', D('1bVCaeFG1KVt7oOh6k1EZ_gP38lZUA0bO')], ['Español', D('13Qqae4iWYxZ15FOkfT0aI2skrUHdrI9D')]]],
+    poster: ['Strive for 5 poster (11 × 17)', 'Handout', 'For hallways and the front office.', [['Open', D('1qhFM7r8p6PZq_DCm-DCzK4XRlBlIoycy')]]],
+    breakLetters: ['GRPS break letters', 'Letter', 'Send before each break.', [['Open', 'https://drive.google.com/drive/folders/1oGadjP_ptnrLB5fbD7iIqitSX1Xfq1Ar']]],
+    winter: ['Winter attendance tips for parents', 'Handout', '', [['Open', D('1i59SOWDSp3yOVfgJ9vqKBPkq8CRUAhOs')]]],
+    famPage: ['Families page', 'Handout', '"Should my child go today?" and tips by age, English and Español.', [['Open', '#families']]],
+    awFam: ['Attendance Works family handouts', 'Handout', 'By grade, many languages.', [['Open', 'https://www.attendanceworks.org/resources/handouts-for-families/']]],
+    sick: ['When is sick too sick for school?', 'Handout', 'Attendance Works, many languages.', [['English', AWU + '2019/06/Attendance-Works-When-Is-Sick-Too-Sick-092524.pdf'], ['More languages', AWU + '2019/06/AW-When-is-Sick-Too-Sick-for-School-102924.zip']]],
+    phone: ['Phone call scripts', 'Script', 'For same-day and follow-up calls.', [['Open', D('10csNmw6Jk6imqUhQyjwgJI5HV5RpfySD')]]],
+    robo: ['Robocall script', 'Script', '', [['Open', D('1ovJDrZJnd7O3kUrF7DcY9JrxiYoI54Gs')]]],
+    caring: ['Caring conversation guide', 'Script', 'Questions to ask a scholar and family.', [['Download', 'tools/Caring_Conversation_Guide.md']]],
+    rootcause: ['Root-cause interview guide', 'Script', 'Find the reason before choosing a fix.', [['Download', 'tools/Root_Cause_Interview_Guide.md']]],
+    tier2: ['Script for Tier II', 'Script', '', [['Open', D('1oChZkNGgm8356GYjHxZ44ZB22RiEEtVT')]]],
+    over10: ['"Over 10 days or 5 in a row" letter', 'Letter', '', [['Open', D('1J2AaSOxpfirDoZHMWPt1J784af0fr3HY')]]],
+    successPlan: ['Student attendance success plans', 'Template', 'Attendance Works, for families and scholars.', [['Open', 'https://www.attendanceworks.org/resources/student-attendance-success-plans/']]],
+    planCsv: ['Attendance plan template', 'Template', 'Spreadsheet.', [['Download', 'tools/Attendance_Plan_Template.csv']]],
+    review: ['10/20/30-day review template', 'Template', 'Spreadsheet.', [['Download', 'tools/10_20_30_Day_Review_Template.csv']]],
+    avi: ['Action vs. intervention quick reference', 'Handout', '', [['Open', 'tools/Action_vs_Intervention_Quick_Reference.html']]],
+    tiered: ['Tiered absence intervention strategies', 'Guide', '', [['Open', 'https://docs.google.com/document/d/1dHTYdTj5wu_pVKyzuigMOx2SI_NOdzFlegYNIWn_l-o/edit']]],
+    playlist: ['Playlist: interventions for chronic absenteeism', 'Guide', '', [['Open', 'https://docs.google.com/spreadsheets/d/1snQRg5QdLiK-AhtXpVO0iav3bgHV2FFo/edit']]],
+    futureEd: ['Attendance Playbook: smart strategies', 'Guide', 'FutureEd and Attendance Works: Tier 1–3 strategies with evidence.', [['Open', 'https://www.future-ed.org/attendance-playbook/']]],
+    healthy: ['Addressing health-related chronic absence', 'Toolkit', 'Healthy Schools Campaign.', [['PDF', 'https://healthyschoolscampaign.org/wp-content/uploads/2017/02/Addressing_Health-Related_Chronic_Absenteeism_Toolkit_for_Action_Full.pdf']]],
+    toolkit56: ['Attendance toolkit (56 pp.)', 'Toolkit', '', [['Open', D('1UvciawVD0sCPWwMg1sOnO260Budb7G7N')]]],
+    success43: ['Attendance success toolkit (43 pp.)', 'Toolkit', '', [['Open', D('1wTjxtTEaHfmbEKI3rtMurPw0iEOOb73P')]]],
+    strat16: ['Successful attendance strategies (16 pp.)', 'Guide', '', [['Open', D('1no51ZcvBdclLVxj8BNyzBNuDuYwy8vCU')]]],
+    fss: ['Family Support Specialist overview', 'Guide', '', [['Open', D('1cC7onuuS8GkBDJguCNOMftWqGMpmkZO3')]]],
+    fssKssn: ['FSS + KSSN: how we work together', 'Guide', '', [['Open', 'https://melatkins2-ops.github.io/grps-fss-kssn-integration-test/']]],
+    findhelp: ['Findhelp', 'Tool', 'Free and low-cost help near any address.', [['Open', 'https://www.findhelp.org/']]],
+    two11: ['2-1-1 (Heart of West Michigan United Way)', 'Tool', '', [['Open', 'https://www.hwmuw.org/211']]],
+    u032: ['U-CHRON 032 Chronic by Section', 'Report', 'Which sections have the most scholars at risk.', [['Report guide', '#ch/5/synergy']]],
+    near: ['ATD406 / ATP405 Student List by Attendance', 'Report', 'Scholars close to 10%. Names stay in Synergy.', [['Report guide', '#ch/5/synergy']]],
+    tru: ['U-TRU-004 and U-TRU-007', 'Report', 'Family Support contact sheet and truancy checklist.', [['Report guide', '#ch/5/synergy']]],
+    supportFlow: ['Support a scholar', 'Tool', 'Guided steps to a matched plan with Day 10/20/30 reviews.', [['Open', '#support']]],
+    lessonData: ['Lesson: reading your data by grade and subgroup', 'Lesson', '8 minutes.', [['Open', '#learn/data']]],
+    lessonRC: ['Lesson: finding the root cause', 'Lesson', '8 minutes.', [['Open', '#learn/root-cause']]],
+    lessonWork: ['Lesson: did it work? Day 10/20/30 reviews', 'Lesson', '6 minutes.', [['Open', '#learn/did-it-work']]]
+  };
+  const STEP_RES = {
+    1: [['For the meeting', ['agenda', 'agendaCycle', 'framework']], ['Reports and data', ['synPage', 'synPdf', 'synMore', 'analytics', 'lessonData']], ['Check how your team works', ['teaming', 'teamAssess', 'awTeams', 'selfAssess']]],
+    2: [['For any practice', ['selfAssess', 'strategic', 'futureEd']]],
+    3: [['Find the pattern', ['u032', 'near', 'rootcause', 'lessonRC']], ['Choose a group fix', ['futureEd', 'playlist', 'tiered', 'healthy', 'findhelp', 'two11']], ['Go deeper', ['toolkit56', 'success43', 'strat16']]],
+    4: [['Talk with the scholar and family', ['caring', 'rootcause', 'tier2', 'phone']], ['Letters, plans and reviews', ['over10', 'successPlan', 'planCsv', 'review', 'avi', 'lessonWork']], ['Family Support Specialists', ['fss', 'fssKssn', 'tru', 'supportFlow']]]
+  };
+  const T1_RES = {
+    conditions: ['condBrief', 'pclSlides', 'relmap', 'welcome', 'circles', 'q50'],
+    recognize: ['recog', 'incent', 'cert', 'leader', 'merch'],
+    engage: ['brochure', 'flyer', 'poster', 'breakLetters', 'winter', 'famPage', 'awFam'],
+    data: ['synPage', 'analytics', 'teaming', 'awTeams', 'lessonData'],
+    outreach: ['phone', 'robo', 'caring', 'sick', 'welcome'],
+    barriers: ['findhelp', 'two11', 'healthy', 'fssKssn', 'fss']
+  };
+  const resLinkAttrs = (h) => h.charAt(0) === '#' ? '' : /\.(md|csv)$/.test(h) ? ' download' : ' target="_blank" rel="noopener"';
+  function resCards(ids) {
+    return `<div class="res-grid">${ids.filter((id) => RES[id]).map((id) => { const [t, type, note, links] = RES[id];
+      return `<div class="res"><span class="res-type rt-${type.toLowerCase()}">${esc(type)}</span><b>${esc(t)}</b>${note ? `<p>${esc(note)}</p>` : ''}<div class="res-links">${links.map(([l, h]) => `<a href="${esc(h)}"${resLinkAttrs(h)}>${esc(l)}</a>`).join('')}</div></div>`; }).join('')}</div>`;
+  }
+  function resKit(step) {
+    const groups = STEP_RES[step] || []; if (!groups.length) return '';
+    return `<section class="res-kit"><h3>Resources for this step</h3>${groups.map(([h, ids]) => `<h4>${esc(h)}</h4>${resCards(ids)}`).join('')}</section>`;
+  }
+  function mountKits() { [1, 2, 3, 4].forEach((n) => { const p = $(`.cyc-panel[data-panel="${n}"]`); if (!p) return; let k = $('.res-kit-host', p); if (!k) { k = document.createElement('div'); k.className = 'res-kit-host'; p.appendChild(k); } if (!k.dataset.done) { k.innerHTML = resKit(n); k.dataset.done = '1'; } }); }
+
   /* ---------- Step 1: guided data talk (reports stay in Synergy) ---------- */
   const mKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
   const prevKey = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
@@ -190,6 +279,7 @@
     if (!$('#cycNav')) return;
     renderCycle();
     $$('.cyc-panel').forEach((p) => { p.hidden = Number(p.dataset.panel) !== step; });
+    mountKits();
     if (step === 1) renderStep1();
     if (step === 2) renderStep2();
     if (step === 3) renderStep3();
@@ -201,11 +291,12 @@
     const r = ratings(), m = move(), sug = suggestion();
     $('#t1Check').innerHTML = `<div class="card"><div class="spread"><h3>How strong is our foundation?</h3><span class="muted small">${esc(summaryLine().text)}</span></div>
       <p class="muted small" style="margin-top:0">Rate each practice together. Saved on this device.</p>
-      ${TIER1.map((p) => `<div class="chk-row"><div><b>${esc(p.name)}</b><span>${esc(p.check)}</span><details class="t1-more"><summary>What it looks like · who owns it</summary><p>${esc(p.why)}</p><ul>${p.looks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p><b>Owner:</b> ${esc(p.owner)}</p><div class="readmore">${p.go.map(([l, h]) => `<a href="${esc(h)}"${/\.md$/.test(h) ? ' download' : ''}>${esc(l)}</a>`).join('')}</div></details></div>${rateSeg(p, 'team')}</div>`).join('')}</div>`;
+      ${TIER1.map((p) => `<div class="chk-row"><div><b>${esc(p.name)}</b><span>${esc(p.check)}</span><details class="t1-more"><summary>What it looks like · who owns it</summary><p>${esc(p.why)}</p><ul>${p.looks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p><b>Owner:</b> ${esc(p.owner)}</p>${T1_RES[p.k] ? resCards(T1_RES[p.k]) : ''}<div class="readmore">${p.go.map(([l, h]) => `<a href="${esc(h)}"${/\.md$/.test(h) ? ' download' : ''}>${esc(l)}</a>`).join('')}</div></details></div>${rateSeg(p, 'team')}</div>`).join('')}</div>`;
     const pick = m ? m.k : (sug ? sug.k : TIER1[0].k);
     const mp = m && TIER1.find((p) => p.k === m.k);
     $('#t1Move').innerHTML = m && !m.editing ? `<div class="move-card"><p class="eyebrow">This month's schoolwide move</p><h3>${esc(mp ? mp.name : '')}</h3>
         ${m.what ? `<p>${esc(m.what)}</p>` : ''}<p class="small">${m.owner ? `<b>Owner:</b> ${esc(m.owner)} · ` : ''}${m.check ? `<b>Check at:</b> ${esc(niceDate(m.check))}` : ''}</p>
+        ${mp && T1_RES[mp.k] ? `<p class="eyebrow" style="margin-top:12px">Use these for ${esc(mp.name.toLowerCase())}</p>${resCards(T1_RES[mp.k])}` : ''}
         <div class="row"><button class="btn secondary small" type="button" id="mvEdit">Edit</button><button class="btn secondary small" type="button" id="mvDone">Done: choose next month's move</button></div></div>`
       : `<div class="card move-form"><h3>Choose one schoolwide move for this month</h3>${sug && !m ? `<p class="muted small">Suggested from your ${Object.keys(ratings()).length ? 'ratings and ' : ''}step 1 data talk: <b>${esc(sug.name)}</b>.</p>` : ''}
         <div class="grid g2">
@@ -213,8 +304,8 @@
           <div><label class="field" for="mvOwner">Owner</label><input class="input" id="mvOwner" value="${esc(m ? m.owner : '')}" placeholder="Name or role, like Principal or 3rd-grade team"></div>
           <div style="grid-column:1/-1"><label class="field" for="mvWhat">What we'll do</label><input class="input" id="mvWhat" value="${esc(m ? m.what : '')}" placeholder="Same-day calls for every unverified absence, starting Monday"></div>
           <div><label class="field" for="mvCheck">Check progress at</label><input class="input" id="mvCheck" type="date" value="${esc(m ? m.check : nextMonth())}"></div>
-        </div><p class="hint" id="mvLooks"></p><div class="row" style="margin-top:12px"><button class="btn orange" type="button" id="mvSave">Save this month's move</button>${m ? '<button class="btn ghost" type="button" id="mvCancel">Cancel</button>' : ''}</div></div>`;
-    const looks = () => { const p = TIER1.find((x) => x.k === $('#mvK').value); $('#mvLooks').textContent = p ? 'Looks like: ' + p.looks.join('; ') + '.' : ''; };
+        </div><p class="hint" id="mvLooks"></p><div id="mvRes"></div><div class="row" style="margin-top:12px"><button class="btn orange" type="button" id="mvSave">Save this month's move</button>${m ? '<button class="btn ghost" type="button" id="mvCancel">Cancel</button>' : ''}</div></div>`;
+    const looks = () => { const p = TIER1.find((x) => x.k === $('#mvK').value); $('#mvLooks').textContent = p ? 'Looks like: ' + p.looks.join('; ') + '.' : ''; $('#mvRes').innerHTML = p && T1_RES[p.k] ? `<p class="eyebrow" style="margin-top:10px">Ready-to-use resources</p>${resCards(T1_RES[p.k])}` : ''; };
     if ($('#mvK')) { $('#mvK').onchange = looks; looks(); }
     if ($('#mvSave')) $('#mvSave').onclick = () => {
       const v = { k: $('#mvK').value, owner: $('#mvOwner').value.trim(), what: $('#mvWhat').value.trim(), check: $('#mvCheck').value, saved: new Date().toISOString().slice(0, 10) };
