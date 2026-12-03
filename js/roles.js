@@ -199,7 +199,7 @@
     const l = LESSONS.find((x) => x.id === id) || LESSONS[0];
     const box = $('#learnBox'); if (!box) return;
     const i = LESSONS.indexOf(l), nx = LESSONS[(i + 1) % LESSONS.length];
-    box.innerHTML = `<p class="crumbs"><a href="#home">My role</a> · <a href="#library">Library</a> · Lesson</p>
+    box.innerHTML = `<p class="crumbs"><a href="#home">My role</a> · Lesson</p>
       <article class="lesson"><p class="eyebrow">Lesson · ${l.min} minutes</p><h1>${esc(l.t)}</h1><p class="lesson-idea">${esc(l.idea)}</p>
       <h2>What to know and do</h2><ol>${l.do.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
       <div class="check"><h2>Check yourself</h2><p><b>${esc(l.q[0])}</b></p><div class="check-opts">${l.q[1].map((o, j) => `<button type="button" class="opt" data-opt="${j}">${esc(o)}</button>`).join('')}</div><div id="checkOut" aria-live="polite"></div></div>

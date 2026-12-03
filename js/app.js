@@ -549,14 +549,14 @@
   function showView(v, arg) {
     if (v !== 'families') document.documentElement.lang = 'en';
     $$('.view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
-    const tab = { cases: 'support', practice: 'support', ch: 'library', learn: 'library', messages: 'library', interventions: 'library' }[v] || v;
+    const tab = { cases: 'support', practice: 'support', ch: 'library', learn: 'home', messages: 'library', interventions: 'library' }[v] || v;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (v === 'home') { renderHome(); if (window.ROLES) ROLES.home(); }
     if (v === 'calendar' && window.ROLES) ROLES.calendar();
     if (v === 'learn' && window.ROLES) ROLES.lesson(arg && arg[0]);
     if (v === 'messages' && window.KIT) KIT.messages(arg && arg[0]);
     if (v === 'interventions' && window.KIT) KIT.interventions(arg && arg[0]);
-    if (v === 'library') { if (window.PB && PB.spine) PB.spine(); if (window.ROLES) ROLES.lessons(); }
+    if (v === 'library') { if (window.PB && PB.spine) PB.spine(); if (window.KIT) KIT.library(); if (typeof renderResources === 'function' && !$('#resourceGrid .card, #resourceGrid [data-open], #resourceGrid article')) renderResources(); }
     if (v === 'support') renderFlow();
     if (v === 'cases') { $('#casesList').hidden = false; $('#caseDetail').hidden = true; renderCases(); }
     if (v === 'practice') renderPractice();
@@ -584,7 +584,7 @@
     if (t.dataset.openRes !== undefined) { openDetail(t.dataset.openRes); return; }
     if (t.dataset.review !== undefined) { const el = $('#reviewCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
-  function searchLibrary(text) { location.hash = '#library'; const qi = document.getElementById('q'); qi.value = text; renderResources(); pbHits(); qi.focus(); }
+  function searchLibrary(text) { location.hash = '#library'; const qi = document.getElementById('q'); qi.value = text; renderResources(); if (window.KIT) KIT.library(); pbHits(); qi.focus(); }
 
   window.S5 = {
     schoolDays: () => Number(schoolDaysSoFar()) || 0,
