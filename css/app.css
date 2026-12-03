@@ -825,3 +825,29 @@ table.data td.r,table.data th.r{text-align:right}
 .rt-lesson,.rt-tool{background:#fff6d6;color:#7a5a00}
 .move-card .res-grid,.move-form .res-grid,.t1-more .res-grid{margin-top:8px}
 .t1-more .res-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+
+/* Message bank + intervention library */
+.lib-feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:16px}
+.lib-card{display:block;border:2px solid var(--line);border-top:5px solid var(--orange);padding:16px 18px;text-decoration:none;color:var(--ink)}
+.lib-card:hover{border-color:var(--blue);border-top-color:var(--orange)}
+.lib-card b{display:block;font-family:var(--head);text-transform:uppercase;color:var(--blue);font-size:20px;font-weight:600}
+.lib-card span{color:var(--muted)}
+.msg-jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.msg-jump button{border:1.5px solid var(--line);background:#fff;padding:6px 11px;font:600 14px Barlow,sans-serif;color:var(--blue);cursor:pointer;border-radius:999px}
+.msg{border-top:1px solid var(--line);padding:22px 0;scroll-margin-top:90px}
+.msg.flash{background:var(--peach);box-shadow:0 0 0 12px var(--peach)}
+.msg h2{font-size:22px;margin:0 0 2px}
+.msg-fmts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:10px}
+.msg-fmt{background:var(--paper);padding:12px 14px}
+.fmt-tag{font-size:12.5px;font-weight:700;color:var(--orange-d);text-transform:uppercase;letter-spacing:.04em}
+.msg-fmt pre{white-space:pre-wrap;font:15.5px/1.5 Barlow,sans-serif;margin:8px 0 0;color:var(--ink)}
+.msg-link{display:inline-block;margin-top:4px;font-weight:700;font-size:14.5px}
+.iv{border-top:1px solid var(--line);scroll-margin-top:90px}
+.iv summary{cursor:pointer;padding:14px 0;list-style-position:outside}
+.iv summary b{font-size:18px;color:var(--blue)}.iv summary small{display:block;color:var(--muted);font-size:14.5px}
+.iv-body{padding:0 0 18px}
+.iv-why{font-size:17px;margin:0 0 10px}
+.iv-cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.iv-cols{grid-template-columns:minmax(0,1fr)}}
+.iv-cols ol,.iv-cols ul{margin:4px 0 0;padding-left:20px}.iv-cols li{margin-bottom:6px}
+.signs li::marker{color:var(--t1)}

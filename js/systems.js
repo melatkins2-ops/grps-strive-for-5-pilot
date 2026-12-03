@@ -164,20 +164,24 @@
     supportFlow: ['Support a scholar', 'Tool', 'Guided steps to a matched plan with Day 10/20/30 reviews.', [['Open', '#support']]],
     lessonData: ['Lesson: reading your data by grade and subgroup', 'Lesson', '8 minutes.', [['Open', '#learn/data']]],
     lessonRC: ['Lesson: finding the root cause', 'Lesson', '8 minutes.', [['Open', '#learn/root-cause']]],
+    msgBank: ['Family message bank', 'Script', 'Texts, emails and call scripts for every attendance moment, English and Español.', [['Open', '#messages']]],
+    msgNear: ['Close-to-10% outreach message', 'Script', 'Caring text, email and call script, English and Español.', [['Open', '#messages/near-10']]],
+    msgSame: ['Same-day absence check-in', 'Script', 'Text, email and call script.', [['Open', '#messages/missed-today']]],
+    ivLib: ['Intervention library', 'Guide', 'Step-by-step interventions by root cause, with signs they\'re working.', [['Open', '#interventions']]],
     lessonWork: ['Lesson: did it work? Day 10/20/30 reviews', 'Lesson', '6 minutes.', [['Open', '#learn/did-it-work']]]
   };
   const STEP_RES = {
-    1: [['For the meeting', ['agenda', 'agendaCycle', 'framework']], ['Reports and data', ['synPage', 'synPdf', 'synMore', 'analytics', 'lessonData']], ['Check how your team works', ['teaming', 'teamAssess', 'awTeams', 'selfAssess']]],
+    1: [['For the meeting', ['agenda', 'agendaCycle', 'framework']], ['After the meeting', ['msgNear', 'msgBank']], ['Reports and data', ['synPage', 'synPdf', 'synMore', 'analytics', 'lessonData']], ['Check how your team works', ['teaming', 'teamAssess', 'awTeams', 'selfAssess']]],
     2: [['For any practice', ['selfAssess', 'strategic', 'futureEd']]],
-    3: [['Find the pattern', ['u032', 'near', 'rootcause', 'lessonRC']], ['Choose a group fix', ['futureEd', 'playlist', 'tiered', 'healthy', 'findhelp', 'two11']], ['Go deeper', ['toolkit56', 'success43', 'strat16']]],
-    4: [['Talk with the scholar and family', ['caring', 'rootcause', 'tier2', 'phone']], ['Letters, plans and reviews', ['over10', 'successPlan', 'planCsv', 'review', 'avi', 'lessonWork']], ['Family Support Specialists', ['fss', 'fssKssn', 'tru', 'supportFlow']]]
+    3: [['Find the pattern', ['u032', 'near', 'rootcause', 'lessonRC']], ['Choose a group fix', ['ivLib', 'futureEd', 'playlist', 'tiered', 'healthy', 'findhelp', 'two11']], ['Go deeper', ['toolkit56', 'success43', 'strat16']]],
+    4: [['Talk with the scholar and family', ['caring', 'rootcause', 'tier2', 'phone', 'msgSame']], ['Choose the intervention', ['ivLib', 'supportFlow']], ['Letters, plans and reviews', ['over10', 'successPlan', 'planCsv', 'review', 'avi', 'lessonWork']], ['Family Support Specialists', ['fss', 'fssKssn', 'tru', 'supportFlow']]]
   };
   const T1_RES = {
     conditions: ['condBrief', 'pclSlides', 'relmap', 'welcome', 'circles', 'q50'],
     recognize: ['recog', 'incent', 'cert', 'leader', 'merch'],
-    engage: ['brochure', 'flyer', 'poster', 'breakLetters', 'winter', 'famPage', 'awFam'],
+    engage: ['msgBank', 'brochure', 'flyer', 'poster', 'breakLetters', 'winter', 'famPage', 'awFam'],
     data: ['synPage', 'analytics', 'teaming', 'awTeams', 'lessonData'],
-    outreach: ['phone', 'robo', 'caring', 'sick', 'welcome'],
+    outreach: ['msgSame', 'msgNear', 'phone', 'robo', 'caring', 'sick', 'welcome'],
     barriers: ['findhelp', 'two11', 'healthy', 'fssKssn', 'fss']
   };
   const resLinkAttrs = (h) => h.charAt(0) === '#' ? '' : /\.(md|csv)$/.test(h) ? ' download' : ' target="_blank" rel="noopener"';

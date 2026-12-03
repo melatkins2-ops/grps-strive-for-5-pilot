@@ -535,7 +535,7 @@
   function renderTeam(arg) { if (window.PB) { PB.render('team'); PB.challenge(scholars); } if (window.SYS) SYS.team(arg && arg[0]); }
 
   /* ---------- router ---------- */
-  const VIEWS = ['home', 'ch', 'support', 'cases', 'library', 'practice', 'team', 'families', 'calendar', 'learn'];
+  const VIEWS = ['home', 'ch', 'support', 'cases', 'library', 'practice', 'team', 'families', 'calendar', 'learn', 'messages', 'interventions'];
   function route() {
     const h = location.hash.replace(/^#/, '');
     if (h.startsWith('resource=')) { if (!$('.view.active')) showView('library'); return; } // detail modal opens over the current view
@@ -549,18 +549,20 @@
   function showView(v, arg) {
     if (v !== 'families') document.documentElement.lang = 'en';
     $$('.view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
-    const tab = { cases: 'support', practice: 'support', ch: 'library', learn: 'library' }[v] || v;
+    const tab = { cases: 'support', practice: 'support', ch: 'library', learn: 'library', messages: 'library', interventions: 'library' }[v] || v;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (v === 'home') { renderHome(); if (window.ROLES) ROLES.home(); }
     if (v === 'calendar' && window.ROLES) ROLES.calendar();
     if (v === 'learn' && window.ROLES) ROLES.lesson(arg && arg[0]);
+    if (v === 'messages' && window.KIT) KIT.messages(arg && arg[0]);
+    if (v === 'interventions' && window.KIT) KIT.interventions(arg && arg[0]);
     if (v === 'library') { if (window.PB && PB.spine) PB.spine(); if (window.ROLES) ROLES.lessons(); }
     if (v === 'support') renderFlow();
     if (v === 'cases') { $('#casesList').hidden = false; $('#caseDetail').hidden = true; renderCases(); }
     if (v === 'practice') renderPractice();
     if (v === 'team') renderTeam(arg);
     if (v === 'ch' || v === 'families') PB.render(v, arg);
-    const titles = { home: 'My role', ch: 'Playbook', support: 'Support a scholar', cases: 'My plans', library: 'Library', practice: 'Practice cases', team: 'Schoolwide', families: 'Families', calendar: 'Attendance calendar', learn: 'Lesson' };
+    const titles = { home: 'My role', ch: 'Playbook', support: 'Support a scholar', cases: 'My plans', library: 'Library', practice: 'Practice cases', team: 'Schoolwide', families: 'Families', calendar: 'Attendance calendar', learn: 'Lesson', messages: 'Family message bank', interventions: 'Intervention library' };
     document.title = (titles[v] || 'GRPS Attendance Playbook') + ' | Strive for Less Than 5';
     if (!(v === 'ch' && arg && arg[1])) window.scrollTo(0, 0);
     renderChrome();

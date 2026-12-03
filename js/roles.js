@@ -91,6 +91,7 @@
     ['2027-06-01', 'cheer', 'Celebrate improved attendance', 'Recognize scholars who improved, not only perfect attendance.', ['principal', 'teacher', 'kssn']],
     ['2027-06-04', 'team', 'Year-end review and next year\'s plan', 'What worked schoolwide? Which Tier 1 practices will you strengthen next year?', TEAMR.concat(['district'])]
   ].map(([d, kind, t, txt, roles]) => ({ d, kind, t, txt, roles }));
+  const MSG_FOR = (t) => /every day counts/i.test(t) ? 'start' : /Labor Day|Oct 19|Nov 2|Mid-Winter|Mar 15|Memorial/.test(t) ? 'long-weekend' : /Thanksgiving Break|Before-break|Spring Break/.test(t) && /Before/i.test(t) ? 'before-break' : /reason to come/.test(t) ? 'half-days' : /Welcome/i.test(t) ? 'welcome-back' : /early warning/i.test(t) ? 'near-10' : /improved/i.test(t) ? 'improved' : null;
   const KIND = { family: 'Family message', team: 'Attendance Team', welcome: 'Welcome back', cheer: 'Recognition' };
   const MONTHS = ['2026-08', '2026-09', '2026-10', '2026-11', '2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06'];
   let calRole = store.get('s5_cal_role', 'mine');
@@ -111,7 +112,7 @@
         <button class="btn secondary small" type="button" id="calIcs">Add to my calendar (.ics)</button></div>
       <div class="cal-legend">${Object.entries(KIND).map(([k, l]) => `<span class="k-${k}">${l}</span>`).join('')}<span class="k-dist">District calendar</span></div>
       ${MONTHS.map((mo) => {
-        const items = list.filter((m) => m.d.startsWith(mo)).map((m) => ({ d: m.d, html: `<div class="mo ${m.d < t ? 'past' : ''} ${next && m === next ? 'next' : ''}"><time>${nice(m.d)}</time><div><span class="kind k-${m.kind}">${KIND[m.kind]}</span><b>${esc(m.t)}</b><p>${esc(m.txt)}</p></div></div>` }))
+        const items = list.filter((m) => m.d.startsWith(mo)).map((m) => ({ d: m.d, html: `<div class="mo ${m.d < t ? 'past' : ''} ${next && m === next ? 'next' : ''}"><time>${nice(m.d)}</time><div><span class="kind k-${m.kind}">${KIND[m.kind]}</span><b>${esc(m.t)}</b><p>${esc(m.txt)}</p>${MSG_FOR(m.t) ? `<a class="msg-link" href="#messages/${MSG_FOR(m.t)}">Ready-to-send message →</a>` : ''}</div></div>` }))
           .concat(DISTRICT.filter(([d]) => d.startsWith(mo)).map(([d, txt]) => ({ d, html: `<div class="mo dist ${d < t ? 'past' : ''}"><time>${nice(d)}</time><div><span class="kind k-dist">District calendar</span><b>${esc(txt)}</b></div></div>` })))
           .sort((a, b) => a.d.localeCompare(b.d));
         const label = parse(mo + '-15').toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
