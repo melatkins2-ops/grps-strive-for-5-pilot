@@ -138,7 +138,7 @@
         : `<div class="miss-grid one"><div><label class="field" for="fPct">Absence %</label><input class="input" id="fPct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="${esc(flow.pct)}" placeholder="e.g., 14"></div></div>
         <p class="hint"><button type="button" class="link-btn" data-mode="days">Use days absent instead</button></p>`}
         <div id="attResult" aria-live="polite"></div>
-        <p class="hint">Don't have the numbers? <a href="#data">Look them up from a school export</a>.</p>
+        <p class="hint">Don't have the numbers? Run <b>ATD201</b> (daily, K–8) or <b>ATP201</b> (period, 6–12) for the scholar in Synergy. <a href="#ch/5/synergy">Report guide</a></p>
         <div id="attNav"></div>`;
       const sync = () => {
         if (days) { flow.daysAbs = $('#fAbs').value; flow.daysEnr = $('#fEnr').value; } else flow.pct = $('#fPct').value;
@@ -363,11 +363,11 @@
     const headers = (rows.shift() || []).map((h) => h.trim());
     return { headers, rows: rows.map((r) => headers.map((_, i) => (r[i] || '').trim())) };
   }
-  const FIELDS = [['id', 'Scholar ID'], ['name', 'Name (shown as initials)'], ['grade', 'Grade'], ['school', 'School'], ['absPct', 'Absence %'], ['attPct', 'Attendance %'], ['daysAbs', 'Days absent'], ['daysEnr', 'Days enrolled'], ['group', 'Extra group (e.g., subgroup)']];
+  const FIELDS = [['grade', 'Grade'], ['school', 'School'], ['absPct', 'Absence %'], ['attPct', 'Attendance %'], ['daysAbs', 'Days absent'], ['daysEnr', 'Days enrolled'], ['group', 'Extra group (e.g., subgroup)']];
   function detectMapping(h) {
     const find = (re, not) => h.findIndex((x) => re.test(x) && !(not && not.test(x)));
     return {
-      id: find(/(^|\b)(student|scholar|perm|local)?\s*(id|number|#)\b|perm/i, /grade|school/i), name: find(/name/i), grade: find(/grade|^gr\b/i), school: find(/school|building|site/i),
+      id: -1, name: -1, grade: find(/grade|^gr\b/i), school: find(/school|building|site/i),
       absPct: find(/(absen|absence|chronic).*(%|pct|percent|rate)|^%\s*absent/i), attPct: find(/(attend|ada).*(%|pct|percent|rate)|^%\s*attend|^ada$/i),
       daysAbs: find(/(days?\s*absent|absences|abs\w*\s*days|total\s*abs)/i, /%|pct|percent|rate/i), daysEnr: find(/(enroll|membership|member|possible|days\s*in)/i), group: -1
     };
@@ -383,14 +383,20 @@
   function loadData(text, label) {
     const d = parseCSV(text);
     if (!d.headers.length || !d.rows.length) { toast('No rows found. Include a header row.'); return; }
-    dataset = Object.assign(d, { label }); mapping = detectMapping(d.headers);
+    // Privacy: drop any column that could identify a scholar before anything else reads the file.
+    const pii = /name|first|last|middle|student\s*(id|#|no|num)|\bid\b|perm|local\s*id|uic|ssn|birth|dob|address|street|city|zip|phone|e-?mail|parent|guardian|contact/i;
+    const drop = d.headers.map((h, i) => pii.test(h) && !/grade|school|building|absen|attend|enroll|days|%|pct|percent|rate/i.test(h) ? i : -1).filter((i) => i >= 0);
+    const keep = d.headers.map((_, i) => i).filter((i) => !drop.includes(i));
+    const dropped = drop.map((i) => d.headers[i]);
+    d.headers = keep.map((i) => d.headers[i]); d.rows = d.rows.map((r) => keep.map((i) => r[i]));
+    dataset = Object.assign(d, { label, dropped }); mapping = detectMapping(d.headers);
     const ok = mapping.absPct >= 0 || mapping.attPct >= 0 || (mapping.daysAbs >= 0 && mapping.daysEnr >= 0);
     renderMap(!ok); if (ok) buildDash();
   }
   function renderMap(open) {
     const h = dataset.headers;
     $('#dataMap').hidden = false;
-    $('#dataMap').innerHTML = `<details class="drawer" ${open ? 'open' : ''}><summary>Columns: ${esc(dataset.label)} · ${dataset.rows.length} rows</summary><div>
+    $('#dataMap').innerHTML = `${dataset.dropped && dataset.dropped.length ? `<div class="callout green small"><b>Removed before reading: ${dataset.dropped.length} column${dataset.dropped.length === 1 ? '' : 's'} that could identify scholars</b> (${esc(dataset.dropped.join(', '))}). Nothing from them was read, shown or kept.</div>` : ''}<details class="drawer" ${open ? 'open' : ''}><summary>Columns: ${esc(dataset.label)} · ${dataset.rows.length} rows</summary><div>
       <p class="muted small">Check how columns were read. Change any that are wrong, then update.</p>
       <div class="map-grid">${FIELDS.map(([k, l]) => `<div><label class="field small" for="map_${k}">${l}</label><select class="input" id="map_${k}"><option value="-1">—</option>${h.map((x, i) => `<option value="${i}" ${mapping[k] === i ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`).join('')}</div>
       <div class="row" style="margin-top:12px"><button class="btn" type="button" id="mapGo">Update dashboard</button><button class="btn ghost" type="button" id="dataReset">Use different data</button></div></div></details>`;
@@ -406,13 +412,57 @@
     const initials = (n) => String(n).split(/[\s,]+/).filter(Boolean).map((p) => p[0].toUpperCase()).join('').slice(0, 3);
     scholars = dataset.rows.map((r, i) => {
       const pct = rowPct(r, m, scale);
-      const label = m.id >= 0 && r[m.id] ? r[m.id] : m.name >= 0 && r[m.name] ? initials(r[m.name]) + '-' + (i + 1) : 'Row ' + (i + 1);
+      const label = 'Row ' + (i + 1);
       return { label, grade: m.grade >= 0 ? r[m.grade] : '', school: m.school >= 0 ? r[m.school] : '', group: m.group >= 0 ? r[m.group] : '', pct, daysAbs: m.daysAbs >= 0 ? parseFloat(r[m.daysAbs]) : NaN };
     }).filter((s) => !Number.isNaN(s.pct));
     if (!scholars.length) { renderMap(true); toast('Could not find attendance numbers. Check the column choices.'); return; }
     if (!dashState.group) dashState.group = m.grade >= 0 ? 'grade' : m.school >= 0 ? 'school' : '';
     $('#dataDash').hidden = false; renderDash(); if (window.PB) PB.challenge(scholars); if (window.SYS) SYS.dataChanged();
     $('#dataDash').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  /* ---------- counts entry (U-CHRON 028): no scholar-level data ---------- */
+  const CATS = [['sat', 'Satisfactory', 'under 5%', 2], ['risk', 'At risk', '5–9.9%', 7.5], ['mod', 'Moderate chronic', '10–19.9%', 15], ['sev', 'Severe chronic', '20%+', 25]];
+  const monthKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+  const monthName = (k) => { const [y, m] = k.split('-').map(Number); return new Date(y, m - 1, 15).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }); };
+  let countRows = store.get('s5_counts', null) || [{ label: 'Whole school', sat: '', risk: '', mod: '', sev: '' }];
+  const SAMPLE_COUNTS = [['K', 6, 6, 5, 5], ['1st', 9, 7, 4, 2], ['2nd', 10, 6, 4, 2], ['3rd', 13, 6, 2, 1], ['4th', 11, 7, 3, 1], ['5th', 7, 6, 5, 4]];
+  function renderCounts() {
+    const box = $('#countsBox'); if (!box) return;
+    box.innerHTML = `<div class="card counts"><div class="spread"><h3>Your school's numbers</h3><span class="muted small">From U-CHRON 028 · counts only</span></div>
+      <p class="muted small">Enter how many scholars are in each category. Add a row per grade to compare grades, or use one row for the whole school.</p>
+      <div class="table-wrap"><table class="data cnt"><thead><tr><th>Grade or group</th>${CATS.map(([, l, b]) => `<th>${l}<br><small>${b}</small></th>`).join('')}<th><span class="sr">Remove</span></th></tr></thead>
+      <tbody>${countRows.map((r, i) => `<tr><td><input class="input" data-ci="${i}" data-ck="label" value="${esc(r.label)}" aria-label="Row ${i + 1} grade or group"></td>${CATS.map(([k, l]) => `<td><input class="input num" type="number" min="0" inputmode="numeric" data-ci="${i}" data-ck="${k}" value="${esc(r[k])}" aria-label="${esc(r.label || 'Row ' + (i + 1))}: ${l}"></td>`).join('')}<td>${countRows.length > 1 ? `<button type="button" class="btn ghost small" data-cdel="${i}" aria-label="Remove row ${i + 1}">✕</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn secondary small" id="cAdd">+ Add a grade or group</button><button type="button" class="btn ghost small" id="sampleData">Try sample numbers</button><button type="button" class="btn ghost small" id="cClear">Clear</button></div>
+      <div class="row" style="margin-top:14px"><button type="button" class="btn orange" id="cGo">Show our school</button><span class="muted small" id="cMsg"></span></div>
+      <p class="hint">Saved on this device as ${monthName(monthKey())}'s numbers, so next month shows the change.</p></div>`;
+    $$('#countsBox [data-ci]').forEach((el) => el.addEventListener('input', () => { countRows[Number(el.dataset.ci)][el.dataset.ck] = el.value; }));
+    $$('#countsBox [data-cdel]').forEach((b) => b.onclick = () => { countRows.splice(Number(b.dataset.cdel), 1); renderCounts(); });
+    $('#cAdd').onclick = () => { if (countRows.length === 1 && countRows[0].label === 'Whole school') countRows[0].label = ''; countRows.push({ label: '', sat: '', risk: '', mod: '', sev: '' }); renderCounts(); const ins = $$('#countsBox [data-ck=label]'); ins[ins.length - 1].focus(); };
+    $('#cClear').onclick = () => { countRows = [{ label: 'Whole school', sat: '', risk: '', mod: '', sev: '' }]; renderCounts(); };
+    $('#sampleData').onclick = () => { countRows = SAMPLE_COUNTS.map(([label, sat, risk, mod, sev]) => ({ label, sat, risk, mod, sev })); renderCounts(); useCounts(true); };
+    $('#cGo').onclick = () => useCounts(false);
+  }
+  function useCounts(sample) {
+    const rows = countRows.map((r) => Object.assign({}, r, { label: String(r.label || '').trim() })).filter((r) => CATS.some(([k]) => Number(r[k]) > 0));
+    if (!rows.length) { $('#cMsg').textContent = 'Enter at least one count.'; return; }
+    if (rows.some((r) => CATS.some(([k]) => r[k] !== '' && (Number(r[k]) < 0 || !Number.isInteger(Number(r[k])))))) { $('#cMsg').textContent = 'Counts must be whole numbers.'; return; }
+    const grouped = rows.length > 1;
+    scholars = [];
+    rows.forEach((r, gi) => CATS.forEach(([k, , , pct]) => { for (let n = 0; n < Number(r[k] || 0); n++) scholars.push({ label: '', grade: grouped ? (r.label || 'Group ' + (gi + 1)) : '', school: '', group: '', pct, daysAbs: NaN }); }));
+    if (!sample) { store.set('s5_counts', countRows); const snaps = store.get('s5_snapshots', {}); snaps[monthKey()] = summary(); store.set('s5_snapshots', snaps); }
+    dataset = { label: sample ? 'Sample numbers' : 'Your numbers', headers: [], rows: [], sample: !!sample };
+    dashState.group = grouped ? 'grade' : '';
+    $('#dataDash').hidden = false; renderDash(); if (window.PB) PB.challenge(scholars); if (window.SYS) SYS.dataChanged();
+    $('#dataDash').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function summary() { const n = scholars.length, c = scholars.filter((s) => s.pct >= 10).length; return { n, chronic: c, rate: n ? Math.round(c / n * 1000) / 10 : 0, sev: scholars.filter((s) => s.pct >= 20).length }; }
+  function trendHtml() {
+    if (dataset && dataset.sample) return '<p class="hint">Sample numbers. Enter your own to save them by month.</p>';
+    const snaps = store.get('s5_snapshots', {}); const keys = Object.keys(snaps).sort();
+    if (!keys.length) return '';
+    return `<div class="card section"><h2>Month by month</h2><p class="muted small">Saved each time you enter numbers. Did the schoolwide moves change the rate?</p>
+      <div class="table-wrap"><table class="data"><thead><tr><th>Month</th><th class="r">Scholars</th><th class="r">Chronically absent</th><th class="r">Change</th><th class="r">Severe (20%+)</th></tr></thead><tbody>${keys.map((k, i) => { const v = snaps[k], p = i ? snaps[keys[i - 1]] : null, ch = p ? Math.round((v.rate - p.rate) * 10) / 10 : null;
+        return `<tr><td>${monthName(k)}</td><td class="r">${v.n}</td><td class="r">${v.rate}%</td><td class="r">${ch == null ? '—' : `<b style="color:var(--${ch > 0 ? 't3' : 't1'})">${ch > 0 ? '+' : ''}${ch} pts</b>`}</td><td class="r">${v.sev}</td></tr>`; }).join('')}</tbody></table></div></div>`;
   }
   function renderDash() {
     const n = scholars.length;
@@ -434,22 +484,14 @@
         <div class="kpi"><b>${n}</b><span>scholars</span></div>
         <div class="kpi k3"><b>${pc(t2.length + t3.length)}%</b><span>chronically absent (${t2.length + t3.length} at 10%+)</span></div>
         <div class="kpi"><b>${t3.length}</b><span>Tier 3 · 20%+ absent</span></div>
-        <div class="kpi k1"><b>${onTrack == null ? near : onTrack}</b><span>${onTrack == null ? 'near the line · 8–9.9%' : 'on track · fewer than 5 days absent'}</span></div></div>
+        <div class="kpi k1"><b>${t1.filter((s) => s.pct >= 5).length}</b><span>at risk · 5–9.9% · Tier 1 outreach now</span></div></div>
       <div class="card"><h2>Tiers</h2><div class="stack" role="img" aria-label="Tier 1 ${pc(t1.length)}%, Tier 2 ${pc(t2.length)}%, Tier 3 ${pc(t3.length)}%"><i style="width:${pc(t1.length)}%;background:#7cc49a"></i><i style="width:${pc(t2.length)}%;background:#f0b44c"></i><i style="width:${pc(t3.length)}%;background:#e0685e"></i></div>
         <div class="legend"><span><i style="background:#7cc49a"></i>Tier 1 · ${t1.length} (${pc(t1.length)}%)</span><span><i style="background:#f0b44c"></i>Tier 2 · ${t2.length} (${pc(t2.length)}%)</span><span><i style="background:#e0685e"></i>Tier 3 · ${t3.length} (${pc(t3.length)}%)</span>${onTrack != null ? `<span>· ${near} near the line (8–9.9%)</span>` : ''}</div>
         <div class="spread" style="margin-top:16px"><h3>Chronic absence by group</h3><select class="input" id="dashGroup" style="max-width:200px" aria-label="Group by">${groupOpts.map(([k, l]) => `<option value="${k}" ${dashState.group === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
         ${dashState.group ? `<div class="bars">${gkeys.map((k) => { const g = groups[k], gn = g.length, g2 = g.filter((s) => s.pct >= 10 && s.pct < 20).length, g3 = g.filter((s) => s.pct >= 20).length; return `<div class="bar-row"><span>${esc(k)} <span class="muted small">(${gn})</span></span><span class="track" role="img" aria-label="${esc(k)}: ${Math.round((g2 + g3) / gn * 100)}% chronically absent"><i style="width:${g2 / gn * 100}%;background:#f0b44c"></i><i style="width:${g3 / gn * 100}%;background:#e0685e"></i></span><b>${Math.round((g2 + g3) / gn * 100)}%</b></div>`; }).join('')}</div>` : '<p class="muted small">Choose a grouping to compare.</p>'}
         <p class="hint">Patterns show where to look, not why. Use scholar and family voice to find the root cause before choosing interventions.</p></div>
-      <div class="card section"><div class="spread"><h2>Who needs follow-up</h2><div class="row"><button class="btn secondary small" type="button" id="dashExport">Export Tier 2–3 list</button></div></div>
-        <div class="row" style="margin:6px 0 12px"><select class="input" id="dashTier" style="max-width:220px" aria-label="Filter tier">${[['all', 'All scholars'], ['t3', 'Tier 3 (20%+)'], ['t2', 'Tier 2 (10–19%)'], ['near', 'Near the line (8–9.9%)'], ['t1', 'Tier 1 (under 10%)']].map(([k, l]) => `<option value="${k}" ${dashState.tier === k ? 'selected' : ''}>${l}</option>`).join('')}</select><input class="input" id="dashQ" style="max-width:240px" placeholder="Search ID or grade" value="${esc(dashState.q)}" aria-label="Search scholars"></div>
-        <div class="table-wrap"><table class="data"><thead><tr>${[['label', 'Scholar'], ['grade', 'Grade'], ['school', 'School'], ['pct', 'Absence'], ['daysAbs', 'Days absent']].filter(([k]) => k === 'label' || k === 'pct' || scholars.some((s) => k === 'daysAbs' ? !Number.isNaN(s.daysAbs) : s[k])).map(([k, l]) => `<th data-sort="${k}" aria-sort="${dashState.sort === k ? (dashState.dir > 0 ? 'ascending' : 'descending') : 'none'}">${l}${dashState.sort === k ? (dashState.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}<th>Next step</th></tr></thead>
-        <tbody>${rows.slice(0, 400).map((s) => `<tr><td>${esc(s.label)}</td>${scholars.some((x) => x.grade) ? `<td>${esc(s.grade)}</td>` : ''}${scholars.some((x) => x.school) ? `<td>${esc(s.school)}</td>` : ''}<td>${tierPill(s.pct)}</td>${scholars.some((x) => !Number.isNaN(x.daysAbs)) ? `<td>${Number.isNaN(s.daysAbs) ? '' : s.daysAbs}</td>` : ''}<td>${caseIds.has(String(s.label).trim()) ? '<span class="status done">Has a plan</span>' : s.pct >= 10 ? `<button class="btn small secondary" type="button" data-start="${esc(s.label)}" data-pct="${s.pct}" data-school="${esc(s.school)}">Start a plan</button>` : '<span class="muted small">Universal supports</span>'}</td></tr>`).join('')}</tbody></table></div>
-        ${rows.length > 400 ? `<p class="hint">Showing the first 400 of ${rows.length}. Filter or search to narrow.</p>` : `<p class="hint">${rows.length} shown.</p>`}</div>`;
+      ${trendHtml()}`;
     $('#dashGroup').onchange = (e) => { dashState.group = e.target.value; renderDash(); };
-    $('#dashTier').onchange = (e) => { dashState.tier = e.target.value; renderDash(); };
-    $('#dashQ').oninput = (e) => { dashState.q = e.target.value; const pos = e.target.selectionStart; renderDash(); const el = $('#dashQ'); el.focus(); el.setSelectionRange(pos, pos); };
-    $$('#dataDash th[data-sort]').forEach((th) => th.onclick = () => { const k = th.dataset.sort; dashState.dir = dashState.sort === k ? -dashState.dir : (k === 'pct' || k === 'daysAbs' ? -1 : 1); dashState.sort = k; renderDash(); });
-    $('#dashExport').onclick = () => { const list = scholars.filter((s) => s.pct >= 10).sort((a, b) => b.pct - a.pct); download('Strive5_Follow_Up_List.csv', ['Scholar,Grade,School,Absence %,Tier,Days absent'].concat(list.map((s) => [s.label, s.grade, s.school, s.pct, tierInfo(s.pct).tier, Number.isNaN(s.daysAbs) ? '' : s.daysAbs].map(csvCell).join(','))).join('\n'), 'text/csv'); };
   }
   function sampleCSV() {
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -567,7 +609,7 @@
   dz.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) f.text().then((t) => loadData(t, f.name)); });
   $('#pasteToggle').onclick = () => { $('#pasteBox').hidden = !$('#pasteBox').hidden; if (!$('#pasteBox').hidden) $('#pasteArea').focus(); };
   $('#pasteGo').onclick = () => loadData($('#pasteArea').value, 'Pasted data');
-  $('#sampleData').onclick = () => loadData(sampleCSV(), 'Sample data (fictional scholars)');
+  renderCounts();
   $('#caseFilter').onchange = renderCases; $('#caseSearch').oninput = renderCases;
   $('#exportJson').onclick = () => download('Strive5_Cases_' + iso(today()) + '.json', JSON.stringify({ app: 'strive5', version: 1, exported: new Date().toISOString(), cases: allCases() }, null, 1), 'application/json');
   $('#exportCsv').onclick = () => download('Strive5_Cases_' + iso(today()) + '.csv', ['Local ID,School,Status,Start,Baseline %,Current %,Tier,Root cause,Need,Primary intervention,Owner,Next review,Next due'].concat(allCases().map((c) => { const r = nextReview(c); return [c.localId, c.school, c.status, c.start, c.baselinePct, c.currentPct, c.tier, c.root, c.need, (c.interventions[0] || {}).name, c.owner, r ? 'Day ' + r.day : '', r ? r.due : ''].map(csvCell).join(','); })).join('\n'), 'text/csv');

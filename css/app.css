@@ -746,3 +746,20 @@ body{background:#fff}
 .lesson-group h3{font-size:16px;margin:10px 0 2px}
 .meet .timer small{display:block;font-size:15px;margin-top:4px}
 .lesson-row .muted{white-space:nowrap}
+.lib-jump a{border:1.5px solid var(--line);background:#fff;padding:7px 13px;font:600 14.5px Barlow,sans-serif;color:var(--blue);border-radius:999px;text-decoration:none}
+.privacy{margin-top:0}
+.callout.small{font-size:14.5px}
+.counts h3{margin:0}
+table.cnt th{font-size:13.5px;vertical-align:bottom}table.cnt th small{font-weight:400;color:var(--muted)}
+table.cnt td{padding:4px}table.cnt .input{min-height:40px;padding:6px 8px;font-size:16px}
+table.cnt .input.num{width:88px;text-align:right}
+table.data td.r,table.data th.r{text-align:right}
+.syn-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0}
+.syn-tools .input{max-width:300px}
+.syn-list h4{margin:16px 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.syn-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.syn-row .code{font-family:var(--head);font-weight:600;color:var(--blue);font-size:16px}
+.syn-row b{color:var(--ink)}.syn-row p{margin:2px 0 6px;font-size:15px;color:var(--muted)}
+.syn-tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;margin:0 6px 4px 0;background:#eef2f5;color:var(--muted)}
+.pv-c{background:var(--t1-bg);color:var(--t1)}.pv-n{background:#eef2f5;color:#46596b}.pv-s{background:#e8f1fa;color:var(--blue)}.pv-q{background:var(--t2-bg);color:var(--t2)}
+@media(max-width:560px){.syn-row{grid-template-columns:minmax(0,1fr);gap:2px}}

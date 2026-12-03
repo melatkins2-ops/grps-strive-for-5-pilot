@@ -188,16 +188,16 @@
     if (!sch.length) { $('#groupBox').innerHTML = `<div class="empty">Load your attendance export in step 1 to see which grades and groups are highest and who is close to crossing a tier line.<br><button class="btn orange" type="button" data-cyc="1" style="margin-top:12px">Go to step 1</button></div>${fixes}`; return; }
     const groups = groupStats(sch);
     const overall = Math.round(sch.filter((s) => s.pct >= 10).length / sch.length * 1000) / 10;
-    const near10 = sch.filter((s) => s.pct >= 8 && s.pct < 10), near20 = sch.filter((s) => s.pct >= 18 && s.pct < 20).sort((a, b) => b.pct - a.pct);
+    const atRisk = sch.filter((s) => s.pct >= 5 && s.pct < 10), sev = sch.filter((s) => s.pct >= 20);
     const top = groups.slice(0, 6);
     const max = Math.max(overall, ...top.map((g) => g.rate), 1);
     $('#groupBox').innerHTML = `<div class="grid g2">
       <div class="card"><h3>Where chronic absence is concentrated</h3><p class="muted small">Groups of 5 or more, highest first. School overall: <b>${overall}%</b>.</p>
         ${top.length ? `<div class="gbars">${top.map((g) => `<div class="gbar ${g.rate > overall ? 'hi' : ''}"><span>${esc(g.label)} <small>(${g.chronic} of ${g.n})</small></span><span class="trk"><i style="width:${g.rate / max * 100}%"></i><u style="left:${overall / max * 100}%" title="School overall"></u></span><b>${g.rate}%</b></div>`).join('')}</div><p class="hint">The line marks the school overall. Groups above it are where a group-level fix pays off most.</p>` : '<p class="muted">Add a grade, school or group column to your export to compare groups.</p>'}</div>
       <div class="card"><h3>Early warning</h3>
-        <div class="ew"><b>${near10.length}</b><span>scholars at 8–9.9% absent. <b>Tier 1 outreach now</b> keeps them from becoming chronically absent.</span></div>
-        <div class="ew"><b>${near20.length}</b><span>scholars at 18–19.9%, close to Tier 3. Check that each has a working plan.</span></div>
-        ${near20.length ? `<div class="cusp-list">${near20.slice(0, 6).map((s) => `<div><span>${esc(s.label)}${s.grade ? ' · Grade ' + esc(s.grade) : ''} · <em>${s.pct}%</em></span><button class="btn secondary small" type="button" data-start="${esc(s.label)}" data-pct="${s.pct}" data-school="${esc(s.school || '')}">Start a plan</button></div>`).join('')}</div>` : ''}
+        <div class="ew"><b>${atRisk.length}</b><span>scholars <b>at risk</b> (5–9.9% absent). Tier 1 outreach now keeps them from becoming chronically absent.</span></div>
+        <div class="ew"><b>${sev.length}</b><span>scholars in <b>severe chronic absence</b> (20%+). Check that each has a working plan.</span></div>
+        <p class="hint">To see who they are, run <b>ATD406</b> (daily, K–8) or <b>ATP405</b> (period, 6–12) in Synergy, where access is protected. <a href="#ch/5/synergy">Report guide</a></p>
       </div></div>${fixes}`;
   }
 

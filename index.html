@@ -110,15 +110,20 @@
   </div></div>
   <div class="wrap page">
     <div class="cyc-panel" data-panel="1">
-      <div class="panel-head"><p class="eyebrow">Step 1</p><h2>Look schoolwide</h2><p class="muted">Start with the whole school, not a list of names. How many scholars are chronically absent, and where is it concentrated? The file is read only in this browser. Nothing is uploaded or saved. Synergy U-CHRON 027 works best.</p></div>
+      <div class="panel-head"><p class="eyebrow">Step 1</p><h2>Look schoolwide</h2><p class="muted">Start with the whole school, not a list of names. How many scholars are chronically absent, and where is it concentrated? You only need counts, never names.</p></div>
     <div id="dataIntake">
-      <div class="drop" id="dropZone">
-        <p style="margin:0 0 10px"><strong>Drop a CSV file here</strong> or</p>
-        <div class="row" style="justify-content:center"><label class="btn" for="csvFile">Choose a file</label><input id="csvFile" type="file" accept=".csv,text/csv,.txt" class="sr">
-        <button class="btn secondary" id="pasteToggle" type="button">Paste data</button><button class="btn ghost" id="sampleData" type="button">Try sample data</button></div>
-        <p class="hint">One row per scholar with an absence %, an attendance %, or days absent and days enrolled. A local ID and grade help.</p>
-      </div>
-      <div id="pasteBox" hidden style="margin-top:12px"><label class="field" for="pasteArea">Paste rows (with a header row)</label><textarea class="input" id="pasteArea" rows="6" placeholder="ID,Grade,Days Absent,Days Enrolled"></textarea><button class="btn" id="pasteGo" type="button" style="margin-top:8px">Use pasted data</button></div>
+      <div class="callout green privacy"><b>No names or student IDs here.</b> This step only needs counts. Use Synergy <b>U-CHRON 028</b> (Cumulative CA Status), which counts scholars in each chronic absence category. Reports that list scholars by name, like U-CHRON 027, stay in Synergy, where access is protected. <a href="#ch/5/synergy">Which report?</a></div>
+      <div id="countsBox"></div>
+      <details class="drawer" style="margin-top:16px"><summary>Or load a spreadsheet without names</summary><div>
+        <p class="muted small">For a custom export (for example, U-CHRON 025 raw data with the identifying columns deleted). Remove names, student IDs and birthdates first. If a file still has them, those columns are removed before anything is read, and no scholar is ever listed.</p>
+        <div class="drop" id="dropZone">
+          <p style="margin:0 0 10px"><strong>Drop a CSV file here</strong> or</p>
+          <div class="row" style="justify-content:center"><label class="btn" for="csvFile">Choose a file</label><input id="csvFile" type="file" accept=".csv,text/csv,.txt" class="sr">
+          <button class="btn secondary" id="pasteToggle" type="button">Paste data</button></div>
+          <p class="hint">One row per scholar with grade and an absence %, attendance %, or days absent and days enrolled.</p>
+        </div>
+        <div id="pasteBox" hidden style="margin-top:12px"><label class="field" for="pasteArea">Paste rows (with a header row)</label><textarea class="input" id="pasteArea" rows="6" placeholder="Grade,Days Absent,Days Enrolled"></textarea><button class="btn" id="pasteGo" type="button" style="margin-top:8px">Use pasted data</button></div>
+      </div></details>
     </div>
     <div id="dataMap" hidden></div>
     <div id="dataDash" hidden></div>
@@ -166,7 +171,7 @@
 <section class="view" id="view-library" aria-labelledby="libTitle">
   <div class="band"><div class="wrap"><p class="eyebrow">Library</p><h1 id="libTitle">Playbook, lessons and resources</h1><p class="lead">Read the Playbook chapter by chapter, take a short lesson for your role, or describe a situation to find what to do.</p></div></div>
   <div class="wrap page">
-  <nav class="lib-jump" aria-label="In the library"><button type="button" data-jump="lib-pb">The Playbook</button><button type="button" data-jump="lib-learn">Lessons by role</button><button type="button" data-jump="lib-search">Find a resource</button><button type="button" data-jump="lib-scripts">Scripts and handouts</button></nav>
+  <nav class="lib-jump" aria-label="In the library"><button type="button" data-jump="lib-pb">The Playbook</button><button type="button" data-jump="lib-learn">Lessons by role</button><button type="button" data-jump="lib-search">Find a resource</button><button type="button" data-jump="lib-scripts">Scripts and handouts</button><a href="#ch/5/synergy">Synergy report guide</a></nav>
   <section class="lib-sec" id="lib-pb"><p class="eyebrow">The Playbook</p><h2>Chapter by chapter</h2><p class="muted">Each chapter is a short read with something to try. Chapters you've opened are marked.</p><div class="spine" id="spine"></div></section>
   <section class="lib-sec" id="lib-learn"><p class="eyebrow">Lessons</p><h2>Short lessons by role</h2><div id="lessonList"></div></section>
   <section id="resources" class="lib-sec"><p class="eyebrow" id="lib-search">Find a resource</p><h2>Describe the situation</h2><p class="muted">Try "misses every Monday," "caregiver says absences are excused," or "no ride after a schedule change."</p>

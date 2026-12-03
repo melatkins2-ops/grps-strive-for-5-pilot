@@ -12,7 +12,7 @@ The GRPS Attendance Playbook made interactive and easier to use. It's a static s
 | **Schoolwide** | The Attendance Team's monthly cycle: 1 Look schoolwide (load an export), 2 Strengthen Tier 1 (rate the six practices, choose one schoolwide move, grade-level challenge), 3 Target groups (where chronic absence is concentrated, early warning, systemic fixes), 4 Individual plans (reviews due, escalation framework). The timed meeting agenda follows the same steps. |
 | **Scholars** | Tier 2 and 3: a guided flow from days absent to a matched plan, My plans with Day 10/20/30 reviews (school days, from the district calendar), and practice cases. |
 | **Calendar** | The 2026-27 attendance calendar built on the GRPS district calendar: family messages before breaks, welcome-backs, team data reviews and recognition, filtered by role, downloadable as an .ics file. |
-| **Library** | The seven Playbook chapters, nine short lessons by role (with a check-yourself question), the resource search, and scripts and handouts. |
+| **Library** | The seven Playbook chapters, the Synergy attendance report guide (filtered by daily or period schools, tagged counts-only vs. lists scholars), nine short lessons by role (with a check-yourself question), the resource search, and scripts and handouts. |
 | **Families** | "Should my child go to school today?", why every day counts, tips and where to get help, in English and Spanish. |
 
 ## Absence levels
@@ -20,6 +20,7 @@ The GRPS Attendance Playbook made interactive and easier to use. It's a static s
 - **Category names** follow the Playbook: Satisfactory (under 5%), At risk (5–9.9%), Moderate chronic (10–19.9%) and Severe chronic (20% or more).
 
 ## Privacy
+- Schoolwide step 1 uses counts only (Synergy U-CHRON 028). Reports that list scholars by name, like U-CHRON 027, stay in Synergy. If a loaded spreadsheet has name, ID, birthdate, address, phone, email or parent columns, they are removed before anything is read, and no scholar is ever listed.
 Your role, lesson progress, plans, Tier 1 ratings, the monthly schoolwide move, reading progress and the language choice are stored only in the browser on that device. Uploaded data files are read in the browser and never sent or saved anywhere. Use local IDs, never scholar names.
 
 ## Files
