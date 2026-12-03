@@ -85,11 +85,28 @@
     Disengagement: ['The scholar lacks connection, relevance, or motivation.', 'Weak adult connection, boredom, credits, work'],
     Misconception: ['The scholar or family misunderstands attendance expectations or impact.', 'Excused absences, "only two days a month," illness guidance']
   };
+  /* School days so far this year: weekdays since the first day (GRPS 2026-27: Aug 24),
+     less the closures every GRPS calendar has. It's an estimate; staff can type Synergy's number. */
+  const YEAR_START = '2026-08-24', YEAR_DAYS = 180, CLOSED = ['2026-09-07', '2026-11-25', '2026-11-26', '2026-11-27', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-18', '2027-03-29', '2027-03-30', '2027-03-31', '2027-04-01', '2027-04-02', '2027-05-31'];
+  function schoolDaysSoFar() {
+    const t = iso(today()); if (t < YEAR_START) return '';
+    let n = 0; const d = parseDay(YEAR_START), end = today();
+    while (d <= end) { const w = d.getDay(); if (w !== 0 && w !== 6 && !CLOSED.includes(iso(d))) n++; d.setDate(d.getDate() + 1); }
+    return String(Math.min(n, YEAR_DAYS));
+  }
   let flow = freshFlow();
-  function freshFlow() { return { step: 0, pct: '', daysAbs: '', daysEnr: '', root: '', need: '', unsure: false, kssn: 'No', localId: '', school: '', start: iso(today()), owner: '', goal: '', voice: '', picks: null }; }
+  function freshFlow() { return { step: 0, mode: 'days', pct: '', daysAbs: '', daysEnr: schoolDaysSoFar(), root: '', need: '', unsure: false, kssn: 'No', localId: '', school: '', start: iso(today()), owner: '', goal: '', voice: '', picks: null }; }
   function flowPct() {
-    if (flow.daysAbs !== '' && flow.daysEnr !== '' && Number(flow.daysEnr) > 0) return Math.round((Number(flow.daysAbs) / Number(flow.daysEnr)) * 1000) / 10;
-    return flow.pct === '' ? NaN : Number(flow.pct);
+    if (flow.mode === 'pct') return flow.pct === '' ? NaN : Number(flow.pct);
+    if (flow.daysAbs === '' || flow.daysEnr === '' || !(Number(flow.daysEnr) > 0) || Number(flow.daysAbs) > Number(flow.daysEnr)) return NaN;
+    return Math.round((Number(flow.daysAbs) / Number(flow.daysEnr)) * 1000) / 10;
+  }
+  /* Playbook category + what to do this week, by level. */
+  function levelPlan(p) {
+    if (p < 5) return { cat: 'Satisfactory', cls: 't1', owner: 'Classroom teacher, with all school staff', week: ['Recognize good attendance: a quick word to the scholar or a positive note home.', 'Keep the welcoming routines that are working. No individual plan is needed.'], review: 'Watched in regular Attendance Team data reviews.' };
+    if (p < 10) return { cat: 'At risk', cls: 't1', owner: 'Classroom teacher, with the Attendance Team watching', week: ['Make a personal, caring call or conversation: share what you\'re noticing and ask what\'s getting in the way.', 'Check the pattern in Synergy (Mondays, mornings, one class) so you know <i>when</i> before you ask <i>why</i>.', 'Bring the scholar to the next Attendance Team meeting if days keep adding up.'], review: 'Next Attendance Team meeting; start a plan if the scholar reaches 10%.' };
+    if (p < 20) return { cat: 'Moderate chronic absence', cls: 't2', owner: 'Building Attendance Team', week: ['Have a caring conversation with the scholar and family to find the root cause.', 'The Attendance Team picks <b>one</b> intervention matched to that cause (not just a call or letter) and names who owns it.', 'Set Day 0 and a measurable goal.'], review: 'Day 10, 20 and 30 reviews (school days).', every: 10 };
+    return { cat: 'Severe chronic absence', cls: 't3', owner: 'Family Support Specialist and the Attendance Team (Principal, Teacher, Secretary, KSSN Coordinator where there is one)', week: ['FSS reaches the family this week through a home visit or family meeting to hear what\'s going on.', 'The Attendance Team builds an individualized plan with the family and names one owner.', 'Bring in KSSN and community partners for barriers like housing, health or transportation.'], review: 'At least every 10 school days, with multidisciplinary review as needed.', every: 10 };
   }
   function recsFor(pct, need, kssn) {
     let recs = (interventionMap[need] || []).slice();
@@ -110,16 +127,30 @@
     const host = $('#stepHost');
     const nav = (back, next, nextLabel = 'Next →', nextOk = true) => `<div class="flow-nav">${back ? `<button class="btn secondary" type="button" data-go="${flow.step - 1}">← Back</button>` : '<span></span>'}${next ? `<button class="btn orange" type="button" data-go="${flow.step + 1}" ${nextOk ? '' : 'disabled'}>${nextLabel}</button>` : ''}</div>`;
     if (flow.step === 0) {
-      const ok = p >= 0 && p <= 100;
-      const daysLine = flow.daysAbs !== '' ? (Number(flow.daysAbs) < 5 ? `<span class="tier goal">${flow.daysAbs} days absent · on track for fewer than 5</span>` : `<span class="tier t2">${flow.daysAbs} days absent · above the fewer-than-5 goal</span>`) : '';
-      host.innerHTML = `<h2>How much school has the scholar missed?</h2><p class="muted">Enter the absence percentage, or days absent and days enrolled. The level sets who owns the support and how often to review.</p>
-        <div class="pct-row" style="margin-top:14px"><div><label class="field" for="fPct">Absence %</label><input class="input" id="fPct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="${esc(flow.daysAbs !== '' && flow.daysEnr !== '' ? '' : flow.pct)}" placeholder="e.g., 14"></div>
-        <div><span class="field">or calculate from days</span><div class="row" style="flex-wrap:nowrap"><input class="input" id="fAbs" type="number" min="0" inputmode="numeric" aria-label="Days absent" placeholder="Days absent" value="${esc(flow.daysAbs)}"><input class="input" id="fEnr" type="number" min="1" inputmode="numeric" aria-label="Days enrolled" placeholder="Days enrolled" value="${esc(flow.daysEnr)}"></div></div></div>
-        <div class="meter" aria-hidden="true"><i style="left:calc(${Math.min(Math.max(ok ? p : 0, 0), 30) / 30 * 100}% - 2px)"></i></div><div class="meter-labels"><span>Tier 1 · 0–9%</span><span>Tier 2 · 10–19%</span><span>Tier 3 · 20%+</span></div>
-        <div style="margin-top:16px" aria-live="polite">${ok ? `<div class="row"><span class="big-pct">${p}%</span>${tierPill(p)} ${daysLine}</div><p style="margin:10px 0 0"><b>Primary ownership:</b> ${esc(t.owner)}<br><b>Monitoring:</b> ${esc(t.monitor || reviewText(p))}</p>` : '<p class="muted">Enter attendance to see the tier and owner.</p>'}</div>
-        <p class="hint">Don't have the number? <a href="#data">Look it up from a school export</a>.</p>${nav(false, true, 'Next: why →', ok)}`;
-      const upd = () => { flow.pct = $('#fPct').value; flow.daysAbs = $('#fAbs').value; flow.daysEnr = $('#fEnr').value; if (flow.pct !== '' && document.activeElement && document.activeElement.id === 'fPct') { flow.daysAbs = ''; flow.daysEnr = ''; } const keep = document.activeElement && document.activeElement.id; const pos = document.activeElement && document.activeElement.selectionStart; renderFlow(); if (keep) { const el = document.getElementById(keep); el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) { /* number inputs */ } } };
-      ['#fPct', '#fAbs', '#fEnr'].forEach((s) => $(s).addEventListener('input', upd));
+      const days = flow.mode === 'days';
+      host.innerHTML = `<h2>How much school has the scholar missed?</h2>
+        <p class="muted">${days ? 'Start with days absent: excused, unexcused and suspensions all count.' : 'Enter the absence percentage from Synergy or a school export.'}</p>
+        ${days ? `<div class="miss-grid">
+          <div><label class="field" for="fAbs">Days absent</label><div class="daystep"><button type="button" class="btn secondary" data-abs="-1" aria-label="One fewer day">−</button><input class="input" id="fAbs" type="number" min="0" inputmode="numeric" placeholder="0" value="${esc(flow.daysAbs)}"><button type="button" class="btn secondary" data-abs="1" aria-label="One more day">+</button></div></div>
+          <div><label class="field" for="fEnr">School days so far</label><input class="input" id="fEnr" type="number" min="1" max="200" inputmode="numeric" value="${esc(flow.daysEnr)}"><p class="hint">${schoolDaysSoFar() ? `Estimated from today's date (about ${schoolDaysSoFar()}). Use the scholar's days enrolled if they joined late.` : 'Use the scholar\'s days enrolled from Synergy.'}</p></div>
+        </div><p class="hint"><button type="button" class="link-btn" data-mode="pct">I only have the absence %</button></p>`
+        : `<div class="miss-grid one"><div><label class="field" for="fPct">Absence %</label><input class="input" id="fPct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="${esc(flow.pct)}" placeholder="e.g., 14"></div></div>
+        <p class="hint"><button type="button" class="link-btn" data-mode="days">Use days absent instead</button></p>`}
+        <div id="attResult" aria-live="polite"></div>
+        <p class="hint">Don't have the numbers? <a href="#data">Look them up from a school export</a>.</p>
+        <div id="attNav"></div>`;
+      const sync = () => {
+        if (days) { flow.daysAbs = $('#fAbs').value; flow.daysEnr = $('#fEnr').value; } else flow.pct = $('#fPct').value;
+        renderAttResult();
+      };
+      $$('#stepHost input').forEach((el) => el.addEventListener('input', sync));
+      $$('#stepHost [data-abs]').forEach((b) => b.addEventListener('click', () => { const i = $('#fAbs'); i.value = Math.max(0, (Number(i.value) || 0) + Number(b.dataset.abs)); sync(); }));
+      $$('#stepHost [data-mode]').forEach((b) => b.addEventListener('click', () => {
+        const p0 = flowPct(); flow.mode = b.dataset.mode;
+        if (flow.mode === 'pct' && p0 >= 0) flow.pct = String(p0);
+        renderFlow(); const f = flow.mode === 'pct' ? $('#fPct') : $('#fAbs'); if (f) f.focus();
+      }));
+      renderAttResult();
     } else if (flow.step === 1) {
       host.innerHTML = `<h2>Why is the scholar missing school?</h2><p class="muted">Choose the pathway your evidence supports: scholar voice, family voice, the attendance pattern. If you don't know yet, that's the next step.</p>
         <div class="choice-grid">${Object.entries(ROOTS).map(([k, v]) => `<button type="button" class="choice" data-root="${k}" aria-pressed="${flow.root === k}"><strong>${k}</strong><span>${esc(v[0])}</span><span class="small" style="color:#7a8894">${esc(v[1])}</span></button>`).join('')}
@@ -158,6 +189,43 @@
       $('#dlPlan').onclick = () => downloadPlan({ id: flow.localId, pct: p, t: tierFromPct(p), root: flow.root, n: flow.need, kssn: flow.kssn, voice: flow.voice, goal: flow.goal, recs: recs.filter((r) => flow.picks.includes(r.name)).length ? recs.filter((r) => flow.picks.includes(r.name)) : recs, review: reviewText(p) });
       $('#savePlan').onclick = () => { const c = createCaseFromFlow(recs); flow = freshFlow(); location.hash = '#case/' + c.id; toast('Plan saved. Day 10 review: ' + nice(c.reviews[0].due)); };
     }
+  }
+  function renderAttResult() {
+    const box = $('#attResult'); if (!box) return;
+    const p = flowPct(), ok = p >= 0 && p <= 100;
+    const abs = Number(flow.daysAbs), enr = Number(flow.daysEnr);
+    let html = '';
+    if (flow.mode === 'days' && flow.daysAbs !== '' && flow.daysEnr !== '' && abs > enr) html = `<div class="callout orange"><b>Days absent can't be more than school days so far.</b> Check both numbers.</div>`;
+    else if (flow.mode === 'pct' && flow.pct !== '' && !(Number(flow.pct) >= 0 && Number(flow.pct) <= 100)) html = `<div class="callout orange"><b>Enter a percentage from 0 to 100.</b></div>`;
+    else if (!ok) html = `<p class="muted" style="margin-top:16px">${flow.mode === 'days' ? 'Enter days absent to see the level and what to do next.' : 'Enter the percentage to see the level and what to do next.'}</p>`;
+    else {
+      const t = tierInfo(p), L = levelPlan(p), pctTxt = String(p).replace(/\.0$/, '');
+      const per = p > 0 ? Math.max(1, Math.round(100 / p)) : 0;
+      const ratio = p >= 50 ? 'more than half of all school days' : p > 0 ? `about 1 school day in every ${per}` : 'no school days missed';
+      const pace = flow.mode === 'days' && enr > 0 && enr < YEAR_DAYS ? Math.round(abs / enr * YEAR_DAYS) : null;
+      const goal = flow.mode === 'days' ? (abs < 5 ? `Still under the <b>fewer than 5</b> goal.` : `Past the <b>fewer than 5</b> goal.`) : '';
+      const head = flow.mode === 'days' ? `${abs} of ${enr} days <span>· ${pctTxt}%</span>` : `${pctTxt}% <span>of school days</span>`;
+      const pos = Math.min(p, 30) / 30 * 100;
+      const next = L.every ? nice(addSchoolDays(iso(today()), L.every)) : null;
+      const check = p >= 50 ? `<div class="callout orange"><b>Double-check this number.</b> ${pctTxt}% is unusual. If it's right, this scholar needs FSS contact today.</div>` : '';
+      html = `<div class="miss-card ${L.cls}">
+          <div class="v-top"><div><p class="v-num">${head}</p><p class="v-cat">${esc(L.cat)} · ${t.tier}</p></div></div>
+          <p class="v-say">That's ${ratio}. ${goal}${pace !== null ? ` At this pace: about <b>${pace} days</b> missed by June.` : ''}</p>
+          <div class="scale" aria-hidden="true"><div class="scale-bar"><i style="left:${5 / 30 * 100}%" class="tick goal"></i><i style="left:${10 / 30 * 100}%" class="tick"></i><i style="left:${20 / 30 * 100}%" class="tick"></i><b class="pin" style="left:${pos}%"></b></div>
+            <div class="scale-lab"><span style="left:0">0%</span><span style="left:${5 / 30 * 100}%">5%</span><span style="left:${10 / 30 * 100}%">10%</span><span style="left:${20 / 30 * 100}%">20%</span><span style="left:100%">30%+</span></div></div>
+        </div>${check}
+        <div class="next3">
+          <div><p class="eyebrow">Who leads</p><p>${esc(L.owner)}</p></div>
+          <div><p class="eyebrow">Do this week</p><ol>${L.week.map((w) => `<li>${w}</li>`).join('')}</ol></div>
+          <div><p class="eyebrow">Check back</p><p>${esc(L.review)}${next ? `<br><b>First review: ${next}</b>` : ''}</p></div>
+        </div>`;
+    }
+    box.innerHTML = html;
+    const nav = $('#attNav');
+    if (nav) nav.innerHTML = `<div class="flow-nav"><span></span><button class="btn orange" type="button" data-go="1" ${ok ? '' : 'disabled'}>Next: find out why →</button></div>`;
+    $('#stepper').innerHTML = STEPS.map((s, i) => `<button type="button" role="listitem" data-step="${i}" class="${i === flow.step ? 'now' : i < flow.step ? 'done' : ''}" ${canEnter(i) ? '' : 'disabled'} aria-current="${i === flow.step ? 'step' : 'false'}">${i + 1}. ${s}</button>`).join('');
+    const sd = $('#flowSummary dd'); if (sd) sd.innerHTML = ok ? tierPill(p) : '—';
+    const so = $$('#flowSummary dd')[1]; if (so) so.textContent = ok ? tierInfo(p).owner : '—';
   }
   function unsureHtml() {
     return `<div class="callout orange"><b>Find the reason before choosing an intervention.</b> A pattern tells you when, not why.
@@ -473,7 +541,7 @@
   window.S5 = {
     startSupport(o) {
       flow = freshFlow();
-      if (o.pct !== undefined && o.pct !== '') flow.pct = String(o.pct);
+      if (o.daysAbs !== undefined && o.daysAbs !== '' && Number(o.daysEnr) > 0) { flow.daysAbs = String(o.daysAbs); flow.daysEnr = String(o.daysEnr); flow.pct = String(o.pct); } else if (o.pct !== undefined && o.pct !== '') { flow.pct = String(o.pct); flow.mode = 'pct'; }
       if (o.localId) flow.localId = o.localId; if (o.school) flow.school = o.school;
       if (o.root) flow.root = o.root; if (o.need) { flow.need = o.need; }
       flow.step = flow.need && flow.pct !== '' ? 3 : flow.root && flow.pct !== '' ? 2 : flow.pct !== '' ? 1 : 0;

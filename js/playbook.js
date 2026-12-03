@@ -196,7 +196,7 @@
     else if (lv.key === 'mod') msg = '<b>The Building Attendance Team</b> owns a root-cause analysis and a matched plan, with Day 10/20/30 reviews.';
     else msg = '<b>FSS + Attendance Team</b>: home visits, an individualized plan, and frequent review.';
     const pace = cEnr < 180 && cEnr > 0 ? `<p class="small muted">At this pace: about <b>${Math.round(cDays / cEnr * 180)} days</b> by the end of the school year.</p>` : '';
-    $('#cRes').innerHTML = `<div class="lvl" style="color:var(--${lv.cls})">${pct}% · ${lv.name} · ${lv.tier}</div><p>${msg}</p>${pace}${lv.key === 'mod' || lv.key === 'sev' || lv.key === 'risk' ? `<p style="margin-top:8px"><a href="#support" data-cstart="${pct}">Support this scholar →</a></p>` : ''}`;
+    $('#cRes').innerHTML = `<div class="lvl" style="color:var(--${lv.cls})">${pct}% · ${lv.name} · ${lv.tier}</div><p>${msg}</p>${pace}${lv.key === 'mod' || lv.key === 'sev' || lv.key === 'risk' ? `<p style="margin-top:8px"><a href="#support" data-cstart="${pct}" data-cdays="${cDays}" data-cenr="${cEnr}">Support this scholar →</a></p>` : ''}`;
     store.set('pb_cdays', cDays); store.set('pb_cenr', cEnr);
   }
 
@@ -357,7 +357,7 @@
     const t = e.target.closest('[data-cstep],[data-ag],#agGo,#agNext,#agReset,[data-cstart]');
     if (!t) return;
     if (t.dataset.cstep) { cDays = Math.max(0, cDays + Number(t.dataset.cstep)); counterUpdate(); }
-    else if (t.dataset.cstart) { e.preventDefault(); if (window.S5) S5.startSupport({ pct: t.dataset.cstart }); }
+    else if (t.dataset.cstart) { e.preventDefault(); if (window.S5) S5.startSupport({ pct: t.dataset.cstart, daysAbs: t.dataset.cdays, daysEnr: t.dataset.cenr }); }
     else if (t.dataset.ag !== undefined) { agGoto(Number(t.dataset.ag)); }
     else if (t.id === 'agGo') { ag.run = !ag.run; clearInterval(agTimer); if (ag.run) agTimer = setInterval(agTick, 1000); renderAgenda(); }
     else if (t.id === 'agNext') { if (ag.i < AGENDA.length - 1) agGoto(ag.i + 1); }
