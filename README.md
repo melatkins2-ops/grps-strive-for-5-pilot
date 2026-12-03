@@ -36,5 +36,8 @@ Your role, lesson progress, plans, Tier 1 ratings, the monthly schoolwide move, 
 - `Strive_for_Less_Than_5_Playbook.pdf` — the original Playbook
 - `tools/` — templates and guides
 
+## Updating the site
+The CSS, scripts and logos load with a version tag (`?v=…` in `index.html`). When you change any of them, change the tag so browsers fetch the new files instead of an old saved copy.
+
 ## QA
 Open `attendance_qa_v2.html` and run the test set. All 25 scenarios should pass.
