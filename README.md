@@ -8,26 +8,29 @@ The GRPS Attendance Playbook made interactive and easier to use. It's a static s
 
 | Area | What it does |
 |---|---|
-| **Home** | A "How many days has a scholar missed?" counter. It shows the Playbook category, the GRPS tier and what to do next, and projects the year-end total when you're partway through the year. It also has three doorways (Support, Team, Families) and the seven Playbook chapters. |
-| **Playbook** | All seven chapters, each with page references and a link to the original PDF. Every "Read more" link is included. Interactive pieces: days calculator, misleading-metrics check, root causes, five universal strategies, MTSS explorer, stay-home checker, family event planner, Synergy report finder, root-cause sorter, interventions by reason, action-vs-intervention quiz, team-building steps, and a searchable list of every link. |
-| **Support** | A guided five-step flow to a matched plan. **My plans** tracks Day 10/20/30 reviews counted in school days. **Practice cases** has 12 scenarios. |
-| **Team Room** | A timed meeting agenda (from the Toolkit) and the Strive for 5 grade-level challenge. It also has an "on the cusp" list, a school data dashboard (from a CSV export), the April 2026 escalation framework, and scripts and handouts. |
-| **Families** | "Should my child go to school today?" from the Playbook's symptom list, plus why every day counts, tips and where to get help, in English and Spanish. |
-| **Search** | The plain-language attendance search engine, plus matching Playbook sections and links. |
+| **My role** (home) | Pick Principal, Teacher, Family Support Specialist, Secretary, KSSN Coordinator or District staff. See your part at Tier 1, 2 and 3 (April 2026 escalation framework), quick tools, the next three weeks, and lessons for your role. |
+| **Schoolwide** | The Attendance Team's monthly cycle: 1 Look schoolwide (load an export), 2 Strengthen Tier 1 (rate the six practices, choose one schoolwide move, grade-level challenge), 3 Target groups (where chronic absence is concentrated, early warning, systemic fixes), 4 Individual plans (reviews due, escalation framework). The timed meeting agenda follows the same steps. |
+| **Scholars** | Tier 2 and 3: a guided flow from days absent to a matched plan, My plans with Day 10/20/30 reviews (school days, from the district calendar), and practice cases. |
+| **Calendar** | The 2026-27 attendance calendar built on the GRPS district calendar: family messages before breaks, welcome-backs, team data reviews and recognition, filtered by role, downloadable as an .ics file. |
+| **Library** | The seven Playbook chapters, the Synergy attendance report guide (filtered by daily or period schools, tagged counts-only vs. lists scholars), nine short lessons by role (with a check-yourself question), the resource search, and scripts and handouts. |
+| **Families** | "Should my child go to school today?", why every day counts, tips and where to get help, in English and Spanish. |
 
 ## Absence levels
 - **Tiers** follow the GRPS Attendance Support & Escalation Framework (April 2026): Tier 1 is 0–9%, Tier 2 is 10–19% and Tier 3 is 20% or more.
 - **Category names** follow the Playbook: Satisfactory (under 5%), At risk (5–9.9%), Moderate chronic (10–19.9%) and Severe chronic (20% or more).
 
 ## Privacy
-Plans, reading progress and the language choice are stored only in the browser on that device. Uploaded data files are read in the browser and never sent or saved anywhere. Use local IDs, never scholar names.
+- Schoolwide step 1 uses counts only (Synergy U-CHRON 028). Reports that list scholars by name, like U-CHRON 027, stay in Synergy. If a loaded spreadsheet has name, ID, birthdate, address, phone, email or parent columns, they are removed before anything is read, and no scholar is ever listed.
+Your role, lesson progress, plans, Tier 1 ratings, the monthly schoolwide move, reading progress and the language choice are stored only in the browser on that device. Uploaded data files are read in the browser and never sent or saved anywhere. Use local IDs, never scholar names.
 
 ## Files
 - `index.html` — page shell
 - `css/app.css` — styles
 - `fonts/` — Oswald and Barlow (OFL), self-hosted
 - `js/engine.js` — search engine, resources, intervention map, scenarios
-- `js/playbook.js` — Playbook chapters, links, interactive pieces, Families, Team Room
+- `js/playbook.js` — Playbook chapters, links, interactive pieces, Families, Team Room agenda
+- `js/systems.js` — Tier 1 practices and the Schoolwide monthly cycle
+- `js/roles.js` — role pages, attendance calendar and lessons
 - `js/app.js` — routing, guided flow, plans, data dashboard
 - `attendance_qa_v2.html` — regression runner (25 scenarios)
 - `Strive_for_Less_Than_5_Playbook.pdf` — the original Playbook

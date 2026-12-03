@@ -50,7 +50,7 @@
     { n: 5, slug: 'data', title: 'Data & analytics', try: 'Try: which Synergy report?', pages: '26–28', secs: [
       { id: 'synergy', t: 'Synergy Analytics', p: 27, w: 'synergy', html: `<p>Synergy is the GRPS scholar information system. The best way to find scholars with chronic absence is the attendance data the district already collects: see which and how many scholars are missing 10% or more, and watch trends over time by grade and subgroup.</p>`, links: [L('Attendance report guide', 'https://drive.google.com/file/d/1QEwsX-Ac8NuTk_9O0v0Y-kGQggnZVEWn/view'), L('Synergy Analytics dashboard catalog', 'https://docs.google.com/document/d/1HHGuB9pJl2tNw50jkkS1B8ctIvIxEj6q-lIlKvVUJNw/edit'), L('Additional attendance Synergy reports (GRPS staff)', 'https://grpublicschools.sharepoint.com/:b:/s/AtkinsShare/EcUKeMYdOulLkESzIHQB4UcBgG5rd-aFzW4-RbXr_LVUeQ?e=i6hWkm')] },
       { id: 'panorama', t: 'SEL data: Panorama', p: 28, html: `<p>Panorama surveys measure belonging, self-efficacy, and positive and challenging feelings. Scholars take it twice a year; staff and caregivers once. Panorama's Playbook gives GRPS staff hundreds of interventions across academics, behavior and life skills, including a playlist of evidence-based strategies for chronic absenteeism.</p>`, links: [L('Responding to Panorama survey results', 'https://docs.google.com/presentation/d/1i8ldUnb-gckgXwUdoETEvfFLD1Ey5Z7CjO_-KG-dgl4/edit'), L('Playlist: interventions for chronic absenteeism', 'https://docs.google.com/spreadsheets/d/1snQRg5QdLiK-AhtXpVO0iav3bgHV2FFo/edit'), L('Panorama Playbook (sign in)', 'https://playbook.panoramaed.com')] },
-      { id: 'yourdata', t: 'Look at your own school', p: 27, html: `<p>Export Synergy <b>U-CHRON 027</b> (Chronic Student Detail by School) and load it in the Team Room. You'll see the four absence levels, the grade-level challenge, and scholars on the cusp of moving up a tier. The file stays on your device.</p><a class="btn orange" href="#team">Open the Team Room →</a>` }
+      { id: 'yourdata', t: 'Look at your own school', p: 27, html: `<p>Run Synergy <b>U-CHRON 028</b> (Cumulative CA Status) and enter its counts in Schoolwide, step 1. You'll see the four absence levels, the grade-level challenge and where chronic absence is concentrated, with no names. Reports that list scholars by name stay in Synergy.</p><a class="btn orange" href="#team/1">Look schoolwide →</a>` }
     ] },
     { n: 6, slug: 'barriers', title: 'Barriers & supports', try: 'Try: sort the reasons', pages: '29–36', secs: [
       { id: 'equity', t: 'Addressing barriers and aversions', p: 30, html: `<p>Equitable learning environments respond to the diversity of a school community, create rich opportunities for scholar action and reflection, attend to how young people experience learning, and build their sense of competence, connectedness and purpose. SEL both depends on and contributes to an environment where everyone feels respected, supported and engaged.</p><p><b>Theory of change.</b> Mindset (the five SEL skills, adult SEL) + actionable data (Synergy, Panorama) + capacity (community of practice, professional development) + strategies (scholar and parent engagement, monitoring, evaluating impact) lead to the outcome.</p>`, links: [L('SEL reflection tool', 'https://docs.google.com/document/d/1lpgTVwlBQwgdJTVYdF1eOJjg9B_zsCUj/edit'), L('Toolbox: adult learning about SEL', 'https://docs.google.com/presentation/d/1vtBavtj_hzOxGBs7vHWPwJdaIDc1TmCet6gAovpfSig/present')] },
@@ -94,15 +94,64 @@
     2: { name: 'Tier 2', sub: 'Targeted · 10–15%', cols: { Academics: ['Small group instruction', 'Tutoring', 'Push in / pull out', 'Expanded learning opportunities'], Attendance: ['Individualized attendance plan', '1:1 community partnership', 'Mentoring (e.g., Kids Hope, Affinity Mentoring)', 'Restorative practices (conferencing)'], 'Mental health': ['Group therapy', 'TRAILS to Wellness SEL curriculum (CBT and mindfulness)'], 'PBIS with SEL': ['Check-in / check-out', 'Alternatives to suspension', 'Restorative practices (conferencing)'] } },
     1: { name: 'Tier 1', sub: 'Universal · 80–90%', cols: { Academics: ['Universal screening', 'Data-driven decision making', 'Differentiation'], Attendance: ['Recognize good and improved attendance', 'Connection to a caring adult', 'Attendance Team'], 'Mental health': ['Mental health resources', 'Mental Health Awareness Month (May)'], 'PBIS with SEL': ['Teach schoolwide expectations through SEL skills', 'Restorative practices (community building)', 'Schoolwide celebrations and community events', 'Evidence-based explicit SEL curriculum'] } }
   };
-  const SYNERGY = [
-    ['Which scholars are chronically absent right now?', 'U-CHRON 027', 'Chronic Student Detail by School', 'A list of scholars and their current chronic absenteeism status. This is the file to load in the Team Room.'],
-    ['How many scholars are in each absence category in my building?', 'U-CHRON 028', 'Cumulative Chronic Absenteeism Status', 'A count of scholars in each chronic absenteeism category, grouped by their current building.'],
-    ['How are we trending, school and district?', 'U-CHRON 031', 'Chronic DATT', 'The Chronic Absenteeism School & District Attendance Tracking Tool.'],
-    ['Every absence for one scholar', 'ATD201', 'Daily Attendance Profile', 'One scholar\'s attendance for every day in a time period. Use it to see patterns like Mondays or after breaks.'],
-    ['Is a scholar missing one class?', 'ATP201', 'Period Student Attendance Profile', 'One scholar\'s attendance by period. Use it to spot class-specific avoidance.'],
-    ['Who has missed the most days this month?', 'ATD401', 'Daily Student Absences Totals', 'A list of scholars with their number of absences in a time period.'],
-    ['Why are scholars absent (reason codes)?', 'ATD-402 / ATP-402', 'Daily / Period Student Absence Totals', 'Totals of scholar absences by reason code, by day or by period.']
+  /* GRPS Synergy Attendance Reports guide (district PDF). pv: c = counts only, n = lists scholars,
+     s = staff data only, q = may list scholars (check before sharing). at: D daily (K-5, K-6, K-8), P period (6-12), B both. */
+  const SYN_GUIDE = 'https://drive.google.com/file/d/1QEwsX-Ac8NuTk_9O0v0Y-kGQggnZVEWn/view';
+  const SYN = [
+    ['Chronic absenteeism monitoring', [
+      ['U-CHRON-028', 'Cumulative CA Status', 'B', 'c', 'Count of scholars in each chronic absence category by building: a snapshot. Enter these counts in Schoolwide, step 1.'],
+      ['U-CHRON-032', 'Chronic by Section', 'B', 'c', 'Percent of scholars at risk or satisfactory in each section. Finds high-need classrooms for step 3.'],
+      ['U-CHRON-026', 'Chronic Absenteeism Leaderboard', 'B', 'q', 'Leaderboard-style view for data walls or staff meetings.'],
+      ['U-CHRON-031', 'Chronic DATT', 'B', 'q', 'District Attendance Tracking Tool: district-level chronic absence view.'],
+      ['U-CHRON-027', 'Chronic Absent Student Detail', 'B', 'n', 'Scholar-by-scholar chronic absence status under current business rules.'],
+      ['U-CHRON-025', 'Chronic Attendance Raw Data', 'B', 'n', 'Excel export for your own pivot tables and analyses.'],
+      ['ATD406', 'Student List by Attendance', 'D', 'n', 'Scholars meeting a minimum absence count. Catch them before the chronic thresholds.'],
+      ['ATP405', 'Student List by Attendance', 'P', 'n', 'Scholars meeting a minimum absence count (period). Catch them before the chronic thresholds.']]],
+    ['Parent contact and outreach', [
+      ['ATD403', 'Daily Absent List', 'D', 'n', 'Who was absent today, by section or teacher. For same-day contact.'],
+      ['ATD401', 'Student Absence Totals', 'D', 'n', 'Scholars over an absence count you set, with reasons. For targeted outreach.'],
+      ['ATP402', 'Student Absence Totals', 'P', 'n', 'Scholars over an absence count you set (period), with reasons.']]],
+    ['Celebrations and attendance rewards', [
+      ['U-ATRW-001', 'Attendance Reward List', 'D', 'n', 'Scholars at or below an absence threshold you set: incentive eligibility.'],
+      ['ATD405', 'Perfect Attendance List', 'D', 'n', 'Scholars with zero absences. Recognize improvement too, not only perfect attendance.'],
+      ['ATP403', 'Perfect Attendance List', 'P', 'n', 'Scholars with zero absences (period).']]],
+    ['Tardies', [
+      ['U-TAR-001', 'Tardy Count by Grade', 'D', 'c', 'Total tardies by grade over a date range.'],
+      ['U-TAR-002', 'Tardy Count by Grade', 'P', 'c', 'Total tardies by grade over a date range (period).'],
+      ['ATD404', 'Daily Tardy List', 'D', 'n', 'Who was tardy today, by section or teacher.']]],
+    ['Individual scholar profiles', [
+      ['ATD201', 'Attendance Profile', 'D', 'n', 'Full demographic and attendance history for one scholar. Shows patterns like Mondays or after breaks.'],
+      ['ATP201', 'Attendance Profile', 'P', 'n', 'Full attendance history for one scholar by period. Spots class-specific avoidance.'],
+      ['U-ATT001', 'Attendance with Notes', 'B', 'n', 'Attendance record plus notes (medical, family) for context.'],
+      ['ATD202', 'Attendance Minutes Profile', 'D', 'n', 'For scholars tracked by minutes, grouped by week.']]],
+    ['Family Support Specialists', [
+      ['U-TRU-007', 'Truancy Checklist', 'B', 'n', 'Truancy checklist for one scholar with this and last year\'s attendance.'],
+      ['U-TRU-004', 'Family Support Contact Sheet', 'B', 'n', 'Family Support contact sheet for one scholar.']]],
+    ['Classroom and section views', [
+      ['ATD601', 'Daily Attendance Summary', 'D', 'n', 'Days enrolled, present, absent and tardy per scholar in a section. For teacher review.'],
+      ['ATP404', 'Period Class Attendance List', 'P', 'n', 'Who was absent in a class on a date, for teacher confirmation.'],
+      ['ATP406', 'Period Class Attendance Form', 'P', 'n', 'Up to four weeks of attendance with totals for a section.'],
+      ['U-DATD-001', 'Daily Attendance by Homeroom', 'D', 'q', 'Daily attendance FTE breakdown for each homeroom.'],
+      ['U-ATD-402', 'Daily Attendance List (reasons)', 'D', 'q', 'Attendance reasons for daily attendance.'],
+      ['U-ATP-402', 'Daily Attendance List (reasons)', 'P', 'q', 'Attendance reasons for period attendance.']]],
+    ['Attendance verification and staff compliance', [
+      ['ATP602', 'Missing Attendance List', 'P', 's', 'Teachers who haven\'t submitted attendance yet. Run at the start of the day.'],
+      ['U-UATD-005', 'Smart OTAR', 'D', 'q', 'Color-coded homeroom view showing where E codes are entered.'],
+      ['U-UATD-006', 'Smart OTAR', 'P', 'q', 'Color-coded homeroom view showing where E codes are entered (period).'],
+      ['U-UATD-009', 'E Matrix', 'D', 's', 'Teacher-by-teacher counts of E code entries.'],
+      ['U-UATD-008', 'E Matrix', 'P', 's', 'Teacher-by-teacher counts of E code entries (period).'],
+      ['ATP407', 'Attendance Gaps by Teacher', 'P', 'q', 'Highlights selected attendance codes by teacher or section.'],
+      ['ATP408', 'Period Attendance Gaps', 'P', 'n', 'Any attendance codes by period, by scholar.']]],
+    ['Enrollment and administrative', [
+      ['ATD605', 'Cumulative Enrollment Totals', 'B', 'c', 'Cumulative enrollment by grade over time.'],
+      ['ATD413', 'Class Reduction Summary', 'B', 'c', 'Average class enrollment snapshot for ratio reporting.'],
+      ['ATD412', 'Student Gain/Loss', 'B', 'n', 'Enrollment changes over time: scholars in and out.'],
+      ['ATD414', 'Student Days Enrolled', 'B', 'n', 'Scholars meeting a minimum days-enrolled threshold.'],
+      ['ATD407', 'End of Year Attendance List', 'B', 'n', 'Enrollment dates and days present and absent per scholar.']]]
   ];
+  const PV = { c: ['pv-c', 'Counts only'], n: ['pv-n', 'Lists scholars · use in Synergy'], s: ['pv-s', 'Staff data, no scholars'], q: ['pv-q', 'May list scholars · check'] };
+  const AT = { D: 'Daily · K–5, K–6, K–8', P: 'Period · 6–12', B: 'Daily and period' };
+
   const ALIGN = {
     Anxiety: { i: ['Enlist trusted messengers to talk with families about health and safety', 'Meet with the school counselor, social worker or psychologist', 'Offer small groups that teach calming skills'], p: ['Local pediatricians', 'Cherry Health', 'Behavioral health clinicians'] },
     Disengaged: { i: ['Assign a peer group mentor', 'Create an individualized learning plan', 'Explore afterschool options (art, music, STEM)', 'Offer alternatives for credit recovery'], p: ['MENTOR', 'Parks & Rec programs', 'Boys & Girls Club'] },
@@ -153,12 +202,14 @@
   };
 
   /* ---------- Team Room ---------- */
+  /* Meeting agenda follows the team cycle (step = which Team Room step it opens).
+     Adapted from the Strive for 5 Attendance Toolkit (Attendance Works). */
   const AGENDA = [
-    { min: 10, t: 'Early warning scholars', d: 'Scholars on the cusp of moving to the next tier: reasons, an intervention, and who will do it.' },
-    { min: 25, t: 'Tier 2 intervention strategy', d: 'Common causes and patterns across groups; systemic fixes (e.g., walking school bus); progress on current interventions.' },
-    { min: 15, t: 'Tier 1 prevention strategy', d: 'Status and impact of universal strategies, the grade-level challenge, and the year-long calendar.' },
-    { min: 5, t: 'Assignments & next steps', d: 'Who does what by when. Check Day 10/20/30 reviews that are due.' },
-    { min: 30, t: 'Individual scholar review (if time)', d: 'Tier 1 and 2 scholars: causes, new interventions, progress, community and agency support.', opt: true }
+    { min: 10, step: 1, t: 'Look schoolwide', d: 'Chronic absence rate, the tier mix, and which grades or groups are highest. What changed since last month?' },
+    { min: 15, step: 2, t: 'Strengthen Tier 1', d: 'Check last month\'s schoolwide move, the grade-level challenge, and choose this month\'s move.' },
+    { min: 15, step: 3, t: 'Target groups & early warning', d: 'Shared patterns and systemic fixes (e.g., walking school bus); scholars close to crossing 10% or 20%.' },
+    { min: 10, step: 4, t: 'Individual plans & reviews', d: 'Day 10/20/30 reviews that are due; new Tier 2 and 3 plans.' },
+    { min: 5, step: 4, t: 'Assignments & next steps', d: 'Who does what by when, for the schoolwide move and for each plan.' }
   ];
   const FRAMEWORK = [
     { t: 'Tier 1', n: 'Universal prevention', b: '0–9% · Satisfactory', own: 'All school staff', items: ['Attendance Team: meet regularly, review data, celebrate good and improving attendance in PBIS+', 'Teachers: daily attendance; positive outreach on consecutive absences', 'FSS: preventative outreach and communication', 'KSSN: host CSLT meetings, team support', 'Principal: oversee all tiers; positive conditions for learning', 'Secretary: contact families on unverified absences'], trig: 'Escalate when a scholar crosses 10%' },
@@ -170,13 +221,12 @@
   const read = () => store.get('pb_read', []);
   function markRead(n) { const r = read(); if (!r.includes(n)) { r.push(n); store.set('pb_read', r); } }
 
-  function renderHome() {
+  function renderSpine() {
+    const sp = $('#spine'); if (!sp) return;
     const r = read();
-    $('#spine').innerHTML = CH.map((c) => `<a class="sp ${r.includes(c.n) ? 'done' : ''}" href="#ch/${c.n}"><span class="n">0${c.n}</span><b>${esc(c.title)}</b><small>${r.includes(c.n) ? '✓ Read' : esc(c.try)}</small></a>`).join('');
-    const due = window.S5 && S5.dueCount ? S5.dueCount() : 0, active = window.S5 && S5.activeCount ? S5.activeCount() : 0;
-    $('#doorPlans').textContent = active ? `${active} active plan${active === 1 ? '' : 's'}${due ? ' · ' + due + ' due' : ''}` : 'Start a plan with Day 10/20/30 reviews';
-    counterUpdate();
+    sp.innerHTML = CH.map((c) => `<a class="sp ${r.includes(c.n) ? 'done' : ''}" href="#ch/${c.n}"><span class="n">0${c.n}</span><b>${esc(c.title)}</b><small>${r.includes(c.n) ? '✓ Read' : esc(c.try)}</small></a>`).join('');
   }
+  function renderHome() { renderSpine(); }
   let cDays = store.get('pb_cdays', 7), cEnr = store.get('pb_cenr', 180);
   function counterUpdate() {
     const host = $('#counter'); if (!host) return;
@@ -196,7 +246,7 @@
     else if (lv.key === 'mod') msg = '<b>The Building Attendance Team</b> owns a root-cause analysis and a matched plan, with Day 10/20/30 reviews.';
     else msg = '<b>FSS + Attendance Team</b>: home visits, an individualized plan, and frequent review.';
     const pace = cEnr < 180 && cEnr > 0 ? `<p class="small muted">At this pace: about <b>${Math.round(cDays / cEnr * 180)} days</b> by the end of the school year.</p>` : '';
-    $('#cRes').innerHTML = `<div class="lvl" style="color:var(--${lv.cls})">${pct}% · ${lv.name} · ${lv.tier}</div><p>${msg}</p>${pace}${lv.key === 'mod' || lv.key === 'sev' || lv.key === 'risk' ? `<p style="margin-top:8px"><a href="#support" data-cstart="${pct}">Support this scholar →</a></p>` : ''}`;
+    $('#cRes').innerHTML = `<div class="lvl" style="color:var(--${lv.cls})">${pct}% · ${lv.name} · ${lv.tier}</div><p>${msg}</p>${pace}${lv.key === 'mod' || lv.key === 'sev' || lv.key === 'risk' ? `<p style="margin-top:8px"><a href="#support" data-cstart="${pct}" data-cdays="${cDays}" data-cenr="${cEnr}">Support this scholar →</a></p>` : ''}`;
     store.set('pb_cdays', cDays); store.set('pb_cenr', cEnr);
   }
 
@@ -204,7 +254,7 @@
     n = Math.min(Math.max(Number(n) || 1, 1), CH.length);
     const c = CH[n - 1]; markRead(n);
     $('#chNav').innerHTML = CH.map((x) => `<a href="#ch/${x.n}" ${x.n === n ? 'aria-current="page"' : ''}><b>0${x.n}</b>${esc(x.title)}</a>`).join('');
-    $('#chBand').innerHTML = `<div class="stripes"></div><div class="wrap"><p class="eyebrow">Chapter ${n} · Playbook pp. ${c.pages}</p><h1>${esc(c.title)}</h1><p class="lead"><a href="${pg(c.secs[0].p)}" target="_blank" rel="noopener" style="color:#fff">Open these pages in the original Playbook ↗</a></p></div>`;
+    $('#chBand').innerHTML = `<div class="wrap"><p class="eyebrow">Chapter ${n} · Playbook pp. ${c.pages}</p><h1>${esc(c.title)}</h1><p class="lead"><a href="${pg(c.secs[0].p)}" target="_blank" rel="noopener">Open these pages in the original Playbook ↗</a></p></div>`;
     $('#chToc').innerHTML = c.secs.map((s) => `<a href="#ch/${n}/${s.id}">${esc(s.t)} <span class="pg">p.${s.p}</span></a>`).join('');
     $('#chBody').innerHTML = c.secs.map((s) => `<section class="sec" id="sec-${s.id}"><a class="pgref" href="${pg(s.p)}" target="_blank" rel="noopener">p. ${s.p} ↗</a><h2>${esc(s.t)}</h2>${s.html}${s.w ? `<div class="try" data-w="${s.w}"></div>` : ''}${links(s.links)}</section>`).join('') +
       `<div class="ch-foot">${n > 1 ? `<a href="#ch/${n - 1}"><small>← Previous</small>${esc(CH[n - 2].title)}</a>` : '<span></span>'}${n < CH.length ? `<a href="#ch/${n + 1}" style="text-align:right"><small>Next chapter →</small>${esc(CH[n].title)}</a>` : '<a href="#home" style="text-align:right"><small>Finished</small>Back to home</a>'}</div>`;
@@ -248,9 +298,14 @@
       $('[data-sh]', el).onclick = sh; sh();
     },
     synergy(el) {
-      el.innerHTML = `<p class="eyebrow">Try it</p><h3>Which Synergy report do I run?</h3><p class="muted small">Pick what you need to know.</p><div class="picker">${SYNERGY.map((s, i) => `<button type="button" data-s="${i}" aria-pressed="${i === 0}">${esc(s[0])}</button>`).join('')}</div><div class="answer" aria-live="polite"></div>`;
-      const show = (i) => { const s = SYNERGY[i]; $$('[data-s]', el).forEach((b) => b.setAttribute('aria-pressed', b.dataset.s == i)); $('.answer', el).innerHTML = `<div><p class="eyebrow">Run</p><p class="code">${esc(s[1])}</p><p style="margin-top:4px">${esc(s[2])}</p></div><div><p class="eyebrow">What you get</p><p>${esc(s[3])}</p>${i === 0 ? '<p style="margin-top:8px"><a href="#team">Load it in the Team Room →</a></p>' : ''}</div>`; };
-      $$('[data-s]', el).forEach((b) => b.onclick = () => show(b.dataset.s)); show(0);
+      let at = store.get('pb_syn_at', 'all'), q = '';
+      el.innerHTML = `<p class="eyebrow">Report guide</p><h3>Which Synergy report do I run?</h3><p class="muted small">From the GRPS <a href="${SYN_GUIDE}" target="_blank" rel="noopener">Synergy Attendance Reports guide</a>. Reports that list scholars by name stay in Synergy; only counts belong in this site.</p>
+        <div class="syn-tools"><div class="chips" role="group" aria-label="Attendance type">${[['all', 'All schools'], ['D', 'Daily attendance · K–5, K–6, K–8'], ['P', 'Period attendance · 6–12']].map(([k, l]) => `<button type="button" class="chip" data-at="${k}" aria-pressed="${at === k}">${l}</button>`).join('')}</div>
+        <input class="input" type="search" placeholder="Search: tardy, outreach, perfect, section" aria-label="Search reports" data-synq></div><div class="syn-list" aria-live="polite"></div>`;
+      const draw = () => { const qq = q.toLowerCase(); $('.syn-list', el).innerHTML = SYN.map(([cat, list]) => { const rows = list.filter((r) => (at === 'all' || r[2] === at || r[2] === 'B') && (!qq || (cat + ' ' + r.join(' ')).toLowerCase().includes(qq))); return rows.length ? `<h4>${esc(cat)}</h4>${rows.map((r) => `<div class="syn-row"><span class="code">${esc(r[0])}</span><div><b>${esc(r[1])}</b><p>${esc(r[4])}</p><span class="syn-tag">${AT[r[2]]}</span><span class="syn-tag ${PV[r[3]][0]}">${PV[r[3]][1]}</span></div></div>`).join('')}` : ''; }).join('') || '<p class="muted">No report matches.</p>'; };
+      $$('[data-at]', el).forEach((b) => b.onclick = () => { at = b.dataset.at; store.set('pb_syn_at', at); $$('[data-at]', el).forEach((x) => x.setAttribute('aria-pressed', x.dataset.at === at)); draw(); });
+      $('[data-synq]', el).oninput = (e) => { q = e.target.value; draw(); };
+      draw();
     },
     sorter(el) {
       let pool = [], placed = {}, sel = null;
@@ -313,7 +368,7 @@
   function renderFamilies() {
     const t = T[famLang];
     document.documentElement.lang = famLang;
-    $('#famBox').innerHTML = `<div class="fam"><div class="l"><div class="stripes"></div><p class="eyebrow">${esc(t.eyebrow)}</p><h1>${esc(t.h1)}</h1><p>${esc(t.lead)}</p></div><div class="r"><div class="spread" style="margin-bottom:12px"><span></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="${famLang === 'en'}">English</button><button type="button" data-lang="es" aria-pressed="${famLang === 'es'}">Español</button></div></div>${stayHomeHtml(famLang)}</div></div>
+    $('#famBox').innerHTML = `<div class="fam"><div class="l"><p class="eyebrow">${esc(t.eyebrow)}</p><h1>${esc(t.h1)}</h1><p>${esc(t.lead)}</p></div><div class="r"><div class="spread" style="margin-bottom:12px"><span></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="${famLang === 'en'}">English</button><button type="button" data-lang="es" aria-pressed="${famLang === 'es'}">Español</button></div></div>${stayHomeHtml(famLang)}</div></div>
       <div class="wrap"><div class="fam-more"><div><h3>${esc(t.mathH)}</h3><div class="math"><b>2</b>${esc(t.a)}</div><div class="math"><b>18</b>${esc(t.b.replace('≈ 18 ', ''))}</div><p>${esc(t.mathP)}</p></div>
       <div><h3>${esc(t.tipsH)}</h3><p>${esc(t.tipsP)}</p><div class="readmore"><a href="https://drive.google.com/file/d/1YjBbAqap5u7RN-4EayWhiVp9rwKQczzn/view" target="_blank" rel="noopener">${esc(t.k5)}</a><a href="https://drive.google.com/file/d/12YPW9UZ1AJrDj-0idnBp1cgqZRyikPTh/view" target="_blank" rel="noopener">${esc(t.g612)}</a></div></div>
       <div><h3>${esc(t.helpH)}</h3><p>${esc(t.helpP)}</p><div class="readmore"><a href="https://findhelp.org/" target="_blank" rel="noopener">Findhelp</a><a href="https://www.hwmuw.org/211" target="_blank" rel="noopener">2-1-1</a><a href="https://parents.grps.org/" target="_blank" rel="noopener">${esc(t.pu)}</a></div></div></div>
@@ -340,15 +395,14 @@
   }
   function challenge(sch) {
     const host = $('#chal'); if (!host) return;
-    if (!sch || !sch.length) { host.innerHTML = `<div class="room-empty">Load your school's attendance export below (or try sample data) to see this month's <b>Strive for 5 grade-level challenge</b> and scholars on the cusp.</div>`; return; }
+    if (!sch || !sch.length) { host.innerHTML = `<div class="room-empty">Load your school's attendance export in step 1 (or try sample data) to see this month's <b>Strive for 5 grade-level challenge</b>.</div>`; return; }
     const hasDays = sch.some((s) => !Number.isNaN(s.daysAbs));
     const key = sch.some((s) => s.grade) ? 'grade' : sch.some((s) => s.school) ? 'school' : null;
     const groups = {}; sch.forEach((s) => { const k = key ? (s[key] || '—') : 'All'; (groups[k] = groups[k] || []).push(s); });
     const ok = (s) => hasDays ? s.daysAbs < 5 : s.pct < 5;
     const rows = Object.entries(groups).map(([k, g]) => ({ k, v: Math.round(g.filter(ok).length / g.length * 100), n: g.length })).sort((a, b) => b.v - a.v);
     const cusp = sch.filter((s) => (s.pct >= 8 && s.pct < 10) || (s.pct >= 18 && s.pct < 20)).sort((a, b) => b.pct - a.pct).slice(0, 8);
-    host.innerHTML = `<p class="muted" style="color:#9dbbd4;margin:0 0 10px">Share of scholars ${hasDays ? 'with fewer than 5 days absent' : 'under 5% absent'}, by ${key || 'school'}.</p>${rows.map((r, i) => `<div class="lb-row ${i === 0 ? "top1" : ""}"><span class="gr">${esc(key === 'grade' && /^\d+$/.test(r.k) ? ordinal(r.k) : r.k)}</span><span class="bar"><i style="width:${r.v}%"></i></span><span class="v">${r.v}%</span></div>`).join('')}
-      <div class="cusp"><p class="eyebrow">On the cusp · about to move up a tier</p>${cusp.length ? cusp.map((s) => `<div><span>${esc(s.label)}${s.grade ? ' · Grade ' + esc(s.grade) : ''}</span><span><em>${s.pct}%</em> <button class="btn secondary small" type="button" data-start="${esc(s.label)}" data-pct="${s.pct}" data-school="${esc(s.school)}">Start a plan</button></span></div>`).join('') : '<p class="hint">No scholars between 8–9.9% or 18–19.9%.</p>'}</div>`;
+    host.innerHTML = `<p class="muted" style="color:#9dbbd4;margin:0 0 10px">Share of scholars ${hasDays ? 'with fewer than 5 days absent' : 'under 5% absent'}, by ${key || 'school'}.</p>${rows.map((r, i) => `<div class="lb-row ${i === 0 ? "top1" : ""}"><span class="gr">${esc(key === 'grade' && /^\d+$/.test(r.k) ? ordinal(r.k) : r.k)}</span><span class="bar"><i style="width:${r.v}%"></i></span><span class="v">${r.v}%</span></div>`).join('')}`;
   }
   const ordinal = (n) => { n = Number(n); const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 
@@ -357,10 +411,10 @@
     const t = e.target.closest('[data-cstep],[data-ag],#agGo,#agNext,#agReset,[data-cstart]');
     if (!t) return;
     if (t.dataset.cstep) { cDays = Math.max(0, cDays + Number(t.dataset.cstep)); counterUpdate(); }
-    else if (t.dataset.cstart) { e.preventDefault(); if (window.S5) S5.startSupport({ pct: t.dataset.cstart }); }
-    else if (t.dataset.ag !== undefined) { agGoto(Number(t.dataset.ag)); }
+    else if (t.dataset.cstart) { e.preventDefault(); if (window.S5) S5.startSupport({ pct: t.dataset.cstart, daysAbs: t.dataset.cdays, daysEnr: t.dataset.cenr }); }
+    else if (t.dataset.ag !== undefined) { agGoto(Number(t.dataset.ag)); if (window.SYS) SYS.team(AGENDA[Number(t.dataset.ag)].step); }
     else if (t.id === 'agGo') { ag.run = !ag.run; clearInterval(agTimer); if (ag.run) agTimer = setInterval(agTick, 1000); renderAgenda(); }
-    else if (t.id === 'agNext') { if (ag.i < AGENDA.length - 1) agGoto(ag.i + 1); }
+    else if (t.id === 'agNext') { if (ag.i < AGENDA.length - 1) { agGoto(ag.i + 1); if (window.SYS) SYS.team(AGENDA[ag.i].step); } }
     else if (t.id === 'agReset') { ag = { i: 0, left: AGENDA[0].min * 60, run: false, done: [] }; clearInterval(agTimer); renderAgenda(); }
   });
   document.addEventListener('input', (e) => {
@@ -369,7 +423,7 @@
   });
 
   window.PB = {
-    level, chapters: CH, links: ALL_LINKS,
+    level, chapters: CH, links: ALL_LINKS, spine: renderSpine,
     render(view, arg) {
       if (view !== 'families') document.documentElement.lang = 'en';
       if (view === 'home') renderHome();

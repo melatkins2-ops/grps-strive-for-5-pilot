@@ -19,8 +19,8 @@
   const iso = (d) => d.toISOString().slice(0, 10);
   const parseDay = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d, 12); };
   const today = () => { const d = new Date(); d.setHours(12, 0, 0, 0); return d; };
-  function addSchoolDays(start, n) { const d = parseDay(start); let added = 0; while (added < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6) added++; } return iso(d); }
-  function schoolDaysBetween(a, b) { const s = parseDay(a), e = parseDay(b); if (e <= s) return 0; let n = 0; const d = new Date(s); while (d < e) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6) n++; } return n; }
+  function addSchoolDays(start, n) { const d = parseDay(start); let added = 0; while (added < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6 && !CLOSED.includes(iso(d))) added++; } return iso(d); }
+  function schoolDaysBetween(a, b) { const s = parseDay(a), e = parseDay(b); if (e <= s) return 0; let n = 0; const d = new Date(s); while (d < e) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6 && !CLOSED.includes(iso(d))) n++; } return n; }
   const nice = (s) => parseDay(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
   /* ---------- tiers ---------- */
@@ -85,11 +85,29 @@
     Disengagement: ['The scholar lacks connection, relevance, or motivation.', 'Weak adult connection, boredom, credits, work'],
     Misconception: ['The scholar or family misunderstands attendance expectations or impact.', 'Excused absences, "only two days a month," illness guidance']
   };
+  /* School days so far this year, from the GRPS 2026-27 District Calendar: weekdays from
+     Aug 24, less every No School day (half days count as school days). Staff can type the
+     scholar's own days enrolled instead. */
+  const YEAR_START = '2026-08-24', YEAR_END = '2027-06-04', YEAR_DAYS = 175, CLOSED = ['2026-09-04', '2026-09-07', '2026-10-19', '2026-11-02', '2026-11-03', '2026-11-25', '2026-11-26', '2026-11-27', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-11', '2027-01-18', '2027-02-15', '2027-02-16', '2027-03-15', '2027-04-02', '2027-04-05', '2027-04-06', '2027-04-07', '2027-04-08', '2027-04-09', '2027-05-31'];
+  function schoolDaysSoFar() {
+    const t = iso(today()); if (t < YEAR_START) return '';
+    let n = 0; const d = parseDay(YEAR_START), end = today();
+    while (d <= end) { const w = d.getDay(); if (w !== 0 && w !== 6 && !CLOSED.includes(iso(d))) n++; d.setDate(d.getDate() + 1); }
+    return String(Math.min(n, YEAR_DAYS));
+  }
   let flow = freshFlow();
-  function freshFlow() { return { step: 0, pct: '', daysAbs: '', daysEnr: '', root: '', need: '', unsure: false, kssn: 'No', localId: '', school: '', start: iso(today()), owner: '', goal: '', voice: '', picks: null }; }
+  function freshFlow() { return { step: 0, mode: 'days', pct: '', daysAbs: '', daysEnr: schoolDaysSoFar(), root: '', need: '', unsure: false, kssn: 'No', localId: '', school: '', start: iso(today()), owner: '', goal: '', voice: '', picks: null }; }
   function flowPct() {
-    if (flow.daysAbs !== '' && flow.daysEnr !== '' && Number(flow.daysEnr) > 0) return Math.round((Number(flow.daysAbs) / Number(flow.daysEnr)) * 1000) / 10;
-    return flow.pct === '' ? NaN : Number(flow.pct);
+    if (flow.mode === 'pct') return flow.pct === '' ? NaN : Number(flow.pct);
+    if (flow.daysAbs === '' || flow.daysEnr === '' || !(Number(flow.daysEnr) > 0) || Number(flow.daysAbs) > Number(flow.daysEnr)) return NaN;
+    return Math.round((Number(flow.daysAbs) / Number(flow.daysEnr)) * 1000) / 10;
+  }
+  /* Playbook category + what to do this week, by level. */
+  function levelPlan(p) {
+    if (p < 5) return { cat: 'Satisfactory', cls: 't1', owner: 'Classroom teacher, with all school staff', week: ['Recognize good attendance: a quick word to the scholar or a positive note home.', 'Keep the welcoming routines that are working. No individual plan is needed.'], review: 'Watched in regular Attendance Team data reviews.' };
+    if (p < 10) return { cat: 'At risk', cls: 't1', owner: 'Classroom teacher, with the Attendance Team watching', week: ['Make a personal, caring call or conversation: share what you\'re noticing and ask what\'s getting in the way.', 'Check the pattern in Synergy (Mondays, mornings, one class) so you know <i>when</i> before you ask <i>why</i>.', 'Bring the scholar to the next Attendance Team meeting if days keep adding up.'], review: 'Next Attendance Team meeting; start a plan if the scholar reaches 10%.' };
+    if (p < 20) return { cat: 'Moderate chronic absence', cls: 't2', owner: 'Building Attendance Team', week: ['Have a caring conversation with the scholar and family to find the root cause.', 'The Attendance Team picks <b>one</b> intervention matched to that cause (not just a call or letter) and names who owns it.', 'Set Day 0 and a measurable goal.'], review: 'Day 10, 20 and 30 reviews (school days).', every: 10 };
+    return { cat: 'Severe chronic absence', cls: 't3', owner: 'Family Support Specialist and the Attendance Team (Principal, Teacher, Secretary, KSSN Coordinator where there is one)', week: ['FSS reaches the family this week through a home visit or family meeting to hear what\'s going on.', 'The Attendance Team builds an individualized plan with the family and names one owner.', 'Bring in KSSN and community partners for barriers like housing, health or transportation.'], review: 'At least every 10 school days, with multidisciplinary review as needed.', every: 10 };
   }
   function recsFor(pct, need, kssn) {
     let recs = (interventionMap[need] || []).slice();
@@ -110,16 +128,30 @@
     const host = $('#stepHost');
     const nav = (back, next, nextLabel = 'Next →', nextOk = true) => `<div class="flow-nav">${back ? `<button class="btn secondary" type="button" data-go="${flow.step - 1}">← Back</button>` : '<span></span>'}${next ? `<button class="btn orange" type="button" data-go="${flow.step + 1}" ${nextOk ? '' : 'disabled'}>${nextLabel}</button>` : ''}</div>`;
     if (flow.step === 0) {
-      const ok = p >= 0 && p <= 100;
-      const daysLine = flow.daysAbs !== '' ? (Number(flow.daysAbs) < 5 ? `<span class="tier goal">${flow.daysAbs} days absent · on track for fewer than 5</span>` : `<span class="tier t2">${flow.daysAbs} days absent · above the fewer-than-5 goal</span>`) : '';
-      host.innerHTML = `<h2>How much school has the scholar missed?</h2><p class="muted">Enter the absence percentage, or days absent and days enrolled. The level sets who owns the support and how often to review.</p>
-        <div class="pct-row" style="margin-top:14px"><div><label class="field" for="fPct">Absence %</label><input class="input" id="fPct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="${esc(flow.daysAbs !== '' && flow.daysEnr !== '' ? '' : flow.pct)}" placeholder="e.g., 14"></div>
-        <div><span class="field">or calculate from days</span><div class="row" style="flex-wrap:nowrap"><input class="input" id="fAbs" type="number" min="0" inputmode="numeric" aria-label="Days absent" placeholder="Days absent" value="${esc(flow.daysAbs)}"><input class="input" id="fEnr" type="number" min="1" inputmode="numeric" aria-label="Days enrolled" placeholder="Days enrolled" value="${esc(flow.daysEnr)}"></div></div></div>
-        <div class="meter" aria-hidden="true"><i style="left:calc(${Math.min(Math.max(ok ? p : 0, 0), 30) / 30 * 100}% - 2px)"></i></div><div class="meter-labels"><span>Tier 1 · 0–9%</span><span>Tier 2 · 10–19%</span><span>Tier 3 · 20%+</span></div>
-        <div style="margin-top:16px" aria-live="polite">${ok ? `<div class="row"><span class="big-pct">${p}%</span>${tierPill(p)} ${daysLine}</div><p style="margin:10px 0 0"><b>Primary ownership:</b> ${esc(t.owner)}<br><b>Monitoring:</b> ${esc(t.monitor || reviewText(p))}</p>` : '<p class="muted">Enter attendance to see the tier and owner.</p>'}</div>
-        <p class="hint">Don't have the number? <a href="#data">Look it up from a school export</a>.</p>${nav(false, true, 'Next: why →', ok)}`;
-      const upd = () => { flow.pct = $('#fPct').value; flow.daysAbs = $('#fAbs').value; flow.daysEnr = $('#fEnr').value; if (flow.pct !== '' && document.activeElement && document.activeElement.id === 'fPct') { flow.daysAbs = ''; flow.daysEnr = ''; } const keep = document.activeElement && document.activeElement.id; const pos = document.activeElement && document.activeElement.selectionStart; renderFlow(); if (keep) { const el = document.getElementById(keep); el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) { /* number inputs */ } } };
-      ['#fPct', '#fAbs', '#fEnr'].forEach((s) => $(s).addEventListener('input', upd));
+      const days = flow.mode === 'days';
+      host.innerHTML = `<h2>How much school has the scholar missed?</h2>
+        <p class="muted">${days ? 'Start with days absent: excused, unexcused and suspensions all count.' : 'Enter the absence percentage from Synergy or a school export.'}</p>
+        ${days ? `<div class="miss-grid">
+          <div><label class="field" for="fAbs">Days absent</label><div class="daystep"><button type="button" class="btn secondary" data-abs="-1" aria-label="One fewer day">−</button><input class="input" id="fAbs" type="number" min="0" inputmode="numeric" placeholder="0" value="${esc(flow.daysAbs)}"><button type="button" class="btn secondary" data-abs="1" aria-label="One more day">+</button></div></div>
+          <div><label class="field" for="fEnr">School days so far</label><input class="input" id="fEnr" type="number" min="1" max="200" inputmode="numeric" value="${esc(flow.daysEnr)}"><p class="hint">${schoolDaysSoFar() ? `From the 2026-27 district calendar (${schoolDaysSoFar()} so far). Use the scholar's days enrolled if they joined late.` : 'Use the scholar\'s days enrolled from Synergy.'}</p></div>
+        </div><p class="hint"><button type="button" class="link-btn" data-mode="pct">I only have the absence %</button></p>`
+        : `<div class="miss-grid one"><div><label class="field" for="fPct">Absence %</label><input class="input" id="fPct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="${esc(flow.pct)}" placeholder="e.g., 14"></div></div>
+        <p class="hint"><button type="button" class="link-btn" data-mode="days">Use days absent instead</button></p>`}
+        <div id="attResult" aria-live="polite"></div>
+        <p class="hint">Don't have the numbers? Run <b>ATD201</b> (daily, K–8) or <b>ATP201</b> (period, 6–12) for the scholar in Synergy. <a href="#ch/5/synergy">Report guide</a></p>
+        <div id="attNav"></div>`;
+      const sync = () => {
+        if (days) { flow.daysAbs = $('#fAbs').value; flow.daysEnr = $('#fEnr').value; } else flow.pct = $('#fPct').value;
+        renderAttResult();
+      };
+      $$('#stepHost input').forEach((el) => el.addEventListener('input', sync));
+      $$('#stepHost [data-abs]').forEach((b) => b.addEventListener('click', () => { const i = $('#fAbs'); i.value = Math.max(0, (Number(i.value) || 0) + Number(b.dataset.abs)); sync(); }));
+      $$('#stepHost [data-mode]').forEach((b) => b.addEventListener('click', () => {
+        const p0 = flowPct(); flow.mode = b.dataset.mode;
+        if (flow.mode === 'pct' && p0 >= 0) flow.pct = String(p0);
+        renderFlow(); const f = flow.mode === 'pct' ? $('#fPct') : $('#fAbs'); if (f) f.focus();
+      }));
+      renderAttResult();
     } else if (flow.step === 1) {
       host.innerHTML = `<h2>Why is the scholar missing school?</h2><p class="muted">Choose the pathway your evidence supports: scholar voice, family voice, the attendance pattern. If you don't know yet, that's the next step.</p>
         <div class="choice-grid">${Object.entries(ROOTS).map(([k, v]) => `<button type="button" class="choice" data-root="${k}" aria-pressed="${flow.root === k}"><strong>${k}</strong><span>${esc(v[0])}</span><span class="small" style="color:#7a8894">${esc(v[1])}</span></button>`).join('')}
@@ -158,6 +190,43 @@
       $('#dlPlan').onclick = () => downloadPlan({ id: flow.localId, pct: p, t: tierFromPct(p), root: flow.root, n: flow.need, kssn: flow.kssn, voice: flow.voice, goal: flow.goal, recs: recs.filter((r) => flow.picks.includes(r.name)).length ? recs.filter((r) => flow.picks.includes(r.name)) : recs, review: reviewText(p) });
       $('#savePlan').onclick = () => { const c = createCaseFromFlow(recs); flow = freshFlow(); location.hash = '#case/' + c.id; toast('Plan saved. Day 10 review: ' + nice(c.reviews[0].due)); };
     }
+  }
+  function renderAttResult() {
+    const box = $('#attResult'); if (!box) return;
+    const p = flowPct(), ok = p >= 0 && p <= 100;
+    const abs = Number(flow.daysAbs), enr = Number(flow.daysEnr);
+    let html = '';
+    if (flow.mode === 'days' && flow.daysAbs !== '' && flow.daysEnr !== '' && abs > enr) html = `<div class="callout orange"><b>Days absent can't be more than school days so far.</b> Check both numbers.</div>`;
+    else if (flow.mode === 'pct' && flow.pct !== '' && !(Number(flow.pct) >= 0 && Number(flow.pct) <= 100)) html = `<div class="callout orange"><b>Enter a percentage from 0 to 100.</b></div>`;
+    else if (!ok) html = `<p class="muted" style="margin-top:16px">${flow.mode === 'days' ? 'Enter days absent to see the level and what to do next.' : 'Enter the percentage to see the level and what to do next.'}</p>`;
+    else {
+      const t = tierInfo(p), L = levelPlan(p), pctTxt = String(p).replace(/\.0$/, '');
+      const per = p > 0 ? Math.max(1, Math.round(100 / p)) : 0;
+      const ratio = p >= 50 ? 'more than half of all school days' : p > 0 ? `about 1 school day in every ${per}` : 'no school days missed';
+      const pace = flow.mode === 'days' && enr > 0 && enr < YEAR_DAYS ? Math.round(abs / enr * YEAR_DAYS) : null;
+      const goal = flow.mode === 'days' ? (abs < 5 ? `Still under the <b>fewer than 5</b> goal.` : `Past the <b>fewer than 5</b> goal.`) : '';
+      const head = flow.mode === 'days' ? `${abs} of ${enr} days <span>· ${pctTxt}%</span>` : `${pctTxt}% <span>of school days</span>`;
+      const pos = Math.min(p, 30) / 30 * 100;
+      const next = L.every ? nice(addSchoolDays(iso(today()), L.every)) : null;
+      const check = p >= 50 ? `<div class="callout orange"><b>Double-check this number.</b> ${pctTxt}% is unusual. If it's right, this scholar needs FSS contact today.</div>` : '';
+      html = `<div class="miss-card ${L.cls}">
+          <div class="v-top"><div><p class="v-num">${head}</p><p class="v-cat">${esc(L.cat)} · ${t.tier}</p></div></div>
+          <p class="v-say">That's ${ratio}. ${goal}${pace !== null ? ` At this pace: about <b>${pace} days</b> missed by June.` : ''}</p>
+          <div class="scale" aria-hidden="true"><div class="scale-bar"><i style="left:${5 / 30 * 100}%" class="tick goal"></i><i style="left:${10 / 30 * 100}%" class="tick"></i><i style="left:${20 / 30 * 100}%" class="tick"></i><b class="pin" style="left:${pos}%"></b></div>
+            <div class="scale-lab"><span style="left:0">0%</span><span style="left:${5 / 30 * 100}%">5%</span><span style="left:${10 / 30 * 100}%">10%</span><span style="left:${20 / 30 * 100}%">20%</span><span style="left:100%">30%+</span></div></div>
+        </div>${check}
+        <div class="next3">
+          <div><p class="eyebrow">Who leads</p><p>${esc(L.owner)}</p></div>
+          <div><p class="eyebrow">Do this week</p><ol>${L.week.map((w) => `<li>${w}</li>`).join('')}</ol></div>
+          <div><p class="eyebrow">Check back</p><p>${esc(L.review)}${next ? `<br><b>First review: ${next}</b>` : ''}</p></div>
+        </div>`;
+    }
+    box.innerHTML = html;
+    const nav = $('#attNav');
+    if (nav) nav.innerHTML = `<div class="flow-nav"><span></span><button class="btn orange" type="button" data-go="1" ${ok ? '' : 'disabled'}>Next: find out why →</button></div>`;
+    $('#stepper').innerHTML = STEPS.map((s, i) => `<button type="button" role="listitem" data-step="${i}" class="${i === flow.step ? 'now' : i < flow.step ? 'done' : ''}" ${canEnter(i) ? '' : 'disabled'} aria-current="${i === flow.step ? 'step' : 'false'}">${i + 1}. ${s}</button>`).join('');
+    const sd = $('#flowSummary dd'); if (sd) sd.innerHTML = ok ? tierPill(p) : '—';
+    const so = $$('#flowSummary dd')[1]; if (so) so.textContent = ok ? tierInfo(p).owner : '—';
   }
   function unsureHtml() {
     return `<div class="callout orange"><b>Find the reason before choosing an intervention.</b> A pattern tells you when, not why.
@@ -294,11 +363,11 @@
     const headers = (rows.shift() || []).map((h) => h.trim());
     return { headers, rows: rows.map((r) => headers.map((_, i) => (r[i] || '').trim())) };
   }
-  const FIELDS = [['id', 'Scholar ID'], ['name', 'Name (shown as initials)'], ['grade', 'Grade'], ['school', 'School'], ['absPct', 'Absence %'], ['attPct', 'Attendance %'], ['daysAbs', 'Days absent'], ['daysEnr', 'Days enrolled'], ['group', 'Extra group (e.g., subgroup)']];
+  const FIELDS = [['grade', 'Grade'], ['school', 'School'], ['absPct', 'Absence %'], ['attPct', 'Attendance %'], ['daysAbs', 'Days absent'], ['daysEnr', 'Days enrolled'], ['group', 'Extra group (e.g., subgroup)']];
   function detectMapping(h) {
     const find = (re, not) => h.findIndex((x) => re.test(x) && !(not && not.test(x)));
     return {
-      id: find(/(^|\b)(student|scholar|perm|local)?\s*(id|number|#)\b|perm/i, /grade|school/i), name: find(/name/i), grade: find(/grade|^gr\b/i), school: find(/school|building|site/i),
+      id: -1, name: -1, grade: find(/grade|^gr\b/i), school: find(/school|building|site/i),
       absPct: find(/(absen|absence|chronic).*(%|pct|percent|rate)|^%\s*absent/i), attPct: find(/(attend|ada).*(%|pct|percent|rate)|^%\s*attend|^ada$/i),
       daysAbs: find(/(days?\s*absent|absences|abs\w*\s*days|total\s*abs)/i, /%|pct|percent|rate/i), daysEnr: find(/(enroll|membership|member|possible|days\s*in)/i), group: -1
     };
@@ -314,14 +383,20 @@
   function loadData(text, label) {
     const d = parseCSV(text);
     if (!d.headers.length || !d.rows.length) { toast('No rows found. Include a header row.'); return; }
-    dataset = Object.assign(d, { label }); mapping = detectMapping(d.headers);
+    // Privacy: drop any column that could identify a scholar before anything else reads the file.
+    const pii = /name|first|last|middle|student\s*(id|#|no|num)|\bid\b|perm|local\s*id|uic|ssn|birth|dob|address|street|city|zip|phone|e-?mail|parent|guardian|contact/i;
+    const drop = d.headers.map((h, i) => pii.test(h) && !/grade|school|building|absen|attend|enroll|days|%|pct|percent|rate/i.test(h) ? i : -1).filter((i) => i >= 0);
+    const keep = d.headers.map((_, i) => i).filter((i) => !drop.includes(i));
+    const dropped = drop.map((i) => d.headers[i]);
+    d.headers = keep.map((i) => d.headers[i]); d.rows = d.rows.map((r) => keep.map((i) => r[i]));
+    dataset = Object.assign(d, { label, dropped }); mapping = detectMapping(d.headers);
     const ok = mapping.absPct >= 0 || mapping.attPct >= 0 || (mapping.daysAbs >= 0 && mapping.daysEnr >= 0);
     renderMap(!ok); if (ok) buildDash();
   }
   function renderMap(open) {
     const h = dataset.headers;
     $('#dataMap').hidden = false;
-    $('#dataMap').innerHTML = `<details class="drawer" ${open ? 'open' : ''}><summary>Columns: ${esc(dataset.label)} · ${dataset.rows.length} rows</summary><div>
+    $('#dataMap').innerHTML = `${dataset.dropped && dataset.dropped.length ? `<div class="callout green small"><b>Removed before reading: ${dataset.dropped.length} column${dataset.dropped.length === 1 ? '' : 's'} that could identify scholars</b> (${esc(dataset.dropped.join(', '))}). Nothing from them was read, shown or kept.</div>` : ''}<details class="drawer" ${open ? 'open' : ''}><summary>Columns: ${esc(dataset.label)} · ${dataset.rows.length} rows</summary><div>
       <p class="muted small">Check how columns were read. Change any that are wrong, then update.</p>
       <div class="map-grid">${FIELDS.map(([k, l]) => `<div><label class="field small" for="map_${k}">${l}</label><select class="input" id="map_${k}"><option value="-1">—</option>${h.map((x, i) => `<option value="${i}" ${mapping[k] === i ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`).join('')}</div>
       <div class="row" style="margin-top:12px"><button class="btn" type="button" id="mapGo">Update dashboard</button><button class="btn ghost" type="button" id="dataReset">Use different data</button></div></div></details>`;
@@ -337,13 +412,57 @@
     const initials = (n) => String(n).split(/[\s,]+/).filter(Boolean).map((p) => p[0].toUpperCase()).join('').slice(0, 3);
     scholars = dataset.rows.map((r, i) => {
       const pct = rowPct(r, m, scale);
-      const label = m.id >= 0 && r[m.id] ? r[m.id] : m.name >= 0 && r[m.name] ? initials(r[m.name]) + '-' + (i + 1) : 'Row ' + (i + 1);
+      const label = 'Row ' + (i + 1);
       return { label, grade: m.grade >= 0 ? r[m.grade] : '', school: m.school >= 0 ? r[m.school] : '', group: m.group >= 0 ? r[m.group] : '', pct, daysAbs: m.daysAbs >= 0 ? parseFloat(r[m.daysAbs]) : NaN };
     }).filter((s) => !Number.isNaN(s.pct));
     if (!scholars.length) { renderMap(true); toast('Could not find attendance numbers. Check the column choices.'); return; }
     if (!dashState.group) dashState.group = m.grade >= 0 ? 'grade' : m.school >= 0 ? 'school' : '';
-    $('#dataDash').hidden = false; renderDash(); if (window.PB) PB.challenge(scholars);
+    $('#dataDash').hidden = false; renderDash(); if (window.PB) PB.challenge(scholars); if (window.SYS) SYS.dataChanged();
     $('#dataDash').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  /* ---------- counts entry (U-CHRON 028): no scholar-level data ---------- */
+  const CATS = [['sat', 'Satisfactory', 'under 5%', 2], ['risk', 'At risk', '5–9.9%', 7.5], ['mod', 'Moderate chronic', '10–19.9%', 15], ['sev', 'Severe chronic', '20%+', 25]];
+  const monthKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+  const monthName = (k) => { const [y, m] = k.split('-').map(Number); return new Date(y, m - 1, 15).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }); };
+  let countRows = store.get('s5_counts', null) || [{ label: 'Whole school', sat: '', risk: '', mod: '', sev: '' }];
+  const SAMPLE_COUNTS = [['K', 6, 6, 5, 5], ['1st', 9, 7, 4, 2], ['2nd', 10, 6, 4, 2], ['3rd', 13, 6, 2, 1], ['4th', 11, 7, 3, 1], ['5th', 7, 6, 5, 4]];
+  function renderCounts() {
+    const box = $('#countsBox'); if (!box) return;
+    box.innerHTML = `<div class="card counts"><div class="spread"><h3>Your school's numbers</h3><span class="muted small">From U-CHRON 028 · counts only</span></div>
+      <p class="muted small">Enter how many scholars are in each category. Add a row per grade to compare grades, or use one row for the whole school.</p>
+      <div class="table-wrap"><table class="data cnt"><thead><tr><th>Grade or group</th>${CATS.map(([, l, b]) => `<th>${l}<br><small>${b}</small></th>`).join('')}<th><span class="sr">Remove</span></th></tr></thead>
+      <tbody>${countRows.map((r, i) => `<tr><td><input class="input" data-ci="${i}" data-ck="label" value="${esc(r.label)}" aria-label="Row ${i + 1} grade or group"></td>${CATS.map(([k, l]) => `<td><input class="input num" type="number" min="0" inputmode="numeric" data-ci="${i}" data-ck="${k}" value="${esc(r[k])}" aria-label="${esc(r.label || 'Row ' + (i + 1))}: ${l}"></td>`).join('')}<td>${countRows.length > 1 ? `<button type="button" class="btn ghost small" data-cdel="${i}" aria-label="Remove row ${i + 1}">✕</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn secondary small" id="cAdd">+ Add a grade or group</button><button type="button" class="btn ghost small" id="sampleData">Try sample numbers</button><button type="button" class="btn ghost small" id="cClear">Clear</button></div>
+      <div class="row" style="margin-top:14px"><button type="button" class="btn orange" id="cGo">Show our school</button><span class="muted small" id="cMsg"></span></div>
+      <p class="hint">Saved on this device as ${monthName(monthKey())}'s numbers, so next month shows the change.</p></div>`;
+    $$('#countsBox [data-ci]').forEach((el) => el.addEventListener('input', () => { countRows[Number(el.dataset.ci)][el.dataset.ck] = el.value; }));
+    $$('#countsBox [data-cdel]').forEach((b) => b.onclick = () => { countRows.splice(Number(b.dataset.cdel), 1); renderCounts(); });
+    $('#cAdd').onclick = () => { if (countRows.length === 1 && countRows[0].label === 'Whole school') countRows[0].label = ''; countRows.push({ label: '', sat: '', risk: '', mod: '', sev: '' }); renderCounts(); const ins = $$('#countsBox [data-ck=label]'); ins[ins.length - 1].focus(); };
+    $('#cClear').onclick = () => { countRows = [{ label: 'Whole school', sat: '', risk: '', mod: '', sev: '' }]; renderCounts(); };
+    $('#sampleData').onclick = () => { countRows = SAMPLE_COUNTS.map(([label, sat, risk, mod, sev]) => ({ label, sat, risk, mod, sev })); renderCounts(); useCounts(true); };
+    $('#cGo').onclick = () => useCounts(false);
+  }
+  function useCounts(sample) {
+    const rows = countRows.map((r) => Object.assign({}, r, { label: String(r.label || '').trim() })).filter((r) => CATS.some(([k]) => Number(r[k]) > 0));
+    if (!rows.length) { $('#cMsg').textContent = 'Enter at least one count.'; return; }
+    if (rows.some((r) => CATS.some(([k]) => r[k] !== '' && (Number(r[k]) < 0 || !Number.isInteger(Number(r[k])))))) { $('#cMsg').textContent = 'Counts must be whole numbers.'; return; }
+    const grouped = rows.length > 1;
+    scholars = [];
+    rows.forEach((r, gi) => CATS.forEach(([k, , , pct]) => { for (let n = 0; n < Number(r[k] || 0); n++) scholars.push({ label: '', grade: grouped ? (r.label || 'Group ' + (gi + 1)) : '', school: '', group: '', pct, daysAbs: NaN }); }));
+    if (!sample) { store.set('s5_counts', countRows); const snaps = store.get('s5_snapshots', {}); snaps[monthKey()] = summary(); store.set('s5_snapshots', snaps); }
+    dataset = { label: sample ? 'Sample numbers' : 'Your numbers', headers: [], rows: [], sample: !!sample };
+    dashState.group = grouped ? 'grade' : '';
+    $('#dataDash').hidden = false; renderDash(); if (window.PB) PB.challenge(scholars); if (window.SYS) SYS.dataChanged();
+    $('#dataDash').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function summary() { const n = scholars.length, c = scholars.filter((s) => s.pct >= 10).length; return { n, chronic: c, rate: n ? Math.round(c / n * 1000) / 10 : 0, sev: scholars.filter((s) => s.pct >= 20).length }; }
+  function trendHtml() {
+    if (dataset && dataset.sample) return '<p class="hint">Sample numbers. Enter your own to save them by month.</p>';
+    const snaps = store.get('s5_snapshots', {}); const keys = Object.keys(snaps).sort();
+    if (!keys.length) return '';
+    return `<div class="card section"><h2>Month by month</h2><p class="muted small">Saved each time you enter numbers. Did the schoolwide moves change the rate?</p>
+      <div class="table-wrap"><table class="data"><thead><tr><th>Month</th><th class="r">Scholars</th><th class="r">Chronically absent</th><th class="r">Change</th><th class="r">Severe (20%+)</th></tr></thead><tbody>${keys.map((k, i) => { const v = snaps[k], p = i ? snaps[keys[i - 1]] : null, ch = p ? Math.round((v.rate - p.rate) * 10) / 10 : null;
+        return `<tr><td>${monthName(k)}</td><td class="r">${v.n}</td><td class="r">${v.rate}%</td><td class="r">${ch == null ? '—' : `<b style="color:var(--${ch > 0 ? 't3' : 't1'})">${ch > 0 ? '+' : ''}${ch} pts</b>`}</td><td class="r">${v.sev}</td></tr>`; }).join('')}</tbody></table></div></div>`;
   }
   function renderDash() {
     const n = scholars.length;
@@ -365,22 +484,14 @@
         <div class="kpi"><b>${n}</b><span>scholars</span></div>
         <div class="kpi k3"><b>${pc(t2.length + t3.length)}%</b><span>chronically absent (${t2.length + t3.length} at 10%+)</span></div>
         <div class="kpi"><b>${t3.length}</b><span>Tier 3 · 20%+ absent</span></div>
-        <div class="kpi k1"><b>${onTrack == null ? near : onTrack}</b><span>${onTrack == null ? 'near the line · 8–9.9%' : 'on track · fewer than 5 days absent'}</span></div></div>
+        <div class="kpi k1"><b>${t1.filter((s) => s.pct >= 5).length}</b><span>at risk · 5–9.9% · Tier 1 outreach now</span></div></div>
       <div class="card"><h2>Tiers</h2><div class="stack" role="img" aria-label="Tier 1 ${pc(t1.length)}%, Tier 2 ${pc(t2.length)}%, Tier 3 ${pc(t3.length)}%"><i style="width:${pc(t1.length)}%;background:#7cc49a"></i><i style="width:${pc(t2.length)}%;background:#f0b44c"></i><i style="width:${pc(t3.length)}%;background:#e0685e"></i></div>
         <div class="legend"><span><i style="background:#7cc49a"></i>Tier 1 · ${t1.length} (${pc(t1.length)}%)</span><span><i style="background:#f0b44c"></i>Tier 2 · ${t2.length} (${pc(t2.length)}%)</span><span><i style="background:#e0685e"></i>Tier 3 · ${t3.length} (${pc(t3.length)}%)</span>${onTrack != null ? `<span>· ${near} near the line (8–9.9%)</span>` : ''}</div>
         <div class="spread" style="margin-top:16px"><h3>Chronic absence by group</h3><select class="input" id="dashGroup" style="max-width:200px" aria-label="Group by">${groupOpts.map(([k, l]) => `<option value="${k}" ${dashState.group === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
         ${dashState.group ? `<div class="bars">${gkeys.map((k) => { const g = groups[k], gn = g.length, g2 = g.filter((s) => s.pct >= 10 && s.pct < 20).length, g3 = g.filter((s) => s.pct >= 20).length; return `<div class="bar-row"><span>${esc(k)} <span class="muted small">(${gn})</span></span><span class="track" role="img" aria-label="${esc(k)}: ${Math.round((g2 + g3) / gn * 100)}% chronically absent"><i style="width:${g2 / gn * 100}%;background:#f0b44c"></i><i style="width:${g3 / gn * 100}%;background:#e0685e"></i></span><b>${Math.round((g2 + g3) / gn * 100)}%</b></div>`; }).join('')}</div>` : '<p class="muted small">Choose a grouping to compare.</p>'}
         <p class="hint">Patterns show where to look, not why. Use scholar and family voice to find the root cause before choosing interventions.</p></div>
-      <div class="card section"><div class="spread"><h2>Who needs follow-up</h2><div class="row"><button class="btn secondary small" type="button" id="dashExport">Export Tier 2–3 list</button></div></div>
-        <div class="row" style="margin:6px 0 12px"><select class="input" id="dashTier" style="max-width:220px" aria-label="Filter tier">${[['all', 'All scholars'], ['t3', 'Tier 3 (20%+)'], ['t2', 'Tier 2 (10–19%)'], ['near', 'Near the line (8–9.9%)'], ['t1', 'Tier 1 (under 10%)']].map(([k, l]) => `<option value="${k}" ${dashState.tier === k ? 'selected' : ''}>${l}</option>`).join('')}</select><input class="input" id="dashQ" style="max-width:240px" placeholder="Search ID or grade" value="${esc(dashState.q)}" aria-label="Search scholars"></div>
-        <div class="table-wrap"><table class="data"><thead><tr>${[['label', 'Scholar'], ['grade', 'Grade'], ['school', 'School'], ['pct', 'Absence'], ['daysAbs', 'Days absent']].filter(([k]) => k === 'label' || k === 'pct' || scholars.some((s) => k === 'daysAbs' ? !Number.isNaN(s.daysAbs) : s[k])).map(([k, l]) => `<th data-sort="${k}" aria-sort="${dashState.sort === k ? (dashState.dir > 0 ? 'ascending' : 'descending') : 'none'}">${l}${dashState.sort === k ? (dashState.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}<th>Next step</th></tr></thead>
-        <tbody>${rows.slice(0, 400).map((s) => `<tr><td>${esc(s.label)}</td>${scholars.some((x) => x.grade) ? `<td>${esc(s.grade)}</td>` : ''}${scholars.some((x) => x.school) ? `<td>${esc(s.school)}</td>` : ''}<td>${tierPill(s.pct)}</td>${scholars.some((x) => !Number.isNaN(x.daysAbs)) ? `<td>${Number.isNaN(s.daysAbs) ? '' : s.daysAbs}</td>` : ''}<td>${caseIds.has(String(s.label).trim()) ? '<span class="status done">Has a plan</span>' : s.pct >= 10 ? `<button class="btn small secondary" type="button" data-start="${esc(s.label)}" data-pct="${s.pct}" data-school="${esc(s.school)}">Start a plan</button>` : '<span class="muted small">Universal supports</span>'}</td></tr>`).join('')}</tbody></table></div>
-        ${rows.length > 400 ? `<p class="hint">Showing the first 400 of ${rows.length}. Filter or search to narrow.</p>` : `<p class="hint">${rows.length} shown.</p>`}</div>`;
+      ${trendHtml()}`;
     $('#dashGroup').onchange = (e) => { dashState.group = e.target.value; renderDash(); };
-    $('#dashTier').onchange = (e) => { dashState.tier = e.target.value; renderDash(); };
-    $('#dashQ').oninput = (e) => { dashState.q = e.target.value; const pos = e.target.selectionStart; renderDash(); const el = $('#dashQ'); el.focus(); el.setSelectionRange(pos, pos); };
-    $$('#dataDash th[data-sort]').forEach((th) => th.onclick = () => { const k = th.dataset.sort; dashState.dir = dashState.sort === k ? -dashState.dir : (k === 'pct' || k === 'daysAbs' ? -1 : 1); dashState.sort = k; renderDash(); });
-    $('#dashExport').onclick = () => { const list = scholars.filter((s) => s.pct >= 10).sort((a, b) => b.pct - a.pct); download('Strive5_Follow_Up_List.csv', ['Scholar,Grade,School,Absence %,Tier,Days absent'].concat(list.map((s) => [s.label, s.grade, s.school, s.pct, tierInfo(s.pct).tier, Number.isNaN(s.daysAbs) ? '' : s.daysAbs].map(csvCell).join(','))).join('\n'), 'text/csv'); };
   }
   function sampleCSV() {
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -421,16 +532,16 @@
   }
 
   /* ---------- team room ---------- */
-  function renderTeam() { if (window.PB) { PB.render('team'); PB.challenge(scholars); } }
+  function renderTeam(arg) { if (window.PB) { PB.render('team'); PB.challenge(scholars); } if (window.SYS) SYS.team(arg && arg[0]); }
 
   /* ---------- router ---------- */
-  const VIEWS = ['home', 'ch', 'support', 'cases', 'library', 'practice', 'team', 'families'];
+  const VIEWS = ['home', 'ch', 'support', 'cases', 'library', 'practice', 'team', 'families', 'calendar', 'learn'];
   function route() {
     const h = location.hash.replace(/^#/, '');
     if (h.startsWith('resource=')) { if (!$('.view.active')) showView('library'); return; } // detail modal opens over the current view
     const parts = h.split('/');
     let view = parts[0] || 'home';
-    if (view === 'data') view = 'team';
+    if (view === 'data' || view === 'schoolwide') view = 'team';
     if (view === 'case') { showView('cases'); $('#casesList').hidden = true; $('#caseDetail').hidden = false; renderCaseDetail(parts[1]); return; }
     if (!VIEWS.includes(view)) view = 'home';
     showView(view, parts.slice(1));
@@ -438,15 +549,18 @@
   function showView(v, arg) {
     if (v !== 'families') document.documentElement.lang = 'en';
     $$('.view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
-    const tab = { cases: 'support', practice: 'support' }[v] || v;
+    const tab = { cases: 'support', practice: 'support', ch: 'library', learn: 'library' }[v] || v;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (v === 'home') renderHome();
+    if (v === 'home') { renderHome(); if (window.ROLES) ROLES.home(); }
+    if (v === 'calendar' && window.ROLES) ROLES.calendar();
+    if (v === 'learn' && window.ROLES) ROLES.lesson(arg && arg[0]);
+    if (v === 'library') { if (window.PB && PB.spine) PB.spine(); if (window.ROLES) ROLES.lessons(); }
     if (v === 'support') renderFlow();
     if (v === 'cases') { $('#casesList').hidden = false; $('#caseDetail').hidden = true; renderCases(); }
     if (v === 'practice') renderPractice();
-    if (v === 'team') renderTeam();
+    if (v === 'team') renderTeam(arg);
     if (v === 'ch' || v === 'families') PB.render(v, arg);
-    const titles = { home: 'GRPS Attendance Playbook', ch: 'Playbook', support: 'Support a scholar', cases: 'My plans', library: 'Search', practice: 'Practice cases', team: 'Team Room', families: 'Families' };
+    const titles = { home: 'My role', ch: 'Playbook', support: 'Support a scholar', cases: 'My plans', library: 'Library', practice: 'Practice cases', team: 'Schoolwide', families: 'Families', calendar: 'Attendance calendar', learn: 'Lesson' };
     document.title = (titles[v] || 'GRPS Attendance Playbook') + ' | Strive for Less Than 5';
     if (!(v === 'ch' && arg && arg[1])) window.scrollTo(0, 0);
     renderChrome();
@@ -473,7 +587,7 @@
   window.S5 = {
     startSupport(o) {
       flow = freshFlow();
-      if (o.pct !== undefined && o.pct !== '') flow.pct = String(o.pct);
+      if (o.daysAbs !== undefined && o.daysAbs !== '' && Number(o.daysEnr) > 0) { flow.daysAbs = String(o.daysAbs); flow.daysEnr = String(o.daysEnr); flow.pct = String(o.pct); } else if (o.pct !== undefined && o.pct !== '') { flow.pct = String(o.pct); flow.mode = 'pct'; }
       if (o.localId) flow.localId = o.localId; if (o.school) flow.school = o.school;
       if (o.root) flow.root = o.root; if (o.need) { flow.need = o.need; }
       flow.step = flow.need && flow.pct !== '' ? 3 : flow.root && flow.pct !== '' ? 2 : flow.pct !== '' ? 1 : 0;
@@ -483,6 +597,7 @@
     toast,
     dueCount: () => dueCases().length,
     activeCount: () => allCases().filter((c) => c.status === 'active').length,
+    scholars: () => scholars,
     dueList: () => dueCases().map((u) => Object.assign({ when: statusText(u.st, u.r.due) }, u))
   };
 
@@ -494,7 +609,7 @@
   dz.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) f.text().then((t) => loadData(t, f.name)); });
   $('#pasteToggle').onclick = () => { $('#pasteBox').hidden = !$('#pasteBox').hidden; if (!$('#pasteBox').hidden) $('#pasteArea').focus(); };
   $('#pasteGo').onclick = () => loadData($('#pasteArea').value, 'Pasted data');
-  $('#sampleData').onclick = () => loadData(sampleCSV(), 'Sample data (fictional scholars)');
+  renderCounts();
   $('#caseFilter').onchange = renderCases; $('#caseSearch').oninput = renderCases;
   $('#exportJson').onclick = () => download('Strive5_Cases_' + iso(today()) + '.json', JSON.stringify({ app: 'strive5', version: 1, exported: new Date().toISOString(), cases: allCases() }, null, 1), 'application/json');
   $('#exportCsv').onclick = () => download('Strive5_Cases_' + iso(today()) + '.csv', ['Local ID,School,Status,Start,Baseline %,Current %,Tier,Root cause,Need,Primary intervention,Owner,Next review,Next due'].concat(allCases().map((c) => { const r = nextReview(c); return [c.localId, c.school, c.status, c.start, c.baselinePct, c.currentPct, c.tier, c.root, c.need, (c.interventions[0] || {}).name, c.owner, r ? 'Day ' + r.day : '', r ? r.due : ''].map(csvCell).join(','); })).join('\n'), 'text/csv');
