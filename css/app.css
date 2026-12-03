@@ -776,3 +776,19 @@ table.data td.r,table.data th.r{text-align:right}
 .tabs a[aria-current="page"]{color:var(--orange-d);border-bottom-color:var(--orange)}
 @media(max-width:899px){.logo-grps{height:36px}.logo-s5{height:40px}.brand-div{height:30px}}
 @media(max-width:480px){.brand-name{font-size:15px;white-space:normal;line-height:1.05;max-width:110px}}
+
+/* Step 1 data talk */
+.talk-open{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.talk-open .rep{background:var(--ice2);border:1px solid var(--line);padding:5px 10px;font-size:14px;color:var(--muted)}
+.talk-open .rep b{color:var(--blue);font-family:var(--head);font-weight:600;letter-spacing:.02em}
+.talk{list-style:none;margin:0;padding:0}
+.tq{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.tq-num{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--head);font-weight:600;font-size:19px;color:var(--muted)}
+.tq.answered .tq-num{background:var(--t1);border-color:var(--t1);color:#fff}
+.tq h3{font-size:20px;margin:6px 0 4px}
+.tq .how{margin:0 0 10px;color:var(--muted);font-size:15.5px}
+.talk-seg label{padding:9px 14px;min-height:44px;display:inline-flex;align-items:center}
+.tq-say{margin-top:12px;background:var(--peach);border-left:4px solid var(--orange);padding:10px 14px;font-size:16px}
+.talk-sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:8px;padding:16px 18px;background:var(--ice2);border-top:4px solid var(--line)}
+.talk-sum.ready{border-top-color:var(--t1)}
+.talk-sum p{margin:0}.talk-sum>div{flex:1 1 420px}

@@ -585,6 +585,7 @@
   function searchLibrary(text) { location.hash = '#library'; const qi = document.getElementById('q'); qi.value = text; renderResources(); pbHits(); qi.focus(); }
 
   window.S5 = {
+    schoolDays: () => Number(schoolDaysSoFar()) || 0,
     startSupport(o) {
       flow = freshFlow();
       if (o.daysAbs !== undefined && o.daysAbs !== '' && Number(o.daysEnr) > 0) { flow.daysAbs = String(o.daysAbs); flow.daysEnr = String(o.daysEnr); flow.pct = String(o.pct); } else if (o.pct !== undefined && o.pct !== '') { flow.pct = String(o.pct); flow.mode = 'pct'; }
@@ -602,14 +603,16 @@
   };
 
   /* intake events */
-  $('#csvFile').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) f.text().then((t) => loadData(t, f.name)); e.target.value = ''; });
-  const dz = $('#dropZone');
-  ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
-  dz.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) f.text().then((t) => loadData(t, f.name)); });
-  $('#pasteToggle').onclick = () => { $('#pasteBox').hidden = !$('#pasteBox').hidden; if (!$('#pasteBox').hidden) $('#pasteArea').focus(); };
-  $('#pasteGo').onclick = () => loadData($('#pasteArea').value, 'Pasted data');
-  renderCounts();
+  if ($('#csvFile')) {
+    $('#csvFile').addEventListener('change', (e) => { const f = e.target.files[0]; if (f) f.text().then((t) => loadData(t, f.name)); e.target.value = ''; });
+    const dz = $('#dropZone');
+    ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
+    dz.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) f.text().then((t) => loadData(t, f.name)); });
+    $('#pasteToggle').onclick = () => { $('#pasteBox').hidden = !$('#pasteBox').hidden; if (!$('#pasteBox').hidden) $('#pasteArea').focus(); };
+    $('#pasteGo').onclick = () => loadData($('#pasteArea').value, 'Pasted data');
+    renderCounts();
+  }
   $('#caseFilter').onchange = renderCases; $('#caseSearch').oninput = renderCases;
   $('#exportJson').onclick = () => download('Strive5_Cases_' + iso(today()) + '.json', JSON.stringify({ app: 'strive5', version: 1, exported: new Date().toISOString(), cases: allCases() }, null, 1), 'application/json');
   $('#exportCsv').onclick = () => download('Strive5_Cases_' + iso(today()) + '.csv', ['Local ID,School,Status,Start,Baseline %,Current %,Tier,Root cause,Need,Primary intervention,Owner,Next review,Next due'].concat(allCases().map((c) => { const r = nextReview(c); return [c.localId, c.school, c.status, c.start, c.baselinePct, c.currentPct, c.tier, c.root, c.need, (c.interventions[0] || {}).name, c.owner, r ? 'Day ' + r.day : '', r ? r.due : ''].map(csvCell).join(','); })).join('\n'), 'text/csv');
