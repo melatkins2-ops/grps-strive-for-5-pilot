@@ -172,14 +172,12 @@
   const read = () => store.get('pb_read', []);
   function markRead(n) { const r = read(); if (!r.includes(n)) { r.push(n); store.set('pb_read', r); } }
 
-  function renderHome() {
+  function renderSpine() {
+    const sp = $('#spine'); if (!sp) return;
     const r = read();
-    $('#spine').innerHTML = CH.map((c) => `<a class="sp ${r.includes(c.n) ? 'done' : ''}" href="#ch/${c.n}"><span class="n">0${c.n}</span><b>${esc(c.title)}</b><small>${r.includes(c.n) ? '✓ Read' : esc(c.try)}</small></a>`).join('');
-    const due = window.S5 && S5.dueCount ? S5.dueCount() : 0, active = window.S5 && S5.activeCount ? S5.activeCount() : 0;
-    $('#doorPlans').textContent = active ? `${active} active plan${active === 1 ? '' : 's'}${due ? ' · ' + due + ' due' : ''}` : 'Start a plan with Day 10/20/30 reviews';
-    counterUpdate();
-    if (window.SYS) SYS.home();
+    sp.innerHTML = CH.map((c) => `<a class="sp ${r.includes(c.n) ? 'done' : ''}" href="#ch/${c.n}"><span class="n">0${c.n}</span><b>${esc(c.title)}</b><small>${r.includes(c.n) ? '✓ Read' : esc(c.try)}</small></a>`).join('');
   }
+  function renderHome() { renderSpine(); }
   let cDays = store.get('pb_cdays', 7), cEnr = store.get('pb_cenr', 180);
   function counterUpdate() {
     const host = $('#counter'); if (!host) return;
@@ -207,7 +205,7 @@
     n = Math.min(Math.max(Number(n) || 1, 1), CH.length);
     const c = CH[n - 1]; markRead(n);
     $('#chNav').innerHTML = CH.map((x) => `<a href="#ch/${x.n}" ${x.n === n ? 'aria-current="page"' : ''}><b>0${x.n}</b>${esc(x.title)}</a>`).join('');
-    $('#chBand').innerHTML = `<div class="stripes"></div><div class="wrap"><p class="eyebrow">Chapter ${n} · Playbook pp. ${c.pages}</p><h1>${esc(c.title)}</h1><p class="lead"><a href="${pg(c.secs[0].p)}" target="_blank" rel="noopener" style="color:#fff">Open these pages in the original Playbook ↗</a></p></div>`;
+    $('#chBand').innerHTML = `<div class="wrap"><p class="eyebrow">Chapter ${n} · Playbook pp. ${c.pages}</p><h1>${esc(c.title)}</h1><p class="lead"><a href="${pg(c.secs[0].p)}" target="_blank" rel="noopener">Open these pages in the original Playbook ↗</a></p></div>`;
     $('#chToc').innerHTML = c.secs.map((s) => `<a href="#ch/${n}/${s.id}">${esc(s.t)} <span class="pg">p.${s.p}</span></a>`).join('');
     $('#chBody').innerHTML = c.secs.map((s) => `<section class="sec" id="sec-${s.id}"><a class="pgref" href="${pg(s.p)}" target="_blank" rel="noopener">p. ${s.p} ↗</a><h2>${esc(s.t)}</h2>${s.html}${s.w ? `<div class="try" data-w="${s.w}"></div>` : ''}${links(s.links)}</section>`).join('') +
       `<div class="ch-foot">${n > 1 ? `<a href="#ch/${n - 1}"><small>← Previous</small>${esc(CH[n - 2].title)}</a>` : '<span></span>'}${n < CH.length ? `<a href="#ch/${n + 1}" style="text-align:right"><small>Next chapter →</small>${esc(CH[n].title)}</a>` : '<a href="#home" style="text-align:right"><small>Finished</small>Back to home</a>'}</div>`;
@@ -316,7 +314,7 @@
   function renderFamilies() {
     const t = T[famLang];
     document.documentElement.lang = famLang;
-    $('#famBox').innerHTML = `<div class="fam"><div class="l"><div class="stripes"></div><p class="eyebrow">${esc(t.eyebrow)}</p><h1>${esc(t.h1)}</h1><p>${esc(t.lead)}</p></div><div class="r"><div class="spread" style="margin-bottom:12px"><span></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="${famLang === 'en'}">English</button><button type="button" data-lang="es" aria-pressed="${famLang === 'es'}">Español</button></div></div>${stayHomeHtml(famLang)}</div></div>
+    $('#famBox').innerHTML = `<div class="fam"><div class="l"><p class="eyebrow">${esc(t.eyebrow)}</p><h1>${esc(t.h1)}</h1><p>${esc(t.lead)}</p></div><div class="r"><div class="spread" style="margin-bottom:12px"><span></span><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="${famLang === 'en'}">English</button><button type="button" data-lang="es" aria-pressed="${famLang === 'es'}">Español</button></div></div>${stayHomeHtml(famLang)}</div></div>
       <div class="wrap"><div class="fam-more"><div><h3>${esc(t.mathH)}</h3><div class="math"><b>2</b>${esc(t.a)}</div><div class="math"><b>18</b>${esc(t.b.replace('≈ 18 ', ''))}</div><p>${esc(t.mathP)}</p></div>
       <div><h3>${esc(t.tipsH)}</h3><p>${esc(t.tipsP)}</p><div class="readmore"><a href="https://drive.google.com/file/d/1YjBbAqap5u7RN-4EayWhiVp9rwKQczzn/view" target="_blank" rel="noopener">${esc(t.k5)}</a><a href="https://drive.google.com/file/d/12YPW9UZ1AJrDj-0idnBp1cgqZRyikPTh/view" target="_blank" rel="noopener">${esc(t.g612)}</a></div></div>
       <div><h3>${esc(t.helpH)}</h3><p>${esc(t.helpP)}</p><div class="readmore"><a href="https://findhelp.org/" target="_blank" rel="noopener">Findhelp</a><a href="https://www.hwmuw.org/211" target="_blank" rel="noopener">2-1-1</a><a href="https://parents.grps.org/" target="_blank" rel="noopener">${esc(t.pu)}</a></div></div></div>
@@ -371,7 +369,7 @@
   });
 
   window.PB = {
-    level, chapters: CH, links: ALL_LINKS,
+    level, chapters: CH, links: ALL_LINKS, spine: renderSpine,
     render(view, arg) {
       if (view !== 'families') document.documentElement.lang = 'en';
       if (view === 'home') renderHome();

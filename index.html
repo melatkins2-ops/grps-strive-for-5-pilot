@@ -17,53 +17,24 @@
   <div class="top-in">
     <a class="brand" href="#home" aria-label="GRPS Attendance Playbook home"><span class="brand-mark">GRPS<small>MY CHOICE.</small></span><span class="brand-name">Attendance Playbook</span></a>
     <nav class="tabs" aria-label="Main">
-      <a href="#home" data-tab="home"><span class="ico" aria-hidden="true">⌂</span>Home</a>
-      <a href="#ch/1" data-tab="ch"><span class="ico" aria-hidden="true">▤</span>Playbook</a>
-      <a href="#support" data-tab="support"><span class="ico" aria-hidden="true">✚</span>Support <span class="badge" id="dueBadge" hidden></span></a>
-      <a href="#team" data-tab="team"><span class="ico" aria-hidden="true">✦</span>Team Room</a>
+      <a href="#home" data-tab="home"><span class="ico" aria-hidden="true">●</span>My role</a>
+      <a href="#team" data-tab="team"><span class="ico" aria-hidden="true">▦</span>Schoolwide</a>
+      <a href="#support" data-tab="support"><span class="ico" aria-hidden="true">✚</span>Scholars <span class="badge" id="dueBadge" hidden></span></a>
+      <a href="#calendar" data-tab="calendar"><span class="ico" aria-hidden="true">▤</span>Calendar</a>
+      <a href="#library" data-tab="library"><span class="ico" aria-hidden="true">⌕</span>Library</a>
       <a href="#families" data-tab="families"><span class="ico" aria-hidden="true">♥</span>Families</a>
     </nav>
-    <a class="icon-btn" href="#library" aria-label="Search the Playbook" title="Search">⌕</a>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
 
-<!-- HOME -->
+<!-- HOME: my role -->
 <section class="view" id="view-home" aria-labelledby="homeTitle">
-  <div class="hero sys-hero">
-    <div class="st1 stripes"></div>
-    <div class="wrap">
-      <div>
-        <h1 id="homeTitle"><small>Strive for less than 5</small>starts <em>schoolwide</em></h1>
-        <p class="lead">About 4 in 10 GRPS scholars were chronically absent in 2025-26. That's too many to reach one at a time, so strong Tier 1 systems come first. Tier 2 and Tier 3 supports are built on top of them.</p>
-      </div>
-    </div>
+  <div class="wrap page role-page">
+    <div class="role-pick" role="group" aria-label="Choose your role"><span class="muted">I am a…</span><div id="rolePick" class="chips"></div></div>
+    <div id="roleBody"></div>
   </div>
-  <div class="wrap found">
-    <p class="eyebrow">How GRPS supports attendance</p>
-    <h2>Build the foundation, then layer support</h2>
-    <p class="muted">Tap a part of the foundation to see what it looks like, who owns it, and how strong yours is.</p>
-    <div class="pyr" id="pyr"></div>
-    <div id="t1Detail" class="t1-detail" aria-live="polite"></div>
-    <div id="t1Sum" class="t1-sum"></div>
-  </div>
-  <div class="wrap" style="padding:0"><div class="doors">
-    <a class="door" href="#team"><b>Run your team's month</b><span>Look schoolwide, strengthen Tier 1, target groups, then individual plans.</span></a>
-    <a class="door" href="#support"><b>Support a scholar</b><span>Tier 2 and 3: find the root cause, match an intervention, track Day 10/20/30.</span><span class="cnt" id="doorPlans"></span></a>
-    <a class="door" href="#families"><b>Families</b><span>Stay home or go? Tips, help, and why every day counts. English &amp; Español.</span></a>
-  </div></div>
-  <div class="wrap home-ch">
-    <p class="eyebrow">The Playbook</p>
-    <h2>Chapter by chapter</h2>
-    <p class="muted">Each chapter is a short read with something to try. Chapters you've opened are marked.</p>
-    <div class="spine" id="spine"></div>
-  </div>
-  <div class="home-strip"><div class="wrap">
-    <div><b>10%</b><span>of school days missed, excused or not, is chronic absence.</span></div>
-    <div><b>2 a month</b><span>adds up to about 18 days a year: chronic absence.</span></div>
-    <div><b>&lt; 5</b><span>days absent is the GRPS goal for every scholar.</span></div>
-  </div></div>
 </section>
 
 <!-- CHAPTER -->
@@ -76,7 +47,7 @@
 
 <!-- SUPPORT: guided flow -->
 <section class="view" id="view-support" aria-labelledby="supportTitle">
-  <div class="band"><div class="stripes"></div><div class="wrap"><p class="eyebrow">Support a scholar</p><h1 id="supportTitle">Match the support to the reason</h1><p class="lead">One step at a time, ending in a matched plan you can save with Day 10/20/30 reviews.</p></div></div>
+  <div class="band"><div class="wrap"><p class="eyebrow">Scholars · Tier 2 and 3</p><h1 id="supportTitle">Match the support to the reason</h1><p class="lead">One step at a time, ending in a matched plan you can save with Day 10/20/30 reviews.</p></div></div>
   <div class="wrap page">
     <nav class="sub-tabs"><a href="#support" aria-current="page">Guided support</a><a href="#cases">My plans</a><a href="#practice">Practice cases</a></nav>
     <div class="stepper" id="stepper" role="list"></div>
@@ -89,7 +60,7 @@
 
 <!-- PLANS (cases) -->
 <section class="view" id="view-cases" aria-labelledby="casesTitle">
-  <div class="band"><div class="stripes"></div><div class="wrap"><p class="eyebrow">Support a scholar</p><h1 id="casesTitle">My plans &amp; reviews</h1><p class="lead">Every active plan and its next Day 10/20/30 checkpoint. Saved on this device only.</p></div></div>
+  <div class="band"><div class="wrap"><p class="eyebrow">Scholars · Tier 2 and 3</p><h1 id="casesTitle">My plans &amp; reviews</h1><p class="lead">Every active plan and its next Day 10/20/30 checkpoint. Saved on this device only.</p></div></div>
   <div class="wrap page">
     <nav class="sub-tabs"><a href="#support">Guided support</a><a href="#cases" aria-current="page">My plans</a><a href="#practice">Practice cases</a></nav>
     <div id="casesList">
@@ -111,7 +82,7 @@
 
 <!-- PRACTICE -->
 <section class="view" id="view-practice" aria-labelledby="pracTitle">
-  <div class="band"><div class="stripes"></div><div class="wrap"><p class="eyebrow">Support a scholar</p><h1 id="pracTitle">Practice cases</h1><p class="lead">Make the call, then compare with the suggested team response.</p></div></div>
+  <div class="band"><div class="wrap"><p class="eyebrow">Scholars · Tier 2 and 3</p><h1 id="pracTitle">Practice cases</h1><p class="lead">Make the call, then compare with the suggested team response.</p></div></div>
   <div class="wrap page">
     <nav class="sub-tabs"><a href="#support">Guided support</a><a href="#cases">My plans</a><a href="#practice" aria-current="page">Practice cases</a></nav>
     <div id="scenarioCards" style="border-top:2px solid var(--line)"></div>
@@ -122,9 +93,9 @@
 
 <!-- TEAM ROOM -->
 <section class="view" id="view-team" aria-labelledby="teamTitle">
-  <div class="room cyc-band"><div class="wrap">
+  <div class="band cyc-band"><div class="wrap">
     <div class="cyc-intro">
-      <p class="eyebrow">Attendance Team</p><h1 id="teamTitle">Your team's month</h1>
+      <p class="eyebrow">Schoolwide · Attendance Team</p><h1 id="teamTitle">Your team's month</h1>
       <p class="lead">One repeatable cycle. Start with the whole school, strengthen Tier 1, then narrow to groups and individual scholars.</p>
     </div>
     <nav class="cyc" id="cycNav" aria-label="Attendance Team cycle"></nav>
@@ -132,7 +103,7 @@
       <div class="meet-in">
         <div><div class="timer" id="agTime" aria-live="off"></div>
           <div class="row" style="margin-top:12px"><button class="btn orange small" id="agGo" type="button">Start</button><button class="btn secondary small" id="agNext" type="button">Next item</button><button class="btn secondary small" id="agReset" type="button">Reset</button></div>
-          <p class="hint" style="margin-top:10px">Follows the cycle. Adapted from the Strive for 5 Attendance Toolkit (Attendance Works). <a href="https://docs.google.com/document/d/1Lj5PQn7NOtlNpvXPDNYD_FQ0jGoF0FGdbzVRx7MP4pA/edit" target="_blank" rel="noopener" style="color:#fff">Blank agenda ↗</a></p></div>
+          <p class="hint" style="margin-top:10px">Follows the cycle. Adapted from the Strive for 5 Attendance Toolkit (Attendance Works). <a href="https://docs.google.com/document/d/1Lj5PQn7NOtlNpvXPDNYD_FQ0jGoF0FGdbzVRx7MP4pA/edit" target="_blank" rel="noopener" >Blank agenda ↗</a></p></div>
         <div class="agenda" id="agList"></div>
       </div>
     </details>
@@ -157,7 +128,7 @@
       <div class="panel-head"><p class="eyebrow">Step 2</p><h2>Strengthen Tier 1</h2><p class="muted">Tier 1 reaches every scholar, so it moves the schoolwide rate the most. Rate your foundation together, then choose one schoolwide move for the month.</p></div>
       <div id="t1Move"></div>
       <div class="t1-check" id="t1Check"></div>
-      <div class="room room-card section"><p class="eyebrow">Strive for 5 grade-level challenge</p><h3>Who's leading this month?</h3><div id="chal"></div></div>
+      <div class="card light-room section"><p class="eyebrow">Strive for 5 grade-level challenge</p><h3>Who's leading this month?</h3><div id="chal"></div></div>
     </div>
     <div class="cyc-panel" data-panel="3" hidden>
       <div class="panel-head"><p class="eyebrow">Step 3</p><h2>Target groups</h2><p class="muted">When many scholars in a grade, group or route share a pattern, fix the system around them before writing individual plans.</p></div>
@@ -166,7 +137,7 @@
     <div class="cyc-panel" data-panel="4" hidden>
       <div class="panel-head"><p class="eyebrow">Step 4</p><h2>Individual plans</h2><p class="muted">Tier 2 and Tier 3 scholars get a plan matched to their root cause, with Day 10/20/30 reviews. These plans build on the Tier 1 foundation; they don't replace it.</p></div>
       <div class="grid g2">
-        <div class="room room-card"><p class="eyebrow">Plan reviews due this week</p><div class="cusp" style="margin:0"><div id="teamDue"></div></div></div>
+        <div class="card light-room"><p class="eyebrow">Plan reviews due this week</p><div class="cusp" style="margin:0"><div id="teamDue"></div></div></div>
         <div class="card"><h3>Start or review a plan</h3><p class="muted">Guided steps from attendance level to a matched intervention.</p><div class="row"><a class="btn orange" href="#support">Support a scholar</a><a class="btn secondary" href="#cases">My plans</a></div></div>
       </div>
     <div class="section"><p class="eyebrow">GRPS Attendance Support &amp; Escalation Framework · April 2026</p><h2>Who owns what, by tier</h2><div class="esc" id="escBox"></div>
@@ -177,14 +148,28 @@
   </div>
 </section>
 
+<!-- CALENDAR -->
+<section class="view" id="view-calendar" aria-labelledby="calTitle">
+  <div class="band"><div class="wrap"><p class="eyebrow">2026-27 school year</p><h1 id="calTitle">Attendance calendar</h1><p class="lead">The moments that move attendance, built on the GRPS district calendar: family messages before breaks, welcome-backs, data reviews and recognition.</p></div></div>
+  <div class="wrap page"><div id="calBox"></div></div>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="view-learn" aria-label="Lesson">
+  <div class="wrap page"><div id="learnBox"></div></div>
+</section>
+
 <!-- FAMILIES -->
 <section class="view" id="view-families" aria-label="For families"><div id="famBox"></div></section>
 
 <!-- SEARCH (engine-driven; IDs required by js/engine.js and the QA runner) -->
 <section class="view" id="view-library" aria-labelledby="libTitle">
-  <div class="band"><div class="stripes"></div><div class="wrap"><p class="eyebrow">Search</p><h1 id="libTitle">Describe the situation</h1><p class="lead">Try "misses every Monday," "caregiver says absences are excused," or "no ride after a schedule change." You'll get what the guide understood, what to do now, and what to look into.</p></div></div>
+  <div class="band"><div class="wrap"><p class="eyebrow">Library</p><h1 id="libTitle">Playbook, lessons and resources</h1><p class="lead">Read the Playbook chapter by chapter, take a short lesson for your role, or describe a situation to find what to do.</p></div></div>
   <div class="wrap page">
-  <section id="resources">
+  <nav class="lib-jump" aria-label="In the library"><button type="button" data-jump="lib-pb">The Playbook</button><button type="button" data-jump="lib-learn">Lessons by role</button><button type="button" data-jump="lib-search">Find a resource</button><button type="button" data-jump="lib-scripts">Scripts and handouts</button></nav>
+  <section class="lib-sec" id="lib-pb"><p class="eyebrow">The Playbook</p><h2>Chapter by chapter</h2><p class="muted">Each chapter is a short read with something to try. Chapters you've opened are marked.</p><div class="spine" id="spine"></div></section>
+  <section class="lib-sec" id="lib-learn"><p class="eyebrow">Lessons</p><h2>Short lessons by role</h2><div id="lessonList"></div></section>
+  <section id="resources" class="lib-sec"><p class="eyebrow" id="lib-search">Find a resource</p><h2>Describe the situation</h2><p class="muted">Try "misses every Monday," "caregiver says absences are excused," or "no ride after a schedule change."</p>
     <div class="search-bar">
       <div class="q"><label class="field" for="q">Describe the need</label><input class="input" id="q" type="search" autocomplete="off" placeholder="e.g., scholar has missed 14% and the family's car broke down"></div>
       <div><label class="field" for="topic">Topic</label><select class="input" id="topic"><option value="">All topics</option></select></div>
@@ -196,6 +181,8 @@
     <div id="meta" aria-live="polite"></div>
     <div id="resourceGrid"></div>
   </section>
+    <div class="section lib-sec" id="lib-scripts"><p class="eyebrow">Ready to use</p><h2>Scripts, letters &amp; handouts</h2>
+      <div class="readmore"><a href="https://drive.google.com/file/d/10csNmw6Jk6imqUhQyjwgJI5HV5RpfySD/view" target="_blank" rel="noopener">Phone call scripts</a><a href="https://drive.google.com/file/d/1ovJDrZJnd7O3kUrF7DcY9JrxiYoI54Gs/view" target="_blank" rel="noopener">Robocall script</a><a href="https://drive.google.com/file/d/1oChZkNGgm8356GYjHxZ44ZB22RiEEtVT/view" target="_blank" rel="noopener">Script for Tier II</a><a href="https://drive.google.com/file/d/1J2AaSOxpfirDoZHMWPt1J784af0fr3HY/view" target="_blank" rel="noopener">"Over 10 days or 5 in a row" letter</a><a href="https://drive.google.com/drive/folders/1oGadjP_ptnrLB5fbD7iIqitSX1Xfq1Ar" target="_blank" rel="noopener">GRPS break letters</a><a href="https://www.attendanceworks.org/resources/student-attendance-success-plans/" target="_blank" rel="noopener">Scholar success plans</a><a href="https://drive.google.com/file/d/1YjBbAqap5u7RN-4EayWhiVp9rwKQczzn/view" target="_blank" rel="noopener">K–5 tips handout</a><a href="https://drive.google.com/file/d/12YPW9UZ1AJrDj-0idnBp1cgqZRyikPTh/view" target="_blank" rel="noopener">6–12 tips handout</a><a href="tools/10_20_30_Day_Review_Template.csv">10/20/30 review template</a><a href="https://www.attendanceworks.org/resources/self-assessment/" target="_blank" rel="noopener">Self-assessments</a></div></div>
   </div>
 </section>
 
@@ -208,6 +195,7 @@
 <script src="js/engine.js"></script>
 <script src="js/playbook.js"></script>
 <script src="js/systems.js"></script>
+<script src="js/roles.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
