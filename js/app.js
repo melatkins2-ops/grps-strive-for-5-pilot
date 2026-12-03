@@ -19,8 +19,8 @@
   const iso = (d) => d.toISOString().slice(0, 10);
   const parseDay = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d, 12); };
   const today = () => { const d = new Date(); d.setHours(12, 0, 0, 0); return d; };
-  function addSchoolDays(start, n) { const d = parseDay(start); let added = 0; while (added < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6) added++; } return iso(d); }
-  function schoolDaysBetween(a, b) { const s = parseDay(a), e = parseDay(b); if (e <= s) return 0; let n = 0; const d = new Date(s); while (d < e) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6) n++; } return n; }
+  function addSchoolDays(start, n) { const d = parseDay(start); let added = 0; while (added < n) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6 && !CLOSED.includes(iso(d))) added++; } return iso(d); }
+  function schoolDaysBetween(a, b) { const s = parseDay(a), e = parseDay(b); if (e <= s) return 0; let n = 0; const d = new Date(s); while (d < e) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w !== 0 && w !== 6 && !CLOSED.includes(iso(d))) n++; } return n; }
   const nice = (s) => parseDay(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
   /* ---------- tiers ---------- */
@@ -85,9 +85,10 @@
     Disengagement: ['The scholar lacks connection, relevance, or motivation.', 'Weak adult connection, boredom, credits, work'],
     Misconception: ['The scholar or family misunderstands attendance expectations or impact.', 'Excused absences, "only two days a month," illness guidance']
   };
-  /* School days so far this year: weekdays since the first day (GRPS 2026-27: Aug 24),
-     less the closures every GRPS calendar has. It's an estimate; staff can type Synergy's number. */
-  const YEAR_START = '2026-08-24', YEAR_DAYS = 180, CLOSED = ['2026-09-07', '2026-11-25', '2026-11-26', '2026-11-27', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-18', '2027-03-29', '2027-03-30', '2027-03-31', '2027-04-01', '2027-04-02', '2027-05-31'];
+  /* School days so far this year, from the GRPS 2026-27 District Calendar: weekdays from
+     Aug 24, less every No School day (half days count as school days). Staff can type the
+     scholar's own days enrolled instead. */
+  const YEAR_START = '2026-08-24', YEAR_END = '2027-06-04', YEAR_DAYS = 175, CLOSED = ['2026-09-04', '2026-09-07', '2026-10-19', '2026-11-02', '2026-11-03', '2026-11-25', '2026-11-26', '2026-11-27', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-11', '2027-01-18', '2027-02-15', '2027-02-16', '2027-03-15', '2027-04-02', '2027-04-05', '2027-04-06', '2027-04-07', '2027-04-08', '2027-04-09', '2027-05-31'];
   function schoolDaysSoFar() {
     const t = iso(today()); if (t < YEAR_START) return '';
     let n = 0; const d = parseDay(YEAR_START), end = today();
@@ -132,7 +133,7 @@
         <p class="muted">${days ? 'Start with days absent: excused, unexcused and suspensions all count.' : 'Enter the absence percentage from Synergy or a school export.'}</p>
         ${days ? `<div class="miss-grid">
           <div><label class="field" for="fAbs">Days absent</label><div class="daystep"><button type="button" class="btn secondary" data-abs="-1" aria-label="One fewer day">−</button><input class="input" id="fAbs" type="number" min="0" inputmode="numeric" placeholder="0" value="${esc(flow.daysAbs)}"><button type="button" class="btn secondary" data-abs="1" aria-label="One more day">+</button></div></div>
-          <div><label class="field" for="fEnr">School days so far</label><input class="input" id="fEnr" type="number" min="1" max="200" inputmode="numeric" value="${esc(flow.daysEnr)}"><p class="hint">${schoolDaysSoFar() ? `Estimated from today's date (about ${schoolDaysSoFar()}). Use the scholar's days enrolled if they joined late.` : 'Use the scholar\'s days enrolled from Synergy.'}</p></div>
+          <div><label class="field" for="fEnr">School days so far</label><input class="input" id="fEnr" type="number" min="1" max="200" inputmode="numeric" value="${esc(flow.daysEnr)}"><p class="hint">${schoolDaysSoFar() ? `From the 2026-27 district calendar (${schoolDaysSoFar()} so far). Use the scholar's days enrolled if they joined late.` : 'Use the scholar\'s days enrolled from Synergy.'}</p></div>
         </div><p class="hint"><button type="button" class="link-btn" data-mode="pct">I only have the absence %</button></p>`
         : `<div class="miss-grid one"><div><label class="field" for="fPct">Absence %</label><input class="input" id="fPct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="${esc(flow.pct)}" placeholder="e.g., 14"></div></div>
         <p class="hint"><button type="button" class="link-btn" data-mode="days">Use days absent instead</button></p>`}
