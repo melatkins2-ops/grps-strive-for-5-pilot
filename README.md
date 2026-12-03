@@ -12,7 +12,7 @@ The GRPS Attendance Playbook made interactive and easier to use. It's a static s
 | **Schoolwide** | The Attendance Team's monthly cycle: 1 Look schoolwide (a four-question data talk using U-CHRON 028, 032, 031 and ATD406/ATP405 in Synergy; no typing, answers saved by month), 2 Strengthen Tier 1 (rate the six practices, choose one schoolwide move, grade-level challenge), 3 Target groups (where chronic absence is concentrated, early warning, systemic fixes), 4 Individual plans (reviews due, escalation framework). The timed meeting agenda follows the same steps. |
 | **Scholars** | Tier 2 and 3: a guided flow from days absent to a matched plan, My plans with Day 10/20/30 reviews (school days, from the district calendar), and practice cases. |
 | **Calendar** | The 2026-27 attendance calendar built on the GRPS district calendar: family messages before breaks, welcome-backs, team data reviews and recognition, filtered by role, downloadable as an .ics file. |
-| **Library** | The seven Playbook chapters, the Synergy attendance report guide (filtered by daily or period schools, tagged counts-only vs. lists scholars), nine short lessons by role (with a check-yourself question), the resource search, and scripts and handouts. |
+| **Library** | The family message bank (texts, emails and call scripts for each attendance moment, English and Spanish, with copy buttons), the intervention library (17 needs by root cause, with steps, owner and signs it's working), the seven Playbook chapters, the Synergy attendance report guide (filtered by daily or period schools, tagged counts-only vs. lists scholars), nine short lessons by role (with a check-yourself question), the resource search, and scripts and handouts. |
 | **Families** | "Should my child go to school today?", why every day counts, tips and where to get help, in English and Spanish. |
 
 ## Absence levels
@@ -31,6 +31,7 @@ Your role, lesson progress, plans, Tier 1 ratings, the monthly schoolwide move, 
 - `js/playbook.js` — Playbook chapters, links, interactive pieces, Families, Team Room agenda
 - `js/systems.js` — Tier 1 practices and the Schoolwide monthly cycle
 - `js/roles.js` — role pages, attendance calendar and lessons
+- `js/kit.js` — family message bank and intervention library
 - `js/app.js` — routing, guided flow, plans, data dashboard
 - `attendance_qa_v2.html` — regression runner (25 scenarios)
 - `Strive_for_Less_Than_5_Playbook.pdf` — the original Playbook
