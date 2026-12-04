@@ -164,6 +164,25 @@
     supportFlow: ['Support a scholar', 'Tool', 'Guided steps to a matched plan with Day 10/20/30 reviews.', [['Open', '#support']]],
     lessonData: ['Lesson: reading your data by grade and subgroup', 'Lesson', '8 minutes.', [['Open', '#learn/data']]],
     lessonRC: ['Lesson: finding the root cause', 'Lesson', '8 minutes.', [['Open', '#learn/root-cause']]],
+    burton: ['Burton Elementary: Focused on Attendance', 'Video', 'See a GRPS attendance team meeting in action.', [['Watch', 'https://vimeo.com/1238926970/5a7b6dc303']]],
+    awYear: ['Year-long attendance planning calendar (K–12)', 'Template', 'Attendance Works: plan activities month by month, with a lead and a measure for each.', [['Sample', 'https://attendanceworks.org/wp-content/uploads/2019/06/Attendance-Planning-Calendar-K-12-SAMPLE-ACTIVITIES-05122026.pdf'], ['Blank', 'https://attendanceworks.org/wp-content/uploads/2019/06/Attendance-Planning-Calendar-K-12-BLANK-051326.pdf']]],
+    awYearPk: ['Year-long attendance planning calendar (Pre-K)', 'Template', '', [['Sample', 'https://attendanceworks.org/wp-content/uploads/2019/06/Preschool-Yearlong-Attendance-Planning-Calendar-rev-10-16-19-SAMPLE-ACTIVITES.pdf'], ['Blank', 'https://attendanceworks.org/wp-content/uploads/2019/06/Preschool-Yearlong-Attendance-Planning-Calendar-rev-10-16-19-BLANK-FORM.pdf']]],
+    awYearDist: ['District attendance team planning calendar', 'Template', 'For the District Attendance Team.', [['Sample', 'https://attendanceworks.org/wp-content/uploads/2019/06/District-Attendance-Team-Planning-Calendar-SAMPLE-ACTIVITIES-rev-10-7-24.pdf'], ['Blank', 'https://attendanceworks.org/wp-content/uploads/2019/06/District-Attendance-Team-Planning-Calendar-BLANK-FORM-rev-10-7-24.pdf']]],
+    seat: ['SEAT: Scan of Environment and Attendance', 'Checklist', 'Walk the building and check climate and environment features that support attendance. Use it several times a year.', [['K–5 tool', 'https://attendanceworks.org/wp-content/uploads/2019/06/ES-SEAT-TOOL-FINAL-ver-2-13-18.pdf'], ['K–5 guide', 'https://attendanceworks.org/wp-content/uploads/2019/06/ES-SEAT-User-Guide-FINAL-ver-2-13-18.pdf'], ['6–12 tool', 'https://attendanceworks.org/wp-content/uploads/2019/06/MS.HS-SEAT-TOOL-FINAL-ver-2-13-18.pdf'], ['6–12 guide', 'https://attendanceworks.org/wp-content/uploads/2019/06/MS.HS-SEAT-User-Guide-FINAL-ver-2-13-18.pdf']]],
+    spring: ['Beat the spring attendance slump', 'Toolkit', 'Attendance drops around spring break. Family letter, activity ideas and a spirit-week calendar.', [['Guide', 'https://www.attendanceworks.org/resources/spring-attendance-slump/'], ['Family letter', 'https://attendanceworks.org/wp-content/uploads/2019/06/Attendance-Works-Spring-Dip-sample-letter_021424.docx'], ['Activity ideas', 'https://attendanceworks.org/wp-content/uploads/2019/06/Avoiding-Spring-Slide-030625.pdf'], ['Spirit calendar', 'https://attendanceworks.org/wp-content/uploads/2019/06/Attendance-Works-Sprinting-Calendar-030221.docx']]],
+    teens: ['Messages for teens and their families', 'Script', 'Attendance Works messaging for middle and high school.', [['Open', 'https://www.attendanceworks.org/resources/messaging/teens-and-their-families/']]],
+    exercises: ['Interactive exercises for scholars and families', 'Tool', 'Hands-on activities, like counting how fast absences add up.', [['Open', 'https://attendanceworks.org/resources/exercises/']]],
+    awVideos: ['Attendance Works videos', 'Video', 'Short videos for staff meetings and family nights.', [['Open', 'https://attendanceworks.org/resources/videos/']]],
+    awPosters: ['Attendance Works posters and banners', 'Handout', 'Free, customizable.', [['Open', 'https://attendanceworks.org/resources/posters/']]],
+    customize: ['Add the GRPS logo to Attendance Works handouts', 'Guide', '', [['How to', 'https://attendanceworks.org/resources/customizing-handouts/']]],
+    kinder: ['Early Matters: attendance in kindergarten transition', 'Toolkit', 'Build attendance into kindergarten roundup, orientation and the first weeks.', [['Open', 'https://www.attendanceworks.org/resources/toolkits/integrating-attendance-into-kindergarten-transition-2/']]],
+    makingCase: ['Making the case to partners', 'Guide', 'Short statements for bringing community partners on board.', [['Open', 'https://attendanceworks.org/resources/messaging/making-the-case/']]],
+    evidence: ['Evidence-based attendance solutions', 'Guide', 'Research on what works, including home visits and a 2024 study of 47 Michigan districts.', [['Open', 'https://www.attendanceworks.org/research/evidence-based-solutions/']]],
+    awData: ['Attendance Works data tools', 'Tool', 'Tools for finding scholars with too many absences.', [['Open', 'https://attendanceworks.org/resources/data-tools/']]],
+    misd: ['MI School Data: chronic absenteeism', 'Report', 'Public Michigan data to compare GRPS with the state.', [['Open', 'https://www.mischooldata.org/']]],
+    fifty: ['The 50% Challenge', 'Guide', 'Cut chronic absence in half over five years: the national goal and framework.', [['Open', 'https://www.attendanceworks.org/resources/the-50-chronic-absenteeism-challenge/']]],
+    elearn: ['Attendance Works e-learning for educators', 'Training', 'Self-paced courses for staff.', [['Open', 'https://www.attendanceworks.org/technical-assistance/e-learning-series-for-educators/']]],
+    msgTeen: ['Message to a teen', 'Script', 'Written to the scholar, for middle and high school.', [['Open', '#messages/teen']]],
     msgBank: ['Family message bank', 'Script', 'Texts, emails and call scripts for every attendance moment, English and Español.', [['Open', '#messages']]],
     msgNear: ['Close-to-10% outreach message', 'Script', 'Caring text, email and call script, English and Español.', [['Open', '#messages/near-10']]],
     msgSame: ['Same-day absence check-in', 'Script', 'Text, email and call script.', [['Open', '#messages/missed-today']]],
@@ -171,18 +190,18 @@
     lessonWork: ['Lesson: did it work? Day 10/20/30 reviews', 'Lesson', '6 minutes.', [['Open', '#learn/did-it-work']]]
   };
   const STEP_RES = {
-    1: [['For the meeting', ['agenda', 'agendaCycle', 'framework']], ['After the meeting', ['msgNear', 'msgBank']], ['Reports and data', ['synPage', 'synPdf', 'synMore', 'analytics', 'lessonData']], ['Check how your team works', ['teaming', 'teamAssess', 'awTeams', 'selfAssess']]],
-    2: [['For any practice', ['selfAssess', 'strategic', 'futureEd']]],
-    3: [['Find the pattern', ['u032', 'near', 'rootcause', 'lessonRC']], ['Choose a group fix', ['ivLib', 'futureEd', 'playlist', 'tiered', 'healthy', 'findhelp', 'two11']], ['Go deeper', ['toolkit56', 'success43', 'strat16']]],
+    1: [['See it in action', ['burton']], ['Plan the year', ['awYear', 'awYearPk', 'awYearDist']], ['For the meeting', ['agenda', 'agendaCycle', 'framework']], ['After the meeting', ['msgNear', 'msgBank']], ['Reports and data', ['synPage', 'synPdf', 'synMore', 'analytics', 'lessonData']], ['Check how your team works', ['teaming', 'teamAssess', 'awTeams', 'selfAssess', 'seat']], ['Compare and set goals', ['misd', 'fifty', 'awData']]],
+    2: [['For any practice', ['selfAssess', 'seat', 'awYear', 'strategic', 'futureEd', 'evidence', 'elearn']]],
+    3: [['Find the pattern', ['u032', 'near', 'rootcause', 'lessonRC']], ['Choose a group fix', ['ivLib', 'futureEd', 'playlist', 'tiered', 'healthy', 'findhelp', 'two11']], ['Go deeper', ['evidence', 'toolkit56', 'success43', 'strat16']]],
     4: [['Talk with the scholar and family', ['caring', 'rootcause', 'tier2', 'phone', 'msgSame']], ['Choose the intervention', ['ivLib', 'supportFlow']], ['Letters, plans and reviews', ['over10', 'successPlan', 'planCsv', 'review', 'avi', 'lessonWork']], ['Family Support Specialists', ['fss', 'fssKssn', 'tru', 'supportFlow']]]
   };
   const T1_RES = {
-    conditions: ['condBrief', 'pclSlides', 'relmap', 'welcome', 'circles', 'q50'],
-    recognize: ['recog', 'incent', 'cert', 'leader', 'merch'],
-    engage: ['msgBank', 'brochure', 'flyer', 'poster', 'breakLetters', 'winter', 'famPage', 'awFam'],
-    data: ['synPage', 'analytics', 'teaming', 'awTeams', 'lessonData'],
+    conditions: ['seat', 'condBrief', 'pclSlides', 'relmap', 'welcome', 'circles', 'q50'],
+    recognize: ['recog', 'incent', 'cert', 'leader', 'awPosters', 'merch'],
+    engage: ['msgBank', 'msgTeen', 'spring', 'kinder', 'teens', 'exercises', 'awVideos', 'customize', 'brochure', 'flyer', 'poster', 'breakLetters', 'winter', 'famPage', 'awFam'],
+    data: ['synPage', 'analytics', 'misd', 'awData', 'teaming', 'awTeams', 'lessonData'],
     outreach: ['msgSame', 'msgNear', 'phone', 'robo', 'caring', 'sick', 'welcome'],
-    barriers: ['findhelp', 'two11', 'healthy', 'fssKssn', 'fss']
+    barriers: ['findhelp', 'two11', 'makingCase', 'healthy', 'fssKssn', 'fss']
   };
   const resLinkAttrs = (h) => h.charAt(0) === '#' ? '' : /\.(md|csv)$/.test(h) ? ' download' : ' target="_blank" rel="noopener"';
   function resCards(ids) {

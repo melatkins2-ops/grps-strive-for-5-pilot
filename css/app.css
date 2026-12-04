@@ -854,3 +854,8 @@ table.data td.r,table.data th.r{text-align:right}
 .lib-feature{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .cat-chips{margin-top:14px}
 .chip .n{font-weight:400;opacity:.75;margin-left:2px}
+
+.see-it{margin:0 0 16px;border:1px solid #d6dde6;border-radius:10px;padding:10px 14px;background:#f7f9fc}
+.see-it summary{cursor:pointer}
+.vid-wrap{position:relative;padding-top:56.25%;margin-top:10px;border-radius:8px;overflow:hidden;background:#000}
+.vid-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

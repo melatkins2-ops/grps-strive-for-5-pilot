@@ -65,6 +65,11 @@
       es: { text: 'Hola, soy [Your name] de [School]. [Scholar] ha faltado [Number] días hasta ahora y queremos ayudarle a seguir bien. ¿Podemos hablar?',
         email: ['Ayudando a [Scholar] a seguir bien', 'Hola:\n\nSoy [Your name] de [School]. Le escribo porque [Scholar] ha faltado [Number] días este año. Eso se acumula rápido, y queremos ayudar a [Scholar] antes de que sea difícil ponerse al día.\n\n¿Hay algo que dificulte venir a la escuela? Tenemos ayuda con transporte, salud, vivienda y preocupaciones sobre la escuela.\n\n¿Podríamos hablar esta semana? Puede responder aquí o llamar al [Phone].\n\nGracias,\n[Your name]'],
         call: 'Hola, habla [Your name] de [School]. Llamo porque [Scholar] ha faltado [Number] días este año y queremos ayudar antes de que se acumulen. Esto no es una advertencia: [Scholar] es importante para nosotros. ¿Me puede contar qué dificulta venir algunos días? [Escuche y anote la razón.] Esto es lo que podemos hacer: [Support]. ¿Podemos hablar otra vez en dos semanas?' } },
+    { id: 'teen', t: 'Message to a teen', when: 'Middle and high school, after missed days', who: 'Teacher, mentor, counselor',
+      en: { text: 'Hey [Scholar], it\'s [Your name]. Class wasn\'t the same without you. Everything OK? Come find me tomorrow and I\'ll help you catch up.',
+        email: ['We missed you in [Class]', 'Hi [Scholar],\n\nWe missed you in [Class] this week. I hope everything is OK.\n\nWe started [Topic], and I don\'t want you to fall behind. Stop by [Place and time] and I\'ll walk you through it.\n\nIf something is making it hard to come to school, I\'m here to listen.\n\n[Your name]'] },
+      es: { text: 'Hola [Scholar], soy [Your name]. La clase no fue igual sin ti. ¿Todo bien? Búscame mañana y te ayudo a ponerte al día.',
+        email: ['Te extrañamos en [Class]', 'Hola [Scholar]:\n\nTe extrañamos en [Class] esta semana. Espero que todo esté bien.\n\nEmpezamos [Topic] y no quiero que te atrases. Pasa por [Place and time] y te lo explico.\n\nSi algo te dificulta venir a la escuela, estoy aquí para escucharte.\n\n[Your name]'] } },
     { id: 'illness', t: 'Illness season: when to stay home', when: 'November through February', who: 'Principal, nurse, secretary',
       en: { text: '[School]: Not sure if your child is too sick for school? Fever, vomiting or diarrhea: stay home. Mild cold, no fever: come to school. Questions? Call [Phone].',
         email: ['Sick or well enough for school?', 'Dear families,\n\nIt\'s cold and flu season. Here is a quick guide:\n\nStay home if your child has a fever of 100.4°F or higher, is vomiting, or has diarrhea. They can return after 24 hours without fever or symptoms, without medicine.\n\nCome to school with a mild cold, runny nose or light cough and no fever. A child can learn with the sniffles.\n\nNot sure? Call the school nurse or office at [Phone], or use "Should my child go to school today?" on our Families page.\n\nThank you for keeping our school healthy,\n[Your name]'] },
@@ -157,8 +162,8 @@
 
 
   /* ---------- library catalog: every tool and document, filterable by type ---------- */
-  const CATS = [['all', 'All'], ['msg', 'Messages and scripts'], ['letter', 'Letters'], ['fam', 'Family handouts'], ['tpl', 'Templates and checklists'], ['iv', 'Interventions'], ['data', 'Reports and data'], ['guide', 'Guides and toolkits'], ['slides', 'Slides and training']];
-  const CAT_OF = { Script: 'msg', Letter: 'letter', Handout: 'fam', Template: 'tpl', Checklist: 'tpl', Form: 'tpl', Intervention: 'iv', Report: 'data', Guide: 'guide', Toolkit: 'guide', Tool: 'guide', Website: 'guide', Slides: 'slides' };
+  const CATS = [['all', 'All'], ['msg', 'Messages and scripts'], ['letter', 'Letters'], ['fam', 'Family handouts'], ['tpl', 'Templates and checklists'], ['iv', 'Interventions'], ['data', 'Reports and data'], ['guide', 'Guides and toolkits'], ['slides', 'Videos, slides and training']];
+  const CAT_OF = { Script: 'msg', Letter: 'letter', Handout: 'fam', Template: 'tpl', Checklist: 'tpl', Form: 'tpl', Intervention: 'iv', Report: 'data', Guide: 'guide', Toolkit: 'guide', Tool: 'guide', Website: 'guide', Slides: 'slides', Video: 'slides', Training: 'slides' };
   function typeFromLink(l) {
     const u = l.url, t = l.label;
     if (/letter/i.test(t)) return 'Letter';

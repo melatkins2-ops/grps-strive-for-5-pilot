@@ -86,12 +86,16 @@
     ['2027-03-25', 'family', 'Before Spring Break', 'Half day Mar 26, then Spring Break Apr 2–9. Message families about the days before break.', ['principal', 'teacher', 'fss', 'secretary']],
     ['2027-04-12', 'welcome', 'Welcome back after Spring Break', 'Same-day contact with anyone absent on the first day back.', ['teacher', 'secretary']],
     ['2027-04-19', 'team', 'April team meeting', 'Spring push: which grades can still reach the goal? Plan May recognition.', TEAMR],
+    ['2027-02-01', 'team', 'Plan for the spring slump', 'Attendance dips around spring break. Plan a day scholars won\'t want to miss, a family message, and a spirit week for March and April.', TEAMR],
+    ['2027-03-29', 'cheer', 'Make a day they won\'t want to miss', 'Right after Spring Break, plan something special so scholars come back strong.', ['principal', 'teacher', 'kssn']],
+    ['2027-04-26', 'family', 'Kindergarten roundup: talk attendance', 'Share why every day counts in kindergarten with incoming families at roundup and registration.', ['principal', 'fss', 'secretary', 'kssn']],
+    ['2027-05-10', 'team', 'Plan next year\'s attendance calendar', 'Use the year-long planning calendar to map next year\'s attendance activities, leads and measures.', TEAMR.concat(['district'])],
     ['2027-05-03', 'cheer', 'Mental Health Awareness Month', 'May is Mental Health Awareness Month: connect attendance to belonging and wellness.', ['principal', 'teacher', 'fss', 'kssn']],
     ['2027-05-27', 'family', 'Before Memorial Day', 'Every day in the last weeks counts. Remind families school ends Jun 4.', ['secretary', 'fss']],
     ['2027-06-01', 'cheer', 'Celebrate improved attendance', 'Recognize scholars who improved, not only perfect attendance.', ['principal', 'teacher', 'kssn']],
     ['2027-06-04', 'team', 'Year-end review and next year\'s plan', 'What worked schoolwide? Which Tier 1 practices will you strengthen next year?', TEAMR.concat(['district'])]
   ].map(([d, kind, t, txt, roles]) => ({ d, kind, t, txt, roles }));
-  const MSG_FOR = (t) => /every day counts/i.test(t) ? 'start' : /Labor Day|Oct 19|Nov 2|Mid-Winter|Mar 15|Memorial/.test(t) ? 'long-weekend' : /Thanksgiving Break|Before-break|Spring Break/.test(t) && /Before/i.test(t) ? 'before-break' : /reason to come/.test(t) ? 'half-days' : /Welcome/i.test(t) ? 'welcome-back' : /early warning/i.test(t) ? 'near-10' : /improved/i.test(t) ? 'improved' : null;
+  const MSG_FOR = (t) => /every day counts/i.test(t) ? 'start' : /Labor Day|Oct 19|Nov 2|Mid-Winter|Mar 15|Memorial/.test(t) ? 'long-weekend' : /Thanksgiving Break|Before-break|Spring Break/.test(t) && /Before/i.test(t) ? 'before-break' : /reason to come/.test(t) ? 'half-days' : /Welcome/i.test(t) ? 'welcome-back' : /early warning/i.test(t) ? 'near-10' : /improved/i.test(t) ? 'improved' : /Kindergarten roundup/.test(t) ? 'start' : null;
   const KIND = { family: 'Family message', team: 'Attendance Team', welcome: 'Welcome back', cheer: 'Recognition' };
   const MONTHS = ['2026-08', '2026-09', '2026-10', '2026-11', '2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06'];
   let calRole = store.get('s5_cal_role', 'mine');
