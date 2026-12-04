@@ -177,12 +177,11 @@
     customize: ['Add the GRPS logo to Attendance Works handouts', 'Guide', '', [['How to', 'https://attendanceworks.org/resources/customizing-handouts/']]],
     kinder: ['Early Matters: attendance in kindergarten transition', 'Toolkit', 'Build attendance into kindergarten roundup, orientation and the first weeks.', [['Open', 'https://www.attendanceworks.org/resources/toolkits/integrating-attendance-into-kindergarten-transition-2/']]],
     makingCase: ['Making the case to partners', 'Guide', 'Short statements for bringing community partners on board.', [['Open', 'https://attendanceworks.org/resources/messaging/making-the-case/']]],
-    evidence: ['Evidence-based attendance solutions', 'Guide', 'Research on home visits, redesigned attendance letters and family postcards, including a 2024 study of 47 Michigan districts.', [['Open', 'https://www.attendanceworks.org/research/evidence-based-solutions/']]],
+    evidence: ['Evidence-based attendance solutions', 'Guide', 'Research on what works, including home visits and a 2024 study of 47 Michigan districts.', [['Open', 'https://www.attendanceworks.org/research/evidence-based-solutions/']]],
     awData: ['Attendance Works data tools', 'Tool', 'Tools for finding scholars with too many absences.', [['Open', 'https://attendanceworks.org/resources/data-tools/']]],
     misd: ['MI School Data: chronic absenteeism', 'Report', 'Public Michigan data to compare GRPS with the state.', [['Open', 'https://www.mischooldata.org/']]],
     fifty: ['The 50% Challenge', 'Guide', 'Cut chronic absence in half over five years: the national goal and framework.', [['Open', 'https://www.attendanceworks.org/resources/the-50-chronic-absenteeism-challenge/']]],
     elearn: ['Attendance Works e-learning for educators', 'Training', 'Self-paced courses for staff.', [['Open', 'https://www.attendanceworks.org/technical-assistance/e-learning-series-for-educators/']]],
-    msgUpdate: ['Attendance update letter (nudge)', 'Letter', 'Personal, positive note showing days missed. Research shows letters like this reduce absences.', [['Open', '#messages/update']]],
     msgTeen: ['Message to a teen', 'Script', 'Written to the scholar, for middle and high school.', [['Open', '#messages/teen']]],
     msgBank: ['Family message bank', 'Script', 'Texts, emails and call scripts for every attendance moment, English and Español.', [['Open', '#messages']]],
     msgNear: ['Close-to-10% outreach message', 'Script', 'Caring text, email and call script, English and Español.', [['Open', '#messages/near-10']]],
@@ -201,7 +200,7 @@
     recognize: ['recog', 'incent', 'cert', 'leader', 'awPosters', 'merch'],
     engage: ['msgBank', 'msgTeen', 'spring', 'kinder', 'teens', 'exercises', 'awVideos', 'customize', 'brochure', 'flyer', 'poster', 'breakLetters', 'winter', 'famPage', 'awFam'],
     data: ['synPage', 'analytics', 'misd', 'awData', 'teaming', 'awTeams', 'lessonData'],
-    outreach: ['msgUpdate', 'msgSame', 'msgNear', 'phone', 'robo', 'caring', 'sick', 'welcome'],
+    outreach: ['msgSame', 'msgNear', 'phone', 'robo', 'caring', 'sick', 'welcome'],
     barriers: ['findhelp', 'two11', 'makingCase', 'healthy', 'fssKssn', 'fss']
   };
   const resLinkAttrs = (h) => h.charAt(0) === '#' ? '' : /\.(md|csv)$/.test(h) ? ' download' : ' target="_blank" rel="noopener"';
