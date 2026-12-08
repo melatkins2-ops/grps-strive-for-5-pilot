@@ -208,5 +208,5 @@
   document.addEventListener('input', (e) => { if (e.target && e.target.id === 'q') renderLibrary(); });
   document.addEventListener('click', (e) => { if (e.target && e.target.id === 'reset') setTimeout(renderLibrary, 0); });
 
-  window.KIT = { library: renderLibrary, messages: renderMessages, interventions: renderInterventions, msgIds: MSGS.map((m) => m.id) };
+  window.KIT = { library: renderLibrary, messages: renderMessages, interventions: renderInterventions, msgIds: MSGS.map((m) => m.id), msgs: MSGS, how: HOW };
 })();

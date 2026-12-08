@@ -314,7 +314,7 @@
     const r = ratings(), m = move(), sug = suggestion();
     $('#t1Check').innerHTML = `<div class="card"><div class="spread"><h3>How strong is our foundation?</h3><span class="muted small">${esc(summaryLine().text)}</span></div>
       <p class="muted small" style="margin-top:0">Rate each practice together. Saved on this device.</p>
-      ${TIER1.map((p) => `<div class="chk-row"><div><b>${esc(p.name)}</b><span>${esc(p.check)}</span><details class="t1-more"><summary>What it looks like · who owns it</summary><p>${esc(p.why)}</p><ul>${p.looks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p><b>Owner:</b> ${esc(p.owner)}</p>${T1_RES[p.k] ? resCards(T1_RES[p.k]) : ''}<div class="readmore">${p.go.map(([l, h]) => `<a href="${esc(h)}"${/\.md$/.test(h) ? ' download' : ''}>${esc(l)}</a>`).join('')}</div></details></div>${rateSeg(p, 'team')}</div>`).join('')}</div>`;
+      ${TIER1.map((p) => `<div class="chk-row" data-k="${p.k}"><div><b>${esc(p.name)}</b><span>${esc(p.check)}</span><details class="t1-more"><summary>What it looks like · who owns it</summary><p>${esc(p.why)}</p><ul>${p.looks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p><b>Owner:</b> ${esc(p.owner)}</p>${T1_RES[p.k] ? resCards(T1_RES[p.k]) : ''}<div class="readmore">${p.go.map(([l, h]) => `<a href="${esc(h)}"${/\.md$/.test(h) ? ' download' : ''}>${esc(l)}</a>`).join('')}</div></details></div>${rateSeg(p, 'team')}</div>`).join('')}</div>`;
     const pick = m ? m.k : (sug ? sug.k : TIER1[0].k);
     const mp = m && TIER1.find((p) => p.k === m.k);
     $('#t1Move').innerHTML = m && !m.editing ? `<div class="move-card"><p class="eyebrow">This month's schoolwide move</p><h3>${esc(mp ? mp.name : '')}</h3>
