@@ -246,7 +246,7 @@
       <div class="tool-row">${r.tools.map(([l, h]) => `<a class="btn ${h === r.tools[0][1] ? 'orange' : 'secondary'}" href="${esc(h)}"${linkAttrs(h)}>${esc(l)}</a>`).join('')}</div>
       <div class="two">
         <section class="panel"><div class="spread"><h2>Next three weeks</h2><a href="#calendar">Full calendar</a></div>${week.join('')}</section>
-        <section class="panel"><div class="spread"><h2>Learn · lessons for ${esc(r.short || r.name)}</h2><span class="muted small">${myLessons.filter((l) => d.includes(l.id)).length} of ${myLessons.length} done</span></div>${lessonRows(myLessons)}</section>
+        <section class="panel"><div class="spread"><h2>Learn · lessons for ${esc(r.short || r.name)}</h2><span class="muted small">${myLessons.filter((l) => d.includes(l.id)).length} of ${myLessons.length} done</span></div>${lessonRows(myLessons)}<a class="pl-link" href="https://grps-strive-for-5-pilot.netlify.app/" target="_blank" rel="noopener"><span class="pl-ico" aria-hidden="true">★</span><span><b>Go deeper: Strive for 5 Professional Learning</b><span>Positive Conditions for Learning, four practice cases, a field kit and a team plan. Opens in a new tab.</span></span></a></section>
       </div>`;
   }
 

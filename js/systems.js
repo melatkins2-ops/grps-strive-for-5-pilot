@@ -164,6 +164,7 @@
     supportFlow: ['Support a scholar', 'Tool', 'Guided steps to a matched plan with Day 10/20/30 reviews.', [['Open', '#support']]],
     lessonData: ['Lesson: reading your data by grade and subgroup', 'Lesson', '8 minutes.', [['Open', '#learn/data']]],
     lessonRC: ['Lesson: finding the root cause', 'Lesson', '8 minutes.', [['Open', '#learn/root-cause']]],
+    pl: ['Strive for 5 Professional Learning', 'Training', 'GRPS course: Positive Conditions for Learning, four practice cases, a field kit and a team plan.', [['Open', 'https://grps-strive-for-5-pilot.netlify.app/']]],
     burton: ['Burton Elementary: Focused on Attendance', 'Video', 'See a GRPS attendance team meeting in action.', [['Watch', 'https://vimeo.com/1238926970/5a7b6dc303']]],
     awYear: ['Year-long attendance planning calendar (K–12)', 'Template', 'Attendance Works: plan activities month by month, with a lead and a measure for each.', [['Sample', 'https://attendanceworks.org/wp-content/uploads/2019/06/Attendance-Planning-Calendar-K-12-SAMPLE-ACTIVITIES-05122026.pdf'], ['Blank', 'https://attendanceworks.org/wp-content/uploads/2019/06/Attendance-Planning-Calendar-K-12-BLANK-051326.pdf']]],
     awYearPk: ['Year-long attendance planning calendar (Pre-K)', 'Template', '', [['Sample', 'https://attendanceworks.org/wp-content/uploads/2019/06/Preschool-Yearlong-Attendance-Planning-Calendar-rev-10-16-19-SAMPLE-ACTIVITES.pdf'], ['Blank', 'https://attendanceworks.org/wp-content/uploads/2019/06/Preschool-Yearlong-Attendance-Planning-Calendar-rev-10-16-19-BLANK-FORM.pdf']]],
@@ -191,12 +192,12 @@
   };
   const STEP_RES = {
     1: [['See it in action', ['burton']], ['Plan the year', ['awYear', 'awYearPk', 'awYearDist']], ['For the meeting', ['agenda', 'agendaCycle', 'framework']], ['After the meeting', ['msgNear', 'msgBank']], ['Reports and data', ['synPage', 'synPdf', 'synMore', 'analytics', 'lessonData']], ['Check how your team works', ['teaming', 'teamAssess', 'awTeams', 'selfAssess', 'seat']], ['Compare and set goals', ['misd', 'fifty', 'awData']]],
-    2: [['For any practice', ['selfAssess', 'seat', 'awYear', 'strategic', 'futureEd', 'evidence', 'elearn']]],
+    2: [['For any practice', ['pl', 'selfAssess', 'seat', 'awYear', 'strategic', 'futureEd', 'evidence', 'elearn']]],
     3: [['Find the pattern', ['u032', 'near', 'rootcause', 'lessonRC']], ['Choose a group fix', ['ivLib', 'futureEd', 'playlist', 'tiered', 'healthy', 'findhelp', 'two11']], ['Go deeper', ['evidence', 'toolkit56', 'success43', 'strat16']]],
     4: [['Talk with the scholar and family', ['caring', 'rootcause', 'tier2', 'phone', 'msgSame']], ['Choose the intervention', ['ivLib', 'supportFlow']], ['Letters, plans and reviews', ['over10', 'successPlan', 'planCsv', 'review', 'avi', 'lessonWork']], ['Family Support Specialists', ['fss', 'fssKssn', 'tru', 'supportFlow']]]
   };
   const T1_RES = {
-    conditions: ['seat', 'condBrief', 'pclSlides', 'relmap', 'welcome', 'circles', 'q50'],
+    conditions: ['pl', 'seat', 'condBrief', 'pclSlides', 'relmap', 'welcome', 'circles', 'q50'],
     recognize: ['recog', 'incent', 'cert', 'leader', 'awPosters', 'merch'],
     engage: ['msgBank', 'msgTeen', 'spring', 'kinder', 'teens', 'exercises', 'awVideos', 'customize', 'brochure', 'flyer', 'poster', 'breakLetters', 'winter', 'famPage', 'awFam'],
     data: ['synPage', 'analytics', 'misd', 'awData', 'teaming', 'awTeams', 'lessonData'],

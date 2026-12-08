@@ -25,14 +25,15 @@
     ['Family message bank', 'Ready-to-send texts, emails and call scripts, English and Spanish', '#messages'],
     ['Intervention library', 'Step-by-step help for each barrier', '#interventions'],
     ['Synergy report guide', 'Which reports to run and what they show', '#ch/5/synergy'],
-    ['Families', 'Tips and handouts for families by age', '#families']
+    ['Families', 'Tips and handouts for families by age', '#families'],
+    ['Strive for 5 Professional Learning', 'GRPS course: Positive Conditions for Learning, practice cases, field kit, team plan · opens in a new tab', 'https://grps-strive-for-5-pilot.netlify.app/']
   ];
 
   let IDX = null;
   function build() {
     const out = [];
     const add = (t, kind, sub, href, body, extra) => out.push(Object.assign({ t, kind, sub: sub || '', href, nt: norm(t), nb: norm((sub || '') + ' ' + (body || '')) }, extra || {}));
-    PAGES.forEach((p) => add(p[0], 'Page', p[1], p[2], ''));
+    PAGES.forEach((p) => add(p[0], /^http/.test(p[2]) ? 'Training' : 'Page', p[1], p[2], /^http/.test(p[2]) ? 'professional learning pd training course strive for 5 positive conditions for learning' : '', /^http/.test(p[2]) ? { ext: true } : null));
     if (window.SYS && SYS.tier1) SYS.tier1.forEach((p) => add(p.name, 'Tier 1 practice', p.short + ' · Schoolwide step 2', '#team/2', [p.why, (p.looks || []).join(' '), p.check, p.owner].join(' '), { t1: p.k }));
     if (window.PB && PB.chapters) PB.chapters.forEach((c) => c.secs.forEach((s) => add(s.t, 'Playbook', 'Ch. ' + c.n + ' · ' + c.title + (s.p ? ' · p. ' + s.p : ''), '#ch/' + c.n + '/' + s.id, strip(s.html))));
     if (window.SYS && SYS.res) { const R = SYS.res(); Object.keys(R).forEach((k) => { const r = R[k]; const l = r[3] && r[3][0]; if (!l) return; add(r[0], 'Tool · ' + r[1], r[2], l[1], '', { ext: !/^#/.test(l[1]) }); }); }
