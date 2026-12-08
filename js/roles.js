@@ -257,5 +257,5 @@
     else if (t.dataset.jump) { const el = document.getElementById(t.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 
-  window.ROLES = { home: renderHome, calendar: renderCalendar, lesson: renderLesson, lessons: renderLessonList, moments: MOMENTS, list: ROLES };
+  window.ROLES = { home: renderHome, calendar: renderCalendar, lesson: renderLesson, lessons: renderLessonList, lessonData: LESSONS, moments: MOMENTS, list: ROLES };
 })();
