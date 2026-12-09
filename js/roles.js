@@ -50,6 +50,42 @@
       t3: ['Family Support and Attendance Outreach Specialist review', 'Connect buildings to district and community services'],
       tools: [['Look schoolwide', '#team/1'], ['Escalation framework', '#team/4'], ['The Playbook', '#ch/1']] }
   ];
+  /* ---------- toolkit by role and tier (ids from SYS resources) ---------- */
+  const KITS = {
+    principal: {
+      1: ['pl', 'selfAssess', 'seat', 'awYear', 'condBrief', 'pclSlides', 'recog', 'incent', 'welcome', 'burton', 'agendaCycle', 'teaming'],
+      2: ['u032', 'synPage', 'teamAssess', 'tiered', 'avi', 'evidence', 'lessonData'],
+      3: ['framework', 'successPlan', 'review', 'fssKssn', 'makingCase', 'lessonWork'] },
+    teacher: {
+      1: ['relmap', 'welcome', 'circles', 'q50', 'recog', 'cert', 'msgSame', 'msgTeen', 'exercises', 'sick', 'famPage', 'pl'],
+      2: ['caring', 'avi', 'tiered', 'playlist', 'ivLib', 'lessonRC'],
+      3: ['successPlan', 'review', 'ivLib', 'caring'] },
+    fss: {
+      1: ['msgBank', 'brochure', 'awFam', 'famPage', 'breakLetters', 'winter', 'sick', 'kinder', 'spring', 'pl'],
+      2: ['rootcause', 'caring', 'phone', 'tier2', 'over10', 'msgNear', 'successPlan', 'findhelp', 'two11'],
+      3: ['planCsv', 'review', 'ivLib', 'healthy', 'fssKssn', 'fss', 'lessonWork'] },
+    secretary: {
+      1: ['msgSame', 'phone', 'robo', 'synPage', 'synPdf', 'leader', 'breakLetters', 'msgBank'],
+      2: ['near', 'msgNear', 'tru', 'synMore', 'over10'],
+      3: ['review', 'planCsv', 'synPage'] },
+    kssn: {
+      1: ['makingCase', 'findhelp', 'two11', 'healthy', 'spring', 'exercises', 'awVideos', 'pl'],
+      2: ['u032', 'fssKssn', 'tiered', 'ivLib', 'evidence'],
+      3: ['fssKssn', 'findhelp', 'two11', 'successPlan', 'makingCase'] },
+    district: {
+      1: ['framework', 'strategic', 'misd', 'fifty', 'awYearDist', 'analytics', 'elearn', 'pl', 'customize'],
+      2: ['u032', 'analytics', 'awData', 'evidence', 'tiered'],
+      3: ['framework', 'fss', 'fssKssn', 'review', 'toolkit56', 'success43', 'strat16'] }
+  };
+  const TIER_NOTE = { 1: 'For every scholar: prevention, welcome, recognition and family messages.', 2: 'For scholars or groups at 10–19%: finding the reason and matching a support.', 3: 'For scholars at 20%+: individualized plans, reviews and partners.' };
+  let kitTier = 1;
+  function toolkit(r) {
+    const k = KITS[r.k]; if (!k || !window.SYS || !SYS.cards) return '';
+    const R = SYS.res(), n = (t) => k[t].filter((id) => R[id]).length;
+    return `<section class="panel role-kit" id="roleKit"><div class="spread"><h2>Your toolkit · ${esc(r.short || r.name)}</h2><a href="#library">Everything in the Library</a></div>
+      <div class="kit-tabs" role="tablist" aria-label="Tier">${[1, 2, 3].map((t) => `<button type="button" role="tab" class="kt kt${t}${kitTier === t ? ' on' : ''}" aria-selected="${kitTier === t}" data-kittier="${t}">Tier ${t} <span>${n(t)}</span></button>`).join('')}</div>
+      <p class="muted small kit-note">${esc(TIER_NOTE[kitTier])}</p>${SYS.cards(k[kitTier])}</section>`;
+  }
   const roleOf = (k) => ROLES.find((r) => r.k === k) || ROLES[0];
   let role = store.get('s5_role_k', 'principal');
 
@@ -244,16 +280,18 @@
       </div>
       <p class="hint">From the GRPS Attendance Support and Escalation Framework (April 2026). <a href="#team/4">See every role by tier</a></p>
       <div class="tool-row">${r.tools.map(([l, h]) => `<a class="btn ${h === r.tools[0][1] ? 'orange' : 'secondary'}" href="${esc(h)}"${linkAttrs(h)}>${esc(l)}</a>`).join('')}</div>
+      ${toolkit(r)}
       <div class="two">
         <section class="panel"><div class="spread"><h2>Next three weeks</h2><a href="#calendar">Full calendar</a></div>${week.join('')}</section>
-        <section class="panel"><div class="spread"><h2>Learn · lessons for ${esc(r.short || r.name)}</h2><span class="muted small">${myLessons.filter((l) => d.includes(l.id)).length} of ${myLessons.length} done</span></div>${lessonRows(myLessons)}</section>
+        <section class="panel"><div class="spread"><h2>Learn · lessons for ${esc(r.short || r.name)}</h2><span class="muted small">${myLessons.filter((l) => d.includes(l.id)).length} of ${myLessons.length} done</span></div>${lessonRows(myLessons)}<a class="pl-link" href="https://grps-strive-for-5-pilot.netlify.app/" target="_blank" rel="noopener"><span class="pl-ico" aria-hidden="true">★</span><span><b>Go deeper: Strive for 5 Professional Learning</b><span>Positive Conditions for Learning, four practice cases, a field kit and a team plan. Opens in a new tab.</span></span></a></section>
       </div>`;
   }
 
   /* ---------- events ---------- */
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-rolek],[data-jump]'); if (!t) return;
-    if (t.dataset.rolek) { role = t.dataset.rolek; store.set('s5_role_k', role); renderHome(); }
+    const t = e.target.closest('[data-rolek],[data-jump],[data-kittier]'); if (!t) return;
+    if (t.dataset.kittier) { kitTier = Number(t.dataset.kittier); const y = window.scrollY; renderHome(); window.scrollTo(0, y); const b = document.querySelector('[data-kittier="' + kitTier + '"]'); if (b) b.focus(); return; }
+    if (t.dataset.rolek) { role = t.dataset.rolek; store.set('s5_role_k', role); kitTier = 1; renderHome(); }
     else if (t.dataset.jump) { const el = document.getElementById(t.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 
