@@ -909,3 +909,5 @@ html.srch-open{overflow:hidden}
 .kt2.on{background:var(--t2-bg);border-color:var(--t2);color:var(--t2)}
 .kt3.on{background:var(--t3-bg);border-color:var(--t3);color:var(--t3)}
 .kit-note{margin:6px 0 10px}
+
+.quiz-q [data-a][aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
