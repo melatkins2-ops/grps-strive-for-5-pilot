@@ -329,9 +329,9 @@
       $$('[data-k]', el).forEach((b) => b.onclick = () => show(b.dataset.k)); show('Anxiety');
     },
     actquiz(el) {
-      el.innerHTML = `<p class="eyebrow">Try it</p>${ACTQ.map((q, i) => `<div class="quiz-q" data-q="${i}"><p>${esc(q[0])}</p><div class="row"><button class="btn secondary small" type="button" data-a="a">Action</button><button class="btn secondary small" type="button" data-a="i">Intervention</button></div><div class="fb" aria-live="polite"></div></div>`).join('')}<p class="score" data-sc></p>`;
+      el.innerHTML = `<p class="eyebrow">Try it</p>${ACTQ.map((q, i) => `<div class="quiz-q" data-qi="${i}"><p>${esc(q[0])}</p><div class="row"><button class="btn secondary small" type="button" data-a="a">Action</button><button class="btn secondary small" type="button" data-a="i">Intervention</button></div><div class="fb" aria-live="polite"></div></div>`).join('')}<p class="score" data-sc></p>`;
       const got = {};
-      $$('.quiz-q', el).forEach((qq) => $$('[data-a]', qq).forEach((b) => b.onclick = () => { const q = ACTQ[qq.dataset.q], ok = b.dataset.a === q[1]; got[qq.dataset.q] = ok; const fb = $('.fb', qq); fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${q[1] === 'a' ? 'Action.' : 'Intervention.'}</b> ${esc(q[2])}`; const n = Object.keys(got).length; $('[data-sc]', el).textContent = n === ACTQ.length ? `${Object.values(got).filter(Boolean).length} of ${ACTQ.length} right` : ''; }));
+      $$('.quiz-q', el).forEach((qq) => $$('[data-a]', qq).forEach((b) => b.onclick = () => { const q = ACTQ[qq.dataset.qi], ok = b.dataset.a === q[1]; got[qq.dataset.qi] = ok; $$('[data-a]', qq).forEach((x) => x.setAttribute('aria-pressed', x === b)); const fb = $('.fb', qq); fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? '✓ Right:' : '✗ Not quite:'} it's ${q[1] === 'a' ? 'an action' : 'an intervention'}.</b> ${esc(q[2])}`; const n = Object.keys(got).length; $('[data-sc]', el).textContent = n === ACTQ.length ? `${Object.values(got).filter(Boolean).length} of ${ACTQ.length} right` : ''; }));
     },
     steps(el) {
       el.innerHTML = `<div class="steps4">
