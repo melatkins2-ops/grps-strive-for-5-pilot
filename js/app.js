@@ -590,6 +590,7 @@
 
   window.S5 = {
     schoolDays: () => Number(schoolDaysSoFar()) || 0,
+    schoolDate: (start, n) => { const d = addSchoolDays(start, n); return parseDay(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); },
     startSupport(o) {
       flow = freshFlow();
       if (o.daysAbs !== undefined && o.daysAbs !== '' && Number(o.daysEnr) > 0) { flow.daysAbs = String(o.daysAbs); flow.daysEnr = String(o.daysEnr); flow.pct = String(o.pct); } else if (o.pct !== undefined && o.pct !== '') { flow.pct = String(o.pct); flow.mode = 'pct'; }
