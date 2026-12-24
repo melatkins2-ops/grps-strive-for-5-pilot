@@ -209,7 +209,7 @@
   const resLinkAttrs = (h) => h.charAt(0) === '#' ? '' : /\.(md|csv)$/.test(h) ? ' download' : ' target="_blank" rel="noopener"';
   function resCards(ids) {
     return `<div class="res-grid">${ids.filter((id) => RES[id]).map((id) => { const [t, type, note, links] = RES[id];
-      return `<div class="res"><span class="res-type rt-${type.toLowerCase()}">${esc(type)}</span><b>${esc(t)}</b>${note ? `<p>${esc(note)}</p>` : ''}<div class="res-links">${links.map(([l, h]) => `<a href="${esc(h)}"${resLinkAttrs(h)}>${esc(l)}</a>`).join('')}</div></div>`; }).join('')}</div>`;
+      return `<div class="res">${ICON.type(type)}<b>${esc(t)}</b>${note ? `<p>${esc(note)}</p>` : ''}<div class="res-links">${links.map(([l, h]) => `<a href="${esc(h)}"${resLinkAttrs(h)}>${esc(l)}</a>`).join('')}</div></div>`; }).join('')}</div>`;
   }
   function resKit(step) {
     const groups = STEP_RES[step] || []; if (!groups.length) return '';
