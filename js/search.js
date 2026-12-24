@@ -13,18 +13,22 @@
   const SYN = { pcl: 'positive conditions for learning', climate: 'conditions', bus: 'transportation', ride: 'transportation', sick: 'illness', anxious: 'anxiety', spanish: 'espanol', letter: 'letters', text: 'message', calls: 'call', phone: 'call', kinder: 'kindergarten', k: 'kindergarten', mtss: 'tier', rewards: 'recognize', incentives: 'recognize', synergy: 'report' };
 
   const PAGES = [
-    ['My role', 'Your duties by tier, tools and lessons', '#home'],
-    ['Schoolwide · Step 1: Look schoolwide', 'Ten-minute guided data talk', '#team/1'],
-    ['Schoolwide · Step 2: Strengthen Tier 1', 'Rate the foundation, choose a monthly move', '#team/2'],
-    ['Schoolwide · Step 3: Target groups', 'Group fixes for grades or sections that stand out', '#team/3'],
-    ['Schoolwide · Step 4: Escalate', 'Individual plans and the escalation framework', '#team/4'],
-    ['Scholars: guided support', 'Walk through support for one scholar', '#support'],
+    ['Home', 'Your duties by tier, tools and lessons', '#home'],
+    ['Team meeting · Step 1: Look schoolwide', 'Ten-minute guided data talk', '#team/1'],
+    ['Team meeting · Step 2: Strengthen Tier 1', 'Rate the foundation, choose a monthly move', '#team/2'],
+    ['Team meeting · Step 3: Target groups', 'Group fixes for grades or sections that stand out', '#team/3'],
+    ['Team meeting · Step 4: Escalate', 'Individual plans and the escalation framework', '#team/4'],
+    ['Help a scholar: guided support', 'Walk through support for one scholar', '#support'],
     ['Practice cases', 'Try the steps on sample cases', '#practice'],
     ['Calendar', 'District dates and attendance moments for 2026-27', '#calendar'],
-    ['Library', 'All resources, guides and Playbook chapters', '#library'],
+    ['Resources', 'All resources, guides and Playbook chapters', '#library'],
     ['Family message bank', 'Ready-to-send texts, emails and call scripts, English and Spanish', '#messages'],
     ['Intervention library', 'Step-by-step help for each barrier', '#interventions'],
     ['Synergy report guide', 'Which reports to run and what they show', '#ch/5/synergy'],
+    ['Caring conversation guide', 'Five questions to ask, and what to write down', '#tool/caring'],
+    ['Root cause interview guide', 'Find out why before choosing what to do', '#tool/root-cause'],
+    ['Attendance plan', 'Printable one-page plan', '#tool/plan'],
+    ['Attendance Team meeting agenda', 'Printable agenda in cycle order', '#tool/agenda'],
     ['Families', 'Tips and handouts for families by age', '#families'],
     ['Strive for 5 Professional Learning', 'GRPS course: Positive Conditions for Learning, practice cases, field kit, team plan · opens in a new tab', 'https://grps-strive-for-5-pilot.netlify.app/']
   ];
@@ -99,7 +103,7 @@
     function draw() {
       const v = q.value.trim(); if (!v) return empty();
       cur = search(v); sel = 0;
-      if (!cur.length) { list.innerHTML = `<p class="srch-hint">No matches for “${esc(v)}”. Try a shorter word, or <a href="#library" data-lib="${esc(v)}">search the Library</a>.</p>`; return; }
+      if (!cur.length) { list.innerHTML = `<p class="srch-hint">No matches for “${esc(v)}”. Try a shorter word, or <a href="#library" data-lib="${esc(v)}">search all resources</a>.</p>`; return; }
       list.innerHTML = cur.map((x, i) => `<a class="srch-hit${i === 0 ? ' on' : ''}" role="option" id="sh${i}" aria-selected="${i === 0}" data-i="${i}" href="${esc(x.href || '#library')}"${x.ext ? ' target="_blank" rel="noopener"' : ''}><span class="srch-kind">${esc(x.kind)}</span><b>${esc(x.t)}</b>${x.sub ? `<span class="srch-sub">${esc(x.sub)}</span>` : ''}</a>`).join('') + `<p class="srch-hint">${cur.length} result${cur.length === 1 ? '' : 's'} · ↑↓ to move, Enter to open</p>`;
       q.setAttribute('aria-activedescendant', 'sh0');
     }
@@ -118,6 +122,7 @@
     }
 
     btn.addEventListener('click', () => open());
+    document.addEventListener('click', (e) => { if (e.target.closest('[data-opensearch]')) open(''); });
     $('#srchClose').addEventListener('click', close);
     dlg.addEventListener('click', (e) => {
       if (e.target === dlg) return close();

@@ -28,12 +28,12 @@
       t1: ['Take accurate attendance every day', 'Greet scholars and tell them "we missed you" when they come back', 'Make a positive call home after consecutive absences', 'Recognize improvement, not only perfect attendance'],
       t2: ['Carry out the interventions the Attendance Team designs', 'Share what you notice: patterns by day, period or subject'],
       t3: ['Keep carrying out the designed interventions', 'Stay the caring adult who notices when this scholar is gone'],
-      tools: [['Caring conversation guide', 'tools/Caring_Conversation_Guide.md'], ['Support a scholar', '#support'], ['Family handouts', '#families']] },
+      tools: [['Caring conversation guide', '#tool/caring'], ['Support a scholar', '#support'], ['Family handouts', '#families']] },
     { k: 'fss', name: 'Family Support Specialist', short: 'FSS', lead: 'You connect families and school. You are an essential member of the Attendance Team, not the whole team.',
       t1: ['Preventive outreach and communication with families', 'Help families hear why every day counts', 'Know which families are likely to need support early'],
       t2: ['Family communication, including home visits', 'Attendance improvement plans and warm handoffs to resources'],
       t3: ['Home visits and sustained family engagement', 'Lead individualized plans with the Attendance Team', 'Involve McKinney-Vento support if a housing barrier is identified'],
-      tools: [['My plans and reviews', '#cases'], ['Root-cause interview guide', 'tools/Root_Cause_Interview_Guide.md'], ['Support a scholar', '#support']] },
+      tools: [['My plans and reviews', '#cases'], ['Root-cause interview guide', '#tool/root-cause'], ['Support a scholar', '#support']] },
     { k: 'secretary', name: 'Secretary', lead: 'Your records are the school\'s attendance data, and your same-day contact is often the first one a family gets.',
       t1: ['Contact families the same day about unverified absences', 'Keep attendance codes accurate so the data is right', 'Pull the monthly export for the Attendance Team'],
       t2: ['As an Attendance Team member, flag scholars close to 10%', 'Note the reasons families give when they call in'],
@@ -50,6 +50,16 @@
       t3: ['Family Support and Attendance Outreach Specialist review', 'Connect buildings to district and community services'],
       tools: [['Look schoolwide', '#team/1'], ['Escalation framework', '#team/4'], ['The Playbook', '#ch/1']] }
   ];
+  /* ---------- what each role most often needs to do ---------- */
+  const TASKS = {
+    principal: [['Run our Attendance Team meeting', 'Four steps with an agenda and timer', '#team/1'], ['Choose this month\'s Tier 1 move', 'Rate six practices and pick one for the whole school', '#team/2'], ['Plan a fix for a grade or group', 'When many scholars share the same pattern', '#team/3'], ['Send families a message', 'Texts, emails and call scripts, English and Español', '#messages'], ['Help one scholar', 'Find the reason and build a matched plan', '#support']],
+    teacher: [['Reach out after an absence', 'A caring text, email or call script', '#messages/missed-today'], ['Find out what\'s getting in the way', 'Five questions for a caring conversation', '#tool/caring'], ['Celebrate improvement', 'A message families will want to read', '#messages/improved'], ['Help one scholar', 'Find the reason and build a matched plan', '#support'], ['Share tips with families', 'Handouts by age, English and Español', '#families']],
+    fss: [['Review my plans', 'Day 10, 20 and 30 check-ins', '#cases'], ['Start a plan for a scholar', 'Find the reason and match the support', '#support'], ['Prepare for a family conversation', 'Questions that get to the root cause', '#tool/root-cause'], ['Find an intervention', 'Steps, owner and signs it\'s working', '#interventions'], ['Send families a message', 'Texts, emails and call scripts, English and Español', '#messages']],
+    secretary: [['Contact a family about today\'s absence', 'A caring text, email or call script', '#messages/missed-today'], ['Find the right Synergy report', 'Daily or period, counts or names', '#ch/5/synergy'], ['Reach families close to 10%', 'A message before absences add up', '#messages/near-10'], ['Send a before-break message', 'Remind families school is open until break', '#messages/before-break'], ['Get ready for the Attendance Team', 'What the team will look at together', '#team/1']],
+    kssn: [['Plan a fix for a grade or group', 'When many families share the same barrier', '#team/3'], ['Match support to a barrier', 'Steps, owner and signs it\'s working', '#interventions'], ['Help one scholar', 'Find the reason and build a matched plan', '#support'], ['Get ready for the Attendance Team', 'What the team will look at together', '#team/1'], ['Share tips with families', 'Handouts by age, English and Español', '#families']],
+    district: [['Help a school run its team meeting', 'Four steps with an agenda and timer', '#team/1'], ['See who does what at each tier', 'The GRPS escalation framework', '#team/4'], ['Find the right Synergy report', 'Daily or period, counts or names', '#ch/5/synergy'], ['Help a school strengthen Tier 1', 'Six practices that reach every scholar', '#team/2'], ['Read the Playbook', 'Seven chapters', '#ch/1']]
+  };
+
   /* ---------- toolkit by role and tier (ids from SYS resources) ---------- */
   const KITS = {
     principal: {
@@ -82,7 +92,7 @@
   function toolkit(r) {
     const k = KITS[r.k]; if (!k || !window.SYS || !SYS.cards) return '';
     const R = SYS.res(), n = (t) => k[t].filter((id) => R[id]).length;
-    return `<section class="panel role-kit" id="roleKit"><div class="spread"><h2>Your toolkit · ${esc(r.short || r.name)}</h2><a href="#library">Everything in the Library</a></div>
+    return `<section class="role-kit" id="roleKit">
       <div class="kit-tabs" role="tablist" aria-label="Tier">${[1, 2, 3].map((t) => `<button type="button" role="tab" class="kt kt${t}${kitTier === t ? ' on' : ''}" aria-selected="${kitTier === t}" data-kittier="${t}">Tier ${t} <span>${n(t)}</span></button>`).join('')}</div>
       <p class="muted small kit-note">${esc(TIER_NOTE[kitTier])}</p>${SYS.cards(k[kitTier])}</section>`;
   }
@@ -151,18 +161,17 @@
     box.innerHTML = `<div class="cal-tools"><div class="chips" role="group" aria-label="Show moments for">${chips.map(([k, l]) => `<button type="button" class="chip" data-calrole="${k}" aria-pressed="${calRole === k}">${esc(l)}</button>`).join('')}</div>
         <button class="btn secondary small" type="button" id="calIcs">Add to my calendar (.ics)</button></div>
       <div class="cal-legend">${Object.entries(KIND).map(([k, l]) => `<span class="k-${k}">${l}</span>`).join('')}<span class="k-dist">District calendar</span></div>
-      ${MONTHS.map((mo) => {
+      ${(() => { const now = t.slice(0, 7), at = Math.max(0, MONTHS.findIndex((m) => m >= now)); const one = (mo) => {
         const items = list.filter((m) => m.d.startsWith(mo)).map((m) => ({ d: m.d, html: `<div class="mo ${m.d < t ? 'past' : ''} ${next && m === next ? 'next' : ''}"><time>${nice(m.d)}</time><div><span class="kind k-${m.kind}">${KIND[m.kind]}</span><b>${esc(m.t)}</b><p>${esc(m.txt)}</p>${MSG_FOR(m.t) ? `<a class="msg-link" href="#messages/${MSG_FOR(m.t)}">Ready-to-send message →</a>` : ''}</div></div>` }))
           .concat(DISTRICT.filter(([d]) => d.startsWith(mo)).map(([d, txt]) => ({ d, html: `<div class="mo dist ${d < t ? 'past' : ''}"><time>${nice(d)}</time><div><span class="kind k-dist">District calendar</span><b>${esc(txt)}</b></div></div>` })))
           .sort((a, b) => a.d.localeCompare(b.d));
         const label = parse(mo + '-15').toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
         return `<section class="cal-month ${mo === t.slice(0, 7) ? 'now' : ''}" id="cal-${mo}"><h2>${label}${mo === t.slice(0, 7) ? ' <span class="now-tag">This month</span>' : ''}</h2>${items.length ? items.map((x) => x.html).join('') : '<p class="muted small">Nothing for this role this month.</p>'}</section>`;
-      }).join('')}
+      }; const past = MONTHS.slice(0, at), later = MONTHS.slice(at + 2);
+      return MONTHS.slice(at, at + 2).map(one).join('') + (later.length ? `<details class="drawer more"><summary>Later this year</summary><div>${later.map(one).join('')}</div></details>` : '') + (past.length ? `<details class="drawer more"><summary>Earlier this year</summary><div>${past.map(one).join('')}</div></details>` : ''); })()}
       <p class="hint">Dates from the GRPS 2026-27 District Calendar. Suggested dates for messages and meetings are a starting point; adjust them to your building.</p>`;
-    $$('[data-calrole]', box).forEach((b) => b.onclick = () => { calRole = b.dataset.calrole; store.set('s5_cal_role', calRole); renderCalendar.keep = true; renderCalendar(); });
+    $$('[data-calrole]', box).forEach((b) => b.onclick = () => { calRole = b.dataset.calrole; store.set('s5_cal_role', calRole); renderCalendar(); });
     $('#calIcs').onclick = () => downloadIcs(list, rk);
-    if (!renderCalendar.keep) { const cur = $('#cal-' + t.slice(0, 7)); if (cur) setTimeout(() => cur.scrollIntoView({ block: 'start' }), 120); }
-    renderCalendar.keep = false;
   }
   function downloadIcs(list, rk) {
     const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
@@ -207,7 +216,7 @@
       idea: 'Every absence has a reason. The Playbook groups them into four: barriers, aversion, disengagement and misconceptions.',
       do: ['Barrier: something prevents getting to school, like transportation, health or housing.', 'Aversion: something about school causes avoidance, like anxiety, a class or peers.', 'Disengagement: weak connection or relevance. Misconception: "excused absences don\'t count."', 'Ask the scholar and family before choosing an intervention. A pattern tells you when, not why.'],
       q: ['A scholar misses every Monday and says math is "pointless." Which pathway fits best?', ['Barrier', 'Disengagement or aversion: ask more about math', 'Misconception'], 1, 'The scholar\'s words point to the school experience; a caring conversation confirms which.'],
-      go: [['Caring conversation guide', 'tools/Caring_Conversation_Guide.md'], ['Root causes', '#ch/6/roots']] },
+      go: [['Caring conversation guide', '#tool/caring'], ['Root causes', '#ch/6/roots']] },
     { id: 'did-it-work', t: 'Did it work? Day 10/20/30 reviews', min: 6, roles: ['fss', 'principal', 'kssn', 'teacher'],
       idea: 'A plan is only finished when attendance changes. Reviews at Day 10, 20 and 30 school days show whether the plan was delivered and whether the barrier moved.',
       do: ['Ask three questions: was it delivered, did the barrier change, what is the absence rate now?', 'Not delivered? Fix delivery before deciding the intervention failed.', 'Delivered but no change? Revisit the root cause and adjust.', 'Improving? Continue, recognize progress, then reduce support gradually.'],
@@ -239,12 +248,12 @@
     const l = LESSONS.find((x) => x.id === id) || LESSONS[0];
     const box = $('#learnBox'); if (!box) return;
     const i = LESSONS.indexOf(l), nx = LESSONS[(i + 1) % LESSONS.length];
-    box.innerHTML = `<p class="crumbs"><a href="#home">My role</a> · Lesson</p>
+    box.innerHTML = `<p class="crumbs"><a href="#home">Home</a> · Lesson</p>
       <article class="lesson"><p class="eyebrow">Lesson · ${l.min} minutes</p><h1>${esc(l.t)}</h1><p class="lesson-idea">${esc(l.idea)}</p>
       <h2>What to know and do</h2><ol>${l.do.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
       <div class="check"><h2>Check yourself</h2><p><b>${esc(l.q[0])}</b></p><div class="check-opts">${l.q[1].map((o, j) => `<button type="button" class="opt" data-opt="${j}">${esc(o)}</button>`).join('')}</div><div id="checkOut" aria-live="polite"></div></div>
       <div class="readmore">${l.go.map(([a, h]) => `<a href="${esc(h)}"${linkAttrs(h)}>${esc(a)}</a>`).join('')}</div>
-      <div class="flow-nav"><a class="btn secondary" href="#home">← My role</a><a class="btn orange" href="#learn/${nx.id}">Next lesson: ${esc(nx.t)} →</a></div></article>`;
+      <div class="flow-nav"><a class="btn secondary" href="#home">← Home</a><a class="btn orange" href="#learn/${nx.id}">Next lesson: ${esc(nx.t)} →</a></div></article>`;
     $$('[data-opt]', box).forEach((b) => b.onclick = () => {
       const right = Number(b.dataset.opt) === l.q[2];
       $$('[data-opt]', box).forEach((x) => x.classList.toggle('right', Number(x.dataset.opt) === l.q[2] && right));
@@ -256,13 +265,12 @@
 
   /* ---------- role home ---------- */
   function renderHome() {
-    const pick = $('#rolePick'); if (!pick) return;
+    if (!$('#roleBody')) return;
     const r = roleOf(role);
-    pick.innerHTML = ROLES.map((x) => `<button type="button" class="chip role-chip" data-rolek="${x.k}" aria-pressed="${x.k === role}">${esc(x.name)}</button>`).join('');
     const mv = store.get('s5_t1move', null), tiers = window.SYS && SYS.tier1 ? SYS.tier1 : [];
     const mvName = mv ? ((tiers.find((p) => p.k === mv.k) || {}).name || '') : '';
     const due = window.S5 && S5.dueList ? S5.dueList() : [];
-    const soon = upcoming(r.k, 21);
+    const soon = upcoming(r.k, 60).slice(0, 2);
     const week = [];
     if (mv && ['principal', 'district', 'teacher', 'fss', 'secretary', 'kssn'].includes(r.k)) week.push(`<div class="wk"><span><b>This month's schoolwide move:</b> ${esc(mvName)}${mv.owner ? ' · ' + esc(mv.owner) : ''}</span><a href="#team/2">Open</a></div>`);
     else if (['principal', 'district'].includes(r.k)) week.push(`<div class="wk"><span>No schoolwide move chosen for this month yet.</span><a href="#team/2">Choose one</a></div>`);
@@ -270,30 +278,34 @@
     soon.slice(0, 4).forEach((m) => week.push(`<div class="wk"><span><span class="kind k-${m.kind}">${KIND[m.kind]}</span> ${esc(m.t)}</span><span class="when">${nice(m.d)}</span></div>`));
     if (!week.length) week.push('<p class="muted">Nothing due in the next three weeks.</p>');
     const myLessons = LESSONS.filter((l) => l.roles.includes(r.k)), d = done();
+    const opened = $$('#roleBody details[open]').map((x) => x.id);
+    const openAttr = (id) => `id="${id}"${opened.includes(id) ? ' open' : ''}`;
     $('#roleBody').innerHTML = `
-      <div class="role-head"><div><h1 id="homeTitle">Your part in attendance · ${esc(r.name)}</h1><p class="lead">${esc(r.lead)}</p></div>
-        <div class="ctx"><b>40.6%</b><span>of GRPS scholars were chronically absent in 2025-26, about 5,342 scholars. Too many to reach one at a time: Tier 1 comes first.</span></div></div>
-      <div class="tier-row">
-        <section class="tier-box tb1"><h2>Tier 1 · Every scholar${['principal', 'district'].includes(r.k) ? ' · your biggest lever' : ''}</h2><ul>${r.t1.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
-        <section class="tier-box tb2"><h2>Tier 2 · Targeted</h2><ul>${r.t2.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
-        <section class="tier-box tb3"><h2>Tier 3 · Intensive</h2><ul>${r.t3.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
+      <div class="start"><div>
+        <h1 id="homeTitle">What do you need to do?</h1>
+        <p class="who"><label for="rolePick">I'm a</label> <select id="rolePick">${ROLES.map((x) => `<option value="${x.k}"${x.k === role ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></p>
+        <nav class="tasks" aria-label="Start here">${TASKS[r.k].map(([t, n, h]) => `<a href="${h}"><b>${esc(t)}</b><span>${esc(n)}</span></a>`).join('')}</nav>
+        <button type="button" class="ask" data-opensearch>Something else? Search the playbook</button>
       </div>
-      <p class="hint">From the GRPS Attendance Support and Escalation Framework (April 2026). <a href="#team/4">See every role by tier</a></p>
-      <div class="tool-row">${r.tools.map(([l, h]) => `<a class="btn ${h === r.tools[0][1] ? 'orange' : 'secondary'}" href="${esc(h)}"${linkAttrs(h)}>${esc(l)}</a>`).join('')}</div>
-      ${toolkit(r)}
-      <div class="two">
-        <section class="panel"><div class="spread"><h2>Next three weeks</h2><a href="#calendar">Full calendar</a></div>${week.join('')}</section>
-        <section class="panel"><div class="spread"><h2>Learn · lessons for ${esc(r.short || r.name)}</h2><span class="muted small">${myLessons.filter((l) => d.includes(l.id)).length} of ${myLessons.length} done</span></div>${lessonRows(myLessons)}<a class="pl-link" href="https://grps-strive-for-5-pilot.netlify.app/" target="_blank" rel="noopener"><span class="pl-ico" aria-hidden="true">★</span><span><b>Go deeper: Strive for 5 Professional Learning</b><span>Positive Conditions for Learning, four practice cases, a field kit and a team plan. Opens in a new tab.</span></span></a></section>
+      <aside><img src="photos/scholars-learning.jpg" alt="GRPS scholars and a teacher working on a robotics project" width="900" height="450">
+        <h2>Coming up</h2>${week.slice(0, 3).join('')}<p><a href="#calendar">See the calendar</a></p></aside></div>
+      <div class="home-more">
+        <details class="drawer more" ${openAttr('hmPart')}><summary>My part at each tier</summary><div><p>${esc(r.lead)}</p>
+          <div class="tier-row">${[['Tier 1 · Every scholar', r.t1], ['Tier 2 · Targeted', r.t2], ['Tier 3 · Intensive', r.t3]].map(([h, l], i) => `<section class="tier-box tb${i + 1}"><h3>${h}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
+          <p class="muted">In 2025-26, 40.6% of GRPS scholars were chronically absent, about 5,342. That is too many to reach one at a time, so Tier 1 comes first. <a href="#team/4">See every role by tier</a></p></div></details>
+        <details class="drawer more" ${openAttr('hmKit')}><summary>Tools for my role</summary><div>${toolkit(r)}</div></details>
+        <details class="drawer more" ${openAttr('hmLearn')}><summary>Short lessons (${myLessons.filter((l) => d.includes(l.id)).length} of ${myLessons.length} done)</summary><div>${lessonRows(myLessons)}<p style="margin-top:14px"><a href="https://grps-strive-for-5-pilot.netlify.app/" target="_blank" rel="noopener">Go deeper with Strive for 5 Professional Learning ↗</a></p></div></details>
       </div>`;
   }
 
   /* ---------- events ---------- */
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-rolek],[data-jump],[data-kittier]'); if (!t) return;
+    const t = e.target.closest('[data-jump],[data-kittier]'); if (!t) return;
     if (t.dataset.kittier) { kitTier = Number(t.dataset.kittier); const y = window.scrollY; renderHome(); window.scrollTo(0, y); const b = document.querySelector('[data-kittier="' + kitTier + '"]'); if (b) b.focus(); return; }
-    if (t.dataset.rolek) { role = t.dataset.rolek; store.set('s5_role_k', role); kitTier = 1; renderHome(); }
-    else if (t.dataset.jump) { const el = document.getElementById(t.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (t.dataset.jump) { const el = document.getElementById(t.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
+
+  document.addEventListener('change', (e) => { if (e.target.id !== 'rolePick') return; role = e.target.value; store.set('s5_role_k', role); kitTier = 1; renderHome(); $('#rolePick').focus(); });
 
   window.ROLES = { home: renderHome, calendar: renderCalendar, lesson: renderLesson, lessons: renderLessonList, lessonData: LESSONS, moments: MOMENTS, list: ROLES };
 })();

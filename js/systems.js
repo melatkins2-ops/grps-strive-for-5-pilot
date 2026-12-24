@@ -45,7 +45,7 @@
       looks: ['Families are contacted the same day about unverified absences', 'Teachers make a positive call after consecutive absences', 'FSS reaches out early to families likely to need support'],
       owner: 'Teachers, Secretary and FSS',
       check: 'Every absence gets a same-day, personal contact',
-      go: [['Caring conversation guide', 'tools/Caring_Conversation_Guide.md'], ['Handouts for Attendance Teams', '#ch/6/handouts']] },
+      go: [['Caring conversation guide', '#tool/caring'], ['Handouts for Attendance Teams', '#ch/6/handouts']] },
     { k: 'barriers', name: 'Schoolwide response to barriers', short: 'Fix shared barriers',
       why: 'When many scholars share a barrier, like rides, illness, housing or mornings, one program reaches all of them faster than many individual plans.',
       looks: ['The team looks for barriers many scholars share', 'Shared barriers get a program, such as a walking school bus or Parent University', 'KSSN and community partners help where there is a KSSN school'],
@@ -107,7 +107,7 @@
   const AWU = 'https://attendanceworks.org/wp-content/uploads/';
   const RES = {
     agenda: ['GRPS Attendance Team agenda (blank)', 'Template', 'Copy it for each monthly meeting.', [['Open', 'https://docs.google.com/document/d/1Lj5PQn7NOtlNpvXPDNYD_FQ0jGoF0FGdbzVRx7MP4pA/edit']]],
-    agendaCycle: ['Meeting agenda in cycle order', 'Template', 'The four steps with times, roles and notes.', [['Download', 'tools/Attendance_Team_Agenda.md']]],
+    agendaCycle: ['Meeting agenda in cycle order', 'Template', 'The four steps with times, roles and notes.', [['Open', '#tool/agenda']]],
     framework: ['GRPS Attendance Support and Escalation Framework', 'Guide', 'Who does what at each tier.', [['Open', D('1F-wNamt2IWeF1FkubeOC7-vZ2T1Elltc')]]],
     strategic: ['GRPS and Attendance Works strategic plan', 'Guide', '', [['Open', D('1ZmDGBl0g6whzpTR10c5wGvrksXbJBrJu')]]],
     synPage: ['Which Synergy report?', 'Guide', 'Searchable, daily or period, counts vs. names.', [['Open', '#ch/5/synergy']]],
@@ -139,14 +139,14 @@
     sick: ['When is sick too sick for school?', 'Handout', 'Attendance Works, many languages.', [['English', AWU + '2019/06/Attendance-Works-When-Is-Sick-Too-Sick-092524.pdf'], ['More languages', AWU + '2019/06/AW-When-is-Sick-Too-Sick-for-School-102924.zip']]],
     phone: ['Phone call scripts', 'Script', 'For same-day and follow-up calls.', [['Open', D('10csNmw6Jk6imqUhQyjwgJI5HV5RpfySD')]]],
     robo: ['Robocall script', 'Script', '', [['Open', D('1ovJDrZJnd7O3kUrF7DcY9JrxiYoI54Gs')]]],
-    caring: ['Caring conversation guide', 'Script', 'Questions to ask a scholar and family.', [['Download', 'tools/Caring_Conversation_Guide.md']]],
-    rootcause: ['Root-cause interview guide', 'Script', 'Find the reason before choosing a fix.', [['Download', 'tools/Root_Cause_Interview_Guide.md']]],
+    caring: ['Caring conversation guide', 'Script', 'Questions to ask a scholar and family.', [['Open', '#tool/caring']]],
+    rootcause: ['Root-cause interview guide', 'Script', 'Find the reason before choosing a fix.', [['Open', '#tool/root-cause']]],
     tier2: ['Script for Tier II', 'Script', '', [['Open', D('1oChZkNGgm8356GYjHxZ44ZB22RiEEtVT')]]],
     over10: ['"Over 10 days or 5 in a row" letter', 'Letter', '', [['Open', D('1J2AaSOxpfirDoZHMWPt1J784af0fr3HY')]]],
     successPlan: ['Student attendance success plans', 'Template', 'Attendance Works, for families and scholars.', [['Open', 'https://www.attendanceworks.org/resources/student-attendance-success-plans/']]],
-    planCsv: ['Attendance plan template', 'Template', 'Spreadsheet.', [['Download', 'tools/Attendance_Plan_Template.csv']]],
-    review: ['10/20/30-day review template', 'Template', 'Spreadsheet.', [['Download', 'tools/10_20_30_Day_Review_Template.csv']]],
-    avi: ['Action vs. intervention quick reference', 'Handout', '', [['Open', 'tools/Action_vs_Intervention_Quick_Reference.html']]],
+    planCsv: ['Attendance plan template', 'Template', 'Print it or download a spreadsheet.', [['Open', '#tool/plan']]],
+    review: ['10/20/30-day review template', 'Template', 'Print it or download a spreadsheet.', [['Open', '#tool/review']]],
+    avi: ['Action vs. intervention quick reference', 'Handout', '', [['Open', '#tool/action']]],
     tiered: ['Tiered absence intervention strategies', 'Guide', '', [['Open', 'https://docs.google.com/document/d/1dHTYdTj5wu_pVKyzuigMOx2SI_NOdzFlegYNIWn_l-o/edit']]],
     playlist: ['Playlist: interventions for chronic absenteeism', 'Guide', '', [['Open', 'https://docs.google.com/spreadsheets/d/1snQRg5QdLiK-AhtXpVO0iav3bgHV2FFo/edit']]],
     futureEd: ['Attendance Playbook: smart strategies', 'Guide', 'FutureEd and Attendance Works: Tier 1–3 strategies with evidence.', [['Open', 'https://www.future-ed.org/attendance-playbook/']]],
@@ -211,7 +211,8 @@
   }
   function resKit(step) {
     const groups = STEP_RES[step] || []; if (!groups.length) return '';
-    return `<section class="res-kit"><h3>Resources for this step</h3>${groups.map(([h, ids]) => `<h4>${esc(h)}</h4>${resCards(ids)}`).join('')}</section>`;
+    const n = groups.reduce((a, g) => a + g[1].filter((id) => RES[id]).length, 0);
+    return `<details class="drawer more res-kit"><summary>Resources for this step (${n})</summary><div>${groups.map(([h, ids]) => `<h4>${esc(h)}</h4>${resCards(ids)}`).join('')}</div></details>`;
   }
   function mountKits() { [1, 2, 3, 4].forEach((n) => { const p = $(`.cyc-panel[data-panel="${n}"]`); if (!p) return; let k = $('.res-kit-host', p); if (!k) { k = document.createElement('div'); k.className = 'res-kit-host'; p.appendChild(k); } if (!k.dataset.done) { k.innerHTML = resKit(n); k.dataset.done = '1'; } }); }
 
@@ -259,14 +260,17 @@
     const k = fromTrend && fromTrend !== 'keep' ? fromTrend : fromRate;
     return k ? { k } : null;
   }
+  let openQ = null; // the question just answered or reopened stays open so its advice can be read
   function renderStep1() {
     const box = $('#talkBox'); if (!box) return;
     const t = talk(), last = talks()[prevKey()] || {}, mv = move();
     const repChip = (c) => { const r = SYN_INDEX[c]; return `<span class="rep"><b>${esc(c.replace('U-CHRON-', 'U-CHRON '))}</b>${r ? ' ' + esc(r) : ''}</span>`; };
     const answered = TALK.filter((x) => t[x.k]).length;
     const f = talkFocus(t), fp = f && TIER1.find((p) => p.k === f.k);
-    box.innerHTML = `<div class="talk-open"><span class="muted">Open in Synergy:</span>${['U-CHRON-028', 'U-CHRON-032', 'U-CHRON-031', 'ATD406', 'ATP405'].map(repChip).join('')}<a href="#ch/5/synergy">Report guide</a></div>
-      <ol class="talk">${TALK.map((x, i) => { const a = t[x.k], s = a ? x.say[a] : null, lastA = last[x.k] ? (x.opts.find((o) => o[0] === last[x.k]) || [])[1] : '';
+    const first = TALK.findIndex((x) => !t[x.k]);
+    box.innerHTML = `<ol class="talk">${TALK.map((x, i) => { const a = t[x.k], s = a ? x.say[a] : null, lastA = last[x.k] ? (x.opts.find((o) => o[0] === last[x.k]) || [])[1] : '';
+        const open = i === first || x.k === openQ; const said = a ? (x.opts.find((o) => o[0] === a) || [])[1] : '';
+        if (!open) return `<li class="tq shut ${a ? 'answered' : ''}"><div class="tq-num">${a ? '✓' : i + 1}</div><button type="button" class="tq-open" data-openq="${x.k}"><b>${esc(x.q)}</b>${a ? `<span>${esc(said)} · Change</span>` : ''}</button></li>`;
         return `<li class="tq ${a ? 'answered' : ''}"><div class="tq-num">${i + 1}</div><div class="tq-body"><h3>${esc(x.q)}</h3><p class="how">${x.k === 'near' ? nearHow() : esc(x.how)}</p>
           ${x.k === 'trend' && lastA ? `<p class="small muted">Last month your team said: <b>${esc((TALK[0].opts.find((o) => o[0] === last.rate) || [])[1] || lastA)}</b>${mv ? `, and chose <b>${esc((TIER1.find((p) => p.k === mv.k) || {}).name || '')}</b>` : ''}.</p>` : ''}
           <div class="seg talk-seg" role="radiogroup" aria-label="${esc(x.q)}">${x.opts.map(([v, l]) => `<label><input type="radio" name="talk-${x.k}" value="${v}" data-talk="${x.k}" ${a === v ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
@@ -274,7 +278,7 @@
       <div class="talk-sum ${answered === TALK.length ? 'ready' : ''}"><div><p class="eyebrow">This month's read · ${answered} of ${TALK.length} answered</p>
         ${f ? (f.keep ? `<p><b>Keep going with ${esc(fp ? fp.name : 'last month\'s move')}.</b> It's working; confirm it's happening in every classroom.</p>` : `<p>Suggested Tier 1 focus: <b>${esc(fp ? fp.name : '')}</b>. ${fp ? esc(fp.why) : ''}</p>`) : '<p>Answer the questions to get a suggested focus.</p>'}</div>
         <button type="button" class="btn orange" data-cyc="2">Next: choose this month's move →</button></div>
-      <p class="hint">Answers are saved on this device by month, so next month's meeting can compare. Reports with names stay in Synergy.</p>`;
+      <p class="hint">Answers are saved on this device by month, so next month's meeting can compare. Reports with names stay in Synergy. <a href="#ch/5/synergy">Synergy report guide</a></p>`;
   }
   const SYN_INDEX = { 'U-CHRON-028': 'Cumulative CA Status', 'U-CHRON-032': 'Chronic by Section', 'U-CHRON-031': 'Chronic DATT', 'ATD406': 'Student List by Attendance (daily)', 'ATP405': 'Student List by Attendance (period)' };
 
@@ -328,8 +332,8 @@
           <div><label class="field" for="mvOwner">Owner</label><input class="input" id="mvOwner" value="${esc(m ? m.owner : '')}" placeholder="Name or role, like Principal or 3rd-grade team"></div>
           <div style="grid-column:1/-1"><label class="field" for="mvWhat">What we'll do</label><input class="input" id="mvWhat" value="${esc(m ? m.what : '')}" placeholder="Same-day calls for every unverified absence, starting Monday"></div>
           <div><label class="field" for="mvCheck">Check progress at</label><input class="input" id="mvCheck" type="date" value="${esc(m ? m.check : nextMonth())}"></div>
-        </div><p class="hint" id="mvLooks"></p><div id="mvRes"></div><div class="row" style="margin-top:12px"><button class="btn orange" type="button" id="mvSave">Save this month's move</button>${m ? '<button class="btn ghost" type="button" id="mvCancel">Cancel</button>' : ''}</div></div>`;
-    const looks = () => { const p = TIER1.find((x) => x.k === $('#mvK').value); $('#mvLooks').textContent = p ? 'Looks like: ' + p.looks.join('; ') + '.' : ''; $('#mvRes').innerHTML = p && T1_RES[p.k] ? `<p class="eyebrow" style="margin-top:10px">Ready-to-use resources</p>${resCards(T1_RES[p.k])}` : ''; };
+        </div><p class="hint" id="mvLooks"></p><div class="row" style="margin-top:12px"><button class="btn orange" type="button" id="mvSave">Save this month's move</button>${m ? '<button class="btn ghost" type="button" id="mvCancel">Cancel</button>' : ''}</div><div id="mvRes"></div></div>`;
+    const looks = () => { const p = TIER1.find((x) => x.k === $('#mvK').value); $('#mvLooks').textContent = p ? 'Looks like: ' + p.looks.join('; ') + '.' : ''; $('#mvRes').innerHTML = p && T1_RES[p.k] ? `<details class="drawer more" style="margin-top:16px"><summary>Resources for this practice (${T1_RES[p.k].filter((id) => RES[id]).length})</summary><div>${resCards(T1_RES[p.k])}</div></details>` : ''; };
     if ($('#mvK')) { $('#mvK').onchange = looks; looks(); }
     if ($('#mvSave')) $('#mvSave').onclick = () => {
       const v = { k: $('#mvK').value, owner: $('#mvOwner').value.trim(), what: $('#mvWhat').value.trim(), check: $('#mvCheck').value, saved: new Date().toISOString().slice(0, 10) };
@@ -386,6 +390,7 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', (e) => {
+    const oq = e.target.closest('[data-openq]'); if (oq) { openQ = oq.dataset.openq; renderStep1(); const r = $(`[data-talk="${openQ}"]`); if (r) r.focus({ preventScroll: true }); return; }
     const t = e.target.closest('[data-t1],[data-t1close],[data-cyc]');
     if (!t) return;
     if (t.dataset.t1 !== undefined) { sel.home = sel.home === t.dataset.t1 ? null : t.dataset.t1; store.set('s5_t1sel', sel.home); renderHome(); const d = $('#t1Detail'); if (sel.home && d && window.innerWidth < 900) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
@@ -393,7 +398,7 @@
     else if (t.dataset.cyc) { e.preventDefault(); const n = Number(t.dataset.cyc); if (location.hash !== '#team/' + n) history.replaceState(null, '', '#team/' + n); team(n); const b = $('#cycNav'); if (b && window.scrollY > b.getBoundingClientRect().top + window.scrollY) b.scrollIntoView({ block: 'start' }); }
   });
   document.addEventListener('change', (e) => {
-    const tk = e.target.closest('[data-talk]'); if (tk) { setTalk(tk.dataset.talk, tk.value); renderStep1(); renderCycle(); return; }
+    const tk = e.target.closest('[data-talk]'); if (tk) { setTalk(tk.dataset.talk, tk.value); openQ = tk.dataset.talk; renderStep1(); renderCycle(); return; }
     const t = e.target.closest('[data-rate]'); if (!t) return;
     setRating(t.dataset.rate, t.value);
     if ($('#view-home.active')) renderHome();
