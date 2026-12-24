@@ -284,7 +284,7 @@
       <div class="start"><div>
         <h1 id="homeTitle">What do you need to do?</h1>
         <p class="who"><label for="rolePick">I'm a</label> <select id="rolePick">${ROLES.map((x) => `<option value="${x.k}"${x.k === role ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></p>
-        <nav class="tasks" aria-label="Start here">${TASKS[r.k].map(([t, n, h]) => `<a href="${h}"><b>${esc(t)}</b><span>${esc(n)}</span></a>`).join('')}</nav>
+        <nav class="tasks" aria-label="Start here">${TASKS[r.k].map(([t, n, h]) => `<a href="${h}">${ICON.forLink(h)}<b>${esc(t)}</b><span>${esc(n)}</span></a>`).join('')}</nav>
         <button type="button" class="ask" data-opensearch>Something else? Search the playbook</button>
       </div>
       <aside><img src="photos/scholars-learning.jpg" alt="GRPS scholars and a teacher working on a robotics project" width="900" height="450">
