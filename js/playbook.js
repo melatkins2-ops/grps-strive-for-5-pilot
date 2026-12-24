@@ -163,7 +163,7 @@
     ['Set up a primary and backup ride plan and checked arrival each morning', 'i', 'It removes the transportation barrier and is monitored.'],
     ['Called the caregiver to report today\'s absence', 'a', 'Useful, but on its own the call doesn\'t address why the scholar is absent.'],
     ['Started a daily check-in with a trusted adult, reviewed every 10 school days', 'i', 'It targets connection and is monitored at checkpoints.'],
-    ['Referred the scholar to the FSS', 'a', 'A referral is an action. It becomes an intervention when the FSS puts a matched plan in place.'],
+    ['Referred the scholar to the FSS', 'a', 'A referral is an action. It becomes an intervention when the Attendance Team puts a matched plan in place.'],
     ['Small-group calming skills sessions twice a week for a scholar with anxiety', 'i', 'Designed to reduce the anxiety that keeps the scholar home.']
   ];
   const IDEAS = { community: ['Join the school\'s parent organization (PTCC)', 'Attend a Parent University workshop', 'Volunteer in classrooms or after school', 'Tutor in a content area', 'Attend open houses and conferences', 'Contact teachers or counselors about your child', 'Join a short-term project (grounds, fundraisers, chaperoning)'], events: ['Math night', 'Parent Action Leaders (PALs)', 'Family science fair', 'Summer make-and-take', 'M-STEP night', 'Coffee with the principal', 'PreK open house', 'Family game night', 'School & classroom newsletters', 'After-school clubs', 'Community bulletin board'] };
