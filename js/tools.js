@@ -33,7 +33,7 @@
     agenda: { t: 'Attendance Team meeting agenda', lead: 'Principal, Family Support Specialist, Teacher, Secretary, and KSSN Coordinator if applicable. About 55 minutes.',
       html: `${lines(['School', 'Date', 'Facilitator', 'Note-taker'])}
         <p class="note">Open in Synergy first: U-CHRON 028, 032 and 031, and ATD406 (daily) or ATP405 (period). Names stay in Synergy.</p>
-        <h2>1. Look schoolwide · 10 min</h2>${lines(['Share chronically absent (U-CHRON 028)', 'Where it is highest (U-CHRON 032)', 'Better, same or worse than last month (U-CHRON 031)', 'Close-to-10% list pulled, adults assigned'])}
+        <h2>1. Look schoolwide · 10 min</h2>${lines(['Scholars at each level (U-CHRON 028): Satisfactory, under 5%', 'At risk, 5–9.9%', 'Moderate chronic, 10–19.9%', 'Severe chronic, 20% or more', 'Where it is highest (U-CHRON 032)', 'Better, same or worse than last month (U-CHRON 031)', 'Close-to-10% list pulled, adults assigned'])}
         <h2>2. Strengthen Tier 1 · 15 min</h2>${lines(["Did last month's move happen in every classroom?", "This month's schoolwide move", 'What we will do', 'Owner and check date', 'Grade-level challenge leader (U-CHRON 026)'])}
         <h2>3. Target groups · 15 min</h2>${lines(['Groups above the school rate', 'Shared pattern or barrier', 'Group fix and owner'])}
         <h2>4. Individual plans · 10 min</h2>${lines(['Day 10/20/30 reviews due and decisions', 'New Tier 2 and 3 plans: cause, intervention, owner'])}

@@ -223,19 +223,21 @@
   const talk = () => talks()[mKey()] || {};
   function setTalk(k, v) { const all = talks(), t = all[mKey()] || {}; if (t[k] === v) delete t[k]; else t[k] = v; all[mKey()] = t; store.set('s5_talk', all); }
   const TALK = [
-    { k: 'rate', q: 'What share of your scholars are chronically absent?', how: 'U-CHRON 028 (Cumulative CA Status): add Moderate and Severe chronic, then divide by all scholars.', reps: ['U-CHRON-028'],
-      opts: [['low', 'Under 20%'], ['mid', '20–39%'], ['high', '40% or more']],
+    /* Levels are the Playbook's four absenteeism categories (ch. 1). Only Satisfactory (under 5%) is on track. */
+    { k: 'level', q: 'Which attendance level has the most scholars?', how: 'U-CHRON 028 (Cumulative CA Status) shows scholars by level, based on the percent of school days each has missed. Only Satisfactory is on track.', reps: ['U-CHRON-028'],
+      opts: [['sat', 'Satisfactory · less than 5%'], ['risk', 'At risk · 5–9.9%'], ['mod', 'Moderate chronic · 10–19.9%'], ['sev', 'Severe chronic · 20% or more']],
       say: {
-        low: ['Tier 1 is mostly working.', 'Keep it strong, and use early, personal outreach so scholars close to 10% don\'t cross it.', 'outreach'],
-        mid: ['A large group is missing school.', 'Strengthen one Tier 1 practice schoolwide before adding more individual plans. Individual plans alone can\'t reach this many scholars.', 'engage'],
-        high: ['Chronic absence is the norm here, not the exception.', 'Only schoolwide change will move this number: positive conditions for learning, a steady family message and recognition. Keep Tier 2 and 3 plans for those who need them most.', 'conditions'] } },
-    { k: 'where', q: 'Where is it highest?', how: 'U-CHRON 032 (Chronic by Section) shows the share at risk or satisfactory in each section. Compare grades and classrooms.', reps: ['U-CHRON-032'],
+        sat: ['This is where every scholar should be.', 'Keep those scholars here with recognition, then look at the other three levels. Every scholar at 5% or more needs a stronger response, so don\'t count Tier 1 as working from this group alone.', 'recognize'],
+        risk: ['Tier 1 needs to be stronger.', 'These scholars are not chronically absent yet, but they are already missing too much school. Act now with early, personal outreach before they reach 10%.', 'outreach'],
+        mod: ['These scholars are already chronically absent.', 'Strengthen Tier 1 for the whole school, and give these scholars Tier 2 support matched to the reason they are missing school.', 'engage'],
+        sev: ['This is urgent.', 'These scholars need individualized Tier 3 plans with a team behind them. With this many at the most severe level, Tier 1 conditions across the school need to change too.', 'conditions'] } },
+    { k: 'where', q: 'Where is chronic absence highest?', how: 'U-CHRON 032 (Chronic by Section) shows the share at risk or satisfactory in each section. Compare grades and classrooms.', reps: ['U-CHRON-032'],
       opts: [['stand', 'One or two grades or sections stand out'], ['even', 'It\'s spread across the school'], ['unsure', 'Not sure yet']],
       say: {
         stand: ['Target the group, not only the scholars.', 'Plan a group fix for the grades or sections that stand out in step 3: a grade-level challenge, a caring adult for every scholar in that grade, or a fix for a shared barrier.', null],
         even: ['It\'s a schoolwide pattern.', 'Put your energy into this month\'s Tier 1 move so every classroom does it.', null],
         unsure: ['Run U-CHRON 032 before the meeting.', 'It shows which sections have the most scholars at risk, so the team can see where to aim.', null] } },
-    { k: 'trend', q: 'Compared with last month, is it better or worse?', how: 'U-CHRON 031 (Chronic DATT) tracks school and district rates over time.', reps: ['U-CHRON-031'],
+    { k: 'trend', q: 'Compared with last month, is chronic absence better or worse?', how: 'U-CHRON 031 (Chronic DATT) tracks school and district rates over time.', reps: ['U-CHRON-031'],
       opts: [['better', 'Better'], ['same', 'About the same'], ['worse', 'Worse'], ['first', 'First month we\'re checking']],
       say: {
         better: ['Something is working.', 'Keep last month\'s schoolwide move going and recognize the progress with staff and scholars.', 'keep'],
@@ -254,7 +256,7 @@
     return `In Synergy, run <b>ATD406</b> (daily attendance, K–8) or <b>ATP405</b> (period attendance, 6–12), Student List by Attendance.${n ? ` With ${days} school days so far, set the minimum absence count to <b>${n}</b>: that finds scholars at about 8% who are close to 10%.` : ''}`;
   }
   function talkFocus(t) {
-    const fromRate = t.rate ? TALK[0].say[t.rate][2] : null, fromTrend = t.trend ? TALK[2].say[t.trend][2] : null;
+    const fromRate = t.level ? TALK[0].say[t.level][2] : null, fromTrend = t.trend ? TALK[2].say[t.trend][2] : null;
     const mv = move();
     if (fromTrend === 'keep' && mv) return { keep: true, k: mv.k };
     const k = fromTrend && fromTrend !== 'keep' ? fromTrend : fromRate;
@@ -271,8 +273,8 @@
     box.innerHTML = `<ol class="talk">${TALK.map((x, i) => { const a = t[x.k], s = a ? x.say[a] : null, lastA = last[x.k] ? (x.opts.find((o) => o[0] === last[x.k]) || [])[1] : '';
         const open = i === first || x.k === openQ; const said = a ? (x.opts.find((o) => o[0] === a) || [])[1] : '';
         if (!open) return `<li class="tq shut ${a ? 'answered' : ''}"><div class="tq-num">${a ? '✓' : i + 1}</div><button type="button" class="tq-open" data-openq="${x.k}"><b>${esc(x.q)}</b>${a ? `<span>${esc(said)} · Change</span>` : ''}</button></li>`;
-        return `<li class="tq ${a ? 'answered' : ''}"><div class="tq-num">${i + 1}</div><div class="tq-body"><h3>${esc(x.q)}</h3><p class="how">${x.k === 'near' ? nearHow() : esc(x.how)}</p>
-          ${x.k === 'trend' && lastA ? `<p class="small muted">Last month your team said: <b>${esc((TALK[0].opts.find((o) => o[0] === last.rate) || [])[1] || lastA)}</b>${mv ? `, and chose <b>${esc((TIER1.find((p) => p.k === mv.k) || {}).name || '')}</b>` : ''}.</p>` : ''}
+        return `<li class="tq ${a ? 'answered' : ''}"><div class="tq-num">${i + 1}</div><div class="tq-body"><h3>${esc(x.q)}</h3><p class="how">${x.k === 'near' ? nearHow() : esc(x.how)}${x.k === 'level' ? ' <a href="#ch/1/categories">See the definitions</a>' : ''}</p>
+          ${x.k === 'trend' && lastA ? `<p class="small muted">Last month your team said: <b>${esc((TALK[0].opts.find((o) => o[0] === last.level) || [])[1] || lastA)}</b>${mv ? `, and chose <b>${esc((TIER1.find((p) => p.k === mv.k) || {}).name || '')}</b>` : ''}.</p>` : ''}
           <div class="seg talk-seg" role="radiogroup" aria-label="${esc(x.q)}">${x.opts.map(([v, l]) => `<label><input type="radio" name="talk-${x.k}" value="${v}" data-talk="${x.k}" ${a === v ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
           ${s ? `<div class="tq-say"><b>${esc(s[0])}</b> ${esc(s[1])}${x.k === 'where' && a === 'stand' ? ' <a href="#team/3">Plan the group fix →</a>' : ''}</div>` : ''}</div></li>`; }).join('')}</ol>
       <div class="talk-sum ${answered === TALK.length ? 'ready' : ''}"><div><p class="eyebrow">This month's read · ${answered} of ${TALK.length} answered</p>
@@ -290,7 +292,7 @@
     const m = move(), s = summaryLine(), due = window.S5 && S5.dueList ? S5.dueList().length : 0;
     const grp = groupStats(sch).filter((g) => g.rate >= 30).length;
     return [
-      (() => { const t = talk(), n = TALK.filter((x) => t[x.k]).length; return n ? (t.rate ? (TALK[0].opts.find((o) => o[0] === t.rate) || [])[1] + ' chronic' : n + ' of 4 answered') : '10-minute data talk'; })(),
+      (() => { const t = talk(), n = TALK.filter((x) => t[x.k]).length; return n ? (t.level ? 'Most: ' + (TALK[0].opts.find((o) => o[0] === t.level) || [''  , ''])[1].split(' · ')[0] : n + ' of 4 answered') : '10-minute data talk'; })(),
       m ? 'Move: ' + ((TIER1.find((p) => p.k === m.k) || {}).short || 'chosen') : s.rated ? `${s.rated} of ${TIER1.length} rated · choose a move` : 'Rate and choose a move',
       talk().where === 'stand' ? 'Grades stand out: plan a fix' : 'Groups and early warning',
       due ? `${due} review${due === 1 ? '' : 's'} due` : 'Tier 2 and 3 plans'

@@ -10,7 +10,7 @@ Open in Synergy before the meeting: U-CHRON 028, U-CHRON 032, U-CHRON 031, ATD40
 
 ## 1. Look schoolwide (10 min)
 
-- What share of scholars are chronically absent? (U-CHRON 028) ______ %
+- Scholars at each level (U-CHRON 028): Satisfactory, under 5% ____  At risk, 5–9.9% ____  Moderate chronic, 10–19.9% ____  Severe chronic, 20% or more ____
 - Where is it highest? Grades or sections that stand out (U-CHRON 032): ____________
 - Better, same or worse than last month? (U-CHRON 031) ____________
 - Close-to-10% list pulled (ATD406 / ATP405)? Yes / No. Adults assigned for outreach this week? Yes / No
