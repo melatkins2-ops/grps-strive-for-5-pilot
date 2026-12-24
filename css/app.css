@@ -976,3 +976,4 @@ details.drawer.more>summary{font-family:Barlow,sans-serif;text-transform:none;fo
 @media(max-width:700px){.lib-search{grid-template-columns:minmax(0,1fr) auto}.lib-search .btn{padding:10px}}
 .msg-head h2{font-size:clamp(24px,3vw,32px)}#pbHits{margin-top:24px}
 @media(max-width:900px){.ch-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.abcd{grid-template-columns:repeat(2,minmax(0,1fr))}.abcd button{padding:14px 11px}.abcd b{font-size:19px;overflow-wrap:anywhere}}
