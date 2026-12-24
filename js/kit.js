@@ -144,10 +144,10 @@
     box.innerHTML = `<p class="crumbs"><a href="#library">Resources</a> · Intervention library</p>
       <p class="eyebrow">Tier 2 and 3</p><h1>Intervention library</h1>
       <p class="lead">An intervention changes the reason a scholar is missing school, and it is monitored. Start with the root cause, then use the steps below. Every plan has one owner and Day 10, 20 and 30 reviews.</p>
-      <div class="chips" role="group" aria-label="Root cause">${Object.keys(ROOT_INFO).map((r) => `<button type="button" class="chip" data-ivroot="${r}" aria-pressed="${ivRoot === r}">${r}</button>`).join('')}</div>
+      <div class="chips" role="group" aria-label="Root cause">${Object.keys(ROOT_INFO).map((r) => `<button type="button" class="chip rc rc-${ICON.root[r]}" data-ivroot="${r}" aria-pressed="${ivRoot === r}">${r}</button>`).join('')}</div>
       <p class="muted" style="margin-top:8px"><b>${esc(ivRoot)}:</b> ${esc(ROOT_INFO[ivRoot])}</p>
       ${needs.map((n) => { const h = HOW[n] || {}, list = map[n] || [], prim = list[0];
-        return `<details class="iv" id="iv-${n.replace(/\W+/g, '-').toLowerCase()}"><summary><span><b>${esc(n)}</b>${prim ? `<small>${esc(prim.name)}</small>` : ''}</span></summary><div class="iv-body">
+        return `<details class="iv" id="iv-${n.replace(/\W+/g, '-').toLowerCase()}"><summary>${ICON.need(n, ivRoot)}<span><b>${esc(n)}</b>${prim ? `<small>${esc(prim.name)}</small>` : ''}</span></summary><div class="iv-body ivb-${ICON.root[ivRoot]}">
           ${h.why ? `<p class="iv-why">${esc(h.why)}</p>` : ''}
           ${prim ? `<div class="iv-cols"><div><p class="eyebrow">How to do it: ${esc(prim.name)}</p><ol>${(h.steps || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol><p class="small"><b>Owner:</b> ${esc(prim.owner)}</p></div>
             <div><p class="eyebrow">Signs it's working</p><ul class="signs">${(h.signs || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>${list.length > 1 ? `<p class="eyebrow" style="margin-top:12px">Other matched options</p><ul>${list.slice(1).map((x) => `<li><b>${esc(x.name)}</b> · ${esc(x.owner)}</li>`).join('')}</ul>` : ''}</div></div>` : ''}
@@ -207,8 +207,10 @@
       box.innerHTML = `<h2>Or browse by type</h2><div class="browse">${CATS.slice(1).map(([k, l]) => `<button type="button" data-libcat="${k}">${ICON(...CAT_ICON[k])}<b>${esc(l)}</b><span>${esc(CAT_NOTE[k])}</span><em>${count(k)}</em></button>`).join('')}</div><p><button type="button" class="linkish" data-libcat="all">Show all ${all.length}</button></p>`;
     } else {
       const max = showAll ? hits.length : 10, name = (CATS.find((c) => c[0] === libCat) || [])[1];
+      const IV = libCat === 'iv' && !q && typeof matcherNeeds !== 'undefined';
+      const ivGroups = () => Object.keys(matcherNeeds).map((r) => `<section class="ivg ivg-${ICON.root[r]}"><header><h3>${r}</h3><p>${esc(ROOT_INFO[r])}</p></header>${matcherNeeds[r].map((n) => { const p = (interventionMap[n] || [])[0] || {}; return `<a href="#interventions/${n.replace(/\W+/g, '-').toLowerCase()}">${ICON.need(n, r)}<b>${esc(n)}</b><span>${esc(p.name || '')}</span><small>${esc(p.owner || '')}</small></a>`; }).join('')}</section>`).join('');
       box.innerHTML = `<div class="lib-sec"><p class="crumbs"><button type="button" class="linkish" data-libcat="">← All types</button></p><div class="spread"><h2>${esc(libCat && libCat !== 'all' ? name : 'Tools and documents')}</h2><span class="muted small">${hits.length} found</span></div>
-      ${hits.length ? `<div class="res-grid">${hits.slice(0, max).map((x) => `<div class="res"><span class="res-type rt-${x.type.toLowerCase()}">${esc(x.type)}</span><b>${esc(x.t)}</b>${x.note ? `<p>${esc(x.note)}</p>` : ''}<div class="res-links">${x.links.map(([l, h]) => `<a href="${esc(h)}"${linkA(h)}>${esc(l)}</a>`).join('')}</div></div>`).join('')}</div>${hits.length > max ? `<p><button type="button" class="btn secondary" data-libmore>Show ${hits.length - max} more</button></p>` : ''}` : '<p class="muted">No tools match those words. Try one word, or check the practice guides below.</p>'}</div>`;
+      ${IV ? ivGroups() : hits.length ? `<div class="res-grid">${hits.slice(0, max).map((x) => `<div class="res">${ICON.type(x.type)}<b>${esc(x.t)}</b>${x.note ? `<p>${esc(x.note)}</p>` : ''}<div class="res-links">${x.links.map(([l, h]) => `<a href="${esc(h)}"${linkA(h)}>${esc(l)}</a>`).join('')}</div></div>`).join('')}</div>${hits.length > max ? `<p><button type="button" class="btn secondary" data-libmore>Show ${hits.length - max} more</button></p>` : ''}` : '<p class="muted">No tools match those words. Try one word, or check the practice guides below.</p>'}</div>`;
     }
     $$('[data-libcat]', box).forEach((b) => b.onclick = () => { libCat = b.dataset.libcat; showAll = false; if (!libCat) { $('#reset').click(); } renderLibrary(); window.scrollTo(0, 0); });
     const more = $('[data-libmore]', box); if (more) more.onclick = () => { showAll = true; renderLibrary(); };
