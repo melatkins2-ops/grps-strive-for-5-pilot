@@ -32,6 +32,7 @@ Your role, lesson progress, plans, Tier 1 ratings, the monthly schoolwide move, 
 - `js/systems.js` — Tier 1 practices and the Schoolwide monthly cycle
 - `js/roles.js` — role pages, attendance calendar and lessons
 - `js/kit.js` — family message bank and intervention library
+- `js/icons.js` — colored icons beside lists
 - `js/tools.js` — guides and templates as printable pages (`#tool/caring`, `#tool/plan` and so on)
 - `photos/` — GRPS photo on Home
 - `js/app.js` — routing, guided flow, plans, data dashboard

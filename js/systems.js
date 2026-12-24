@@ -65,6 +65,8 @@
     if (f && !f.keep) { const p = TIER1.find((x) => x.k === f.k); if (p && r[p.k] !== 'yes') return p; }
     return TIER1.find((p) => r[p.k] === 'no') || TIER1.find((p) => r[p.k] === 'partly') || TIER1.find((p) => !r[p.k]) || null;
   }
+  const T1_ICON = { conditions: ['heart', 'berry'], recognize: ['star', 'green'], engage: ['chat', 'teal'], data: ['chart', 'gold'], outreach: ['phone', 'orange'], barriers: ['link', 'blue'] };
+  function rateBar() { const r = ratings(); return `<div class="rate-bar" aria-hidden="true">${TIER1.map((p) => `<i class="${r[p.k] || ''}"></i>`).join('')}</div>`; }
   function rateSeg(p, scope) {
     const r = ratings()[p.k];
     return `<div class="seg rate" role="radiogroup" aria-label="How strong is ours: ${esc(p.name)}">${RATE.map(([v, l]) => `<label><input type="radio" name="r-${scope}-${p.k}" value="${v}" data-rate="${p.k}" ${r === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
@@ -275,7 +277,7 @@
         if (!open) return `<li class="tq shut ${a ? 'answered' : ''}"><div class="tq-num">${a ? '✓' : i + 1}</div><button type="button" class="tq-open" data-openq="${x.k}"><b>${esc(x.q)}</b>${a ? `<span>${esc(said)} · Change</span>` : ''}</button></li>`;
         return `<li class="tq ${a ? 'answered' : ''}"><div class="tq-num">${i + 1}</div><div class="tq-body"><h3>${esc(x.q)}</h3><p class="how">${x.k === 'near' ? nearHow() : esc(x.how)}${x.k === 'level' ? ' <a href="#ch/1/categories">See the definitions</a>' : ''}</p>
           ${x.k === 'trend' && lastA ? `<p class="small muted">Last month your team said: <b>${esc((TALK[0].opts.find((o) => o[0] === last.level) || [])[1] || lastA)}</b>${mv ? `, and chose <b>${esc((TIER1.find((p) => p.k === mv.k) || {}).name || '')}</b>` : ''}.</p>` : ''}
-          <div class="seg talk-seg" role="radiogroup" aria-label="${esc(x.q)}">${x.opts.map(([v, l]) => `<label><input type="radio" name="talk-${x.k}" value="${v}" data-talk="${x.k}" ${a === v ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
+          <div class="seg talk-seg" role="radiogroup" aria-label="${esc(x.q)}">${x.opts.map(([v, l]) => `<label class="${x.k === 'level' ? 'lv lv-' + v : ''}"><input type="radio" name="talk-${x.k}" value="${v}" data-talk="${x.k}" ${a === v ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
           ${s ? `<div class="tq-say"><b>${esc(s[0])}</b> ${esc(s[1])}${x.k === 'where' && a === 'stand' ? ' <a href="#team/3">Plan the group fix →</a>' : ''}</div>` : ''}</div></li>`; }).join('')}</ol>
       <div class="talk-sum ${answered === TALK.length ? 'ready' : ''}"><div><p class="eyebrow">This month's read · ${answered} of ${TALK.length} answered</p>
         ${f ? (f.keep ? `<p><b>Keep going with ${esc(fp ? fp.name : 'last month\'s move')}.</b> It's working; confirm it's happening in every classroom.</p>` : `<p>Suggested Tier 1 focus: <b>${esc(fp ? fp.name : '')}</b>. ${fp ? esc(fp.why) : ''}</p>`) : '<p>Answer the questions to get a suggested focus.</p>'}</div>
@@ -320,8 +322,8 @@
   function renderStep2() {
     const r = ratings(), m = move(), sug = suggestion();
     $('#t1Check').innerHTML = `<div class="card"><div class="spread"><h3>How strong is our foundation?</h3><span class="muted small">${esc(summaryLine().text)}</span></div>
-      <p class="muted small" style="margin-top:0">Rate each practice together. Saved on this device.</p>
-      ${TIER1.map((p) => `<div class="chk-row" data-k="${p.k}"><div><b>${esc(p.name)}</b><span>${esc(p.check)}</span><details class="t1-more"><summary>What it looks like · who owns it</summary><p>${esc(p.why)}</p><ul>${p.looks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p><b>Owner:</b> ${esc(p.owner)}</p>${T1_RES[p.k] ? resCards(T1_RES[p.k]) : ''}<div class="readmore">${p.go.map(([l, h]) => `<a href="${esc(h)}"${/\.md$/.test(h) ? ' download' : ''}>${esc(l)}</a>`).join('')}</div></details></div>${rateSeg(p, 'team')}</div>`).join('')}</div>`;
+      <p class="muted small" style="margin-top:0">Rate each practice together. Saved on this device.</p>${rateBar()}
+      ${TIER1.map((p) => `<div class="chk-row" data-k="${p.k}">${ICON(...T1_ICON[p.k])}<div><b>${esc(p.name)}</b><span>${esc(p.check)}</span><details class="t1-more"><summary>What it looks like · who owns it</summary><p>${esc(p.why)}</p><ul>${p.looks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p><b>Owner:</b> ${esc(p.owner)}</p>${T1_RES[p.k] ? resCards(T1_RES[p.k]) : ''}<div class="readmore">${p.go.map(([l, h]) => `<a href="${esc(h)}"${/\.md$/.test(h) ? ' download' : ''}>${esc(l)}</a>`).join('')}</div></details></div>${rateSeg(p, 'team')}</div>`).join('')}</div>`;
     const pick = m ? m.k : (sug ? sug.k : TIER1[0].k);
     const mp = m && TIER1.find((p) => p.k === m.k);
     $('#t1Move').innerHTML = m && !m.editing ? `<div class="move-card"><p class="eyebrow">This month's schoolwide move</p><h3>${esc(mp ? mp.name : '')}</h3>

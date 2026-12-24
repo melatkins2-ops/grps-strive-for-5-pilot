@@ -93,6 +93,7 @@
     return `<article class="msg" id="msg-${m.id}"><div class="msg-head"><h2>${esc(m.t)}</h2><p class="muted small"><b>When:</b> ${esc(m.when)} · <b>Who:</b> ${esc(m.who)}</p></div>
       <div class="msg-fmts">${parts.map(([k, txt], i) => `<div class="msg-fmt"><div class="spread"><span class="fmt-tag">${FMT[k]}</span><button type="button" class="btn secondary small" data-copy="${m.id}-${k}">Copy</button></div><pre id="mtxt-${m.id}-${k}">${esc(txt)}</pre></div>`).join('')}</div></article>`;
   }
+  const MSG_ICON = { 'welcome-back': ['home', 'orange'], 'missed-today': ['phone', 'teal'], consecutive: ['phone', 'teal'], 'near-10': ['heart', 'berry'], teen: ['chat', 'blue'], illness: ['heart', 'berry'], improved: ['star', 'green'] };
   function renderMessages(id) {
     const box = $('#messagesBox'); if (!box) return;
     const one = MSGS.find((m) => m.id === id);
@@ -100,7 +101,7 @@
       <div class="spread"><div><p class="eyebrow">Ready to send</p><h1>Family message bank</h1></div>
         <div class="lang" role="group" aria-label="Language"><button type="button" data-mlang="en" aria-pressed="${msgLang === 'en'}">English</button><button type="button" data-mlang="es" aria-pressed="${msgLang === 'es'}">Español</button></div></div>
       ${one ? msgHtml(one) + '<p class="hint">Copy, replace the words in [brackets], and send it through your usual school tools. Messages that name a scholar go only to that scholar\'s family.</p><p><a href="#messages">← All messages</a></p>'
-        : `<p class="lead">Pick the moment. You'll get a text, an email and a call script to copy.</p><nav class="tasks" aria-label="Messages">${MSGS.map((m) => `<a href="#messages/${m.id}"><b>${esc(m.t)}</b><span>${esc(m.when)}</span></a>`).join('')}</nav>`}`;
+        : `<p class="lead">Pick the moment. You'll get a text, an email and a call script to copy.</p><nav class="tasks" aria-label="Messages">${MSGS.map((m) => `<a href="#messages/${m.id}">${ICON(...(MSG_ICON[m.id] || ['cal', 'gold']))}<b>${esc(m.t)}</b><span>${esc(m.when)}</span></a>`).join('')}</nav>`}`;
     $$('[data-mlang]', box).forEach((b) => b.onclick = () => { msgLang = b.dataset.mlang; store.set('s5_msg_lang', msgLang); const y = window.scrollY; renderMessages(id); window.scrollTo(0, y); });
     $$('[data-copy]', box).forEach((b) => b.onclick = () => copyText($('#mtxt-' + b.dataset.copy).textContent, b));
   }
@@ -186,6 +187,7 @@
     return out;
   }
   let libCat = '', showAll = false;
+  const CAT_ICON = { msg: ['chat', 'teal'], letter: ['mail', 'orange'], fam: ['home', 'gold'], tpl: ['check', 'green'], iv: ['link', 'berry'], data: ['chart', 'gold'], guide: ['book', 'blue'], slides: ['play', 'orange'] };
   const CAT_NOTE = { msg: 'Texts, emails and call scripts, English and Español', letter: 'Letters to send home', fam: 'Tips to share with families', tpl: 'Agendas, plans and self-assessments', iv: 'Matched to the reason a scholar is absent', data: 'Attendance numbers and dashboards', guide: 'How-to guides, toolkits and websites', slides: 'For staff meetings and learning' };
   function renderLibrary() {
     const box = $('#catBox'); if (!box) return;
@@ -202,7 +204,7 @@
     const idle = !q && !libCat && !filtered;
     const sec = $('#view-library'); sec.classList.toggle('idle', idle); sec.classList.toggle('no-guides', !idle && !q && !filtered && libCat !== 'guide' && libCat !== 'all');
     if (idle) {
-      box.innerHTML = `<h2>Or browse by type</h2><div class="browse">${CATS.slice(1).map(([k, l]) => `<button type="button" data-libcat="${k}"><b>${esc(l)}</b><span>${esc(CAT_NOTE[k])}</span><em>${count(k)}</em></button>`).join('')}</div><p><button type="button" class="linkish" data-libcat="all">Show all ${all.length}</button></p>`;
+      box.innerHTML = `<h2>Or browse by type</h2><div class="browse">${CATS.slice(1).map(([k, l]) => `<button type="button" data-libcat="${k}">${ICON(...CAT_ICON[k])}<b>${esc(l)}</b><span>${esc(CAT_NOTE[k])}</span><em>${count(k)}</em></button>`).join('')}</div><p><button type="button" class="linkish" data-libcat="all">Show all ${all.length}</button></p>`;
     } else {
       const max = showAll ? hits.length : 10, name = (CATS.find((c) => c[0] === libCat) || [])[1];
       box.innerHTML = `<div class="lib-sec"><p class="crumbs"><button type="button" class="linkish" data-libcat="">← All types</button></p><div class="spread"><h2>${esc(libCat && libCat !== 'all' ? name : 'Tools and documents')}</h2><span class="muted small">${hits.length} found</span></div>
