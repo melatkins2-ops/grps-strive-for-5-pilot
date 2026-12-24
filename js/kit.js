@@ -95,17 +95,14 @@
   }
   function renderMessages(id) {
     const box = $('#messagesBox'); if (!box) return;
-    box.innerHTML = `<p class="crumbs"><a href="#library">Library</a> · Message bank</p>
+    const one = MSGS.find((m) => m.id === id);
+    box.innerHTML = `<p class="crumbs"><a href="#library">Resources</a> · Message bank</p>
       <div class="spread"><div><p class="eyebrow">Ready to send</p><h1>Family message bank</h1></div>
         <div class="lang" role="group" aria-label="Language"><button type="button" data-mlang="en" aria-pressed="${msgLang === 'en'}">English</button><button type="button" data-mlang="es" aria-pressed="${msgLang === 'es'}">Español</button></div></div>
-      <p class="lead">Warm, short messages for each attendance moment of the year: text, email and phone or robocall versions. Copy one, replace the words in [brackets], and send it through your usual school tools.</p>
-      <nav class="msg-jump" aria-label="Messages">${MSGS.map((m) => `<button type="button" data-mjump="${m.id}">${esc(m.t)}</button>`).join('')}</nav>
-      ${MSGS.map(msgHtml).join('')}
-      <p class="hint">Messages that name a scholar go only to that scholar's family. Keep the tone caring: the goal is connection, not a warning. Pair with the <a href="#calendar">attendance calendar</a> for timing.</p>`;
-    $$('[data-mlang]', box).forEach((b) => b.onclick = () => { msgLang = b.dataset.mlang; store.set('s5_msg_lang', msgLang); const y = window.scrollY; renderMessages(); window.scrollTo(0, y); });
-    $$('[data-mjump]', box).forEach((b) => b.onclick = () => { const el = $('#msg-' + b.dataset.mjump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      ${one ? msgHtml(one) + '<p class="hint">Copy, replace the words in [brackets], and send it through your usual school tools. Messages that name a scholar go only to that scholar\'s family.</p><p><a href="#messages">← All messages</a></p>'
+        : `<p class="lead">Pick the moment. You'll get a text, an email and a call script to copy.</p><nav class="tasks" aria-label="Messages">${MSGS.map((m) => `<a href="#messages/${m.id}"><b>${esc(m.t)}</b><span>${esc(m.when)}</span></a>`).join('')}</nav>`}`;
+    $$('[data-mlang]', box).forEach((b) => b.onclick = () => { msgLang = b.dataset.mlang; store.set('s5_msg_lang', msgLang); const y = window.scrollY; renderMessages(id); window.scrollTo(0, y); });
     $$('[data-copy]', box).forEach((b) => b.onclick = () => copyText($('#mtxt-' + b.dataset.copy).textContent, b));
-    if (id) { const el = $('#msg-' + id); if (el) setTimeout(() => { el.scrollIntoView({ block: 'start' }); el.classList.add('flash'); }, 120); }
   }
   function copyText(txt, btn) {
     const done = () => { const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = o; }, 1500); };
@@ -116,7 +113,7 @@
   /* ---------- intervention library ---------- */
   /* how: steps for the first (primary) intervention of each need; signs: what to look for at Day 10/20/30. */
   const HOW = {
-    'Transportation': { why: 'The scholar wants to come, but the ride breaks down.', steps: ['Ask the family exactly where the morning breaks down: no car, work schedule, bus stop, weather, siblings.', 'Write a primary plan and a backup plan with names and phone numbers (relative, neighbor, carpool, walking group, bus).', 'Connect to transportation help through Findhelp or the resource map if needed, and confirm the connection happened.', 'Check in after the first week: did the backup get used? Adjust.'], signs: ['Day 10: the plan is written and the family has used it at least once', 'Day 20: fewer missed mornings; tardies dropping', 'Day 30: absence rate trending down; plan still working without staff help'], res: [['Root-cause interview guide', 'tools/Root_Cause_Interview_Guide.md'], ['Attendance plan template', 'tools/Attendance_Plan_Template.csv']] },
+    'Transportation': { why: 'The scholar wants to come, but the ride breaks down.', steps: ['Ask the family exactly where the morning breaks down: no car, work schedule, bus stop, weather, siblings.', 'Write a primary plan and a backup plan with names and phone numbers (relative, neighbor, carpool, walking group, bus).', 'Connect to transportation help through Findhelp or the resource map if needed, and confirm the connection happened.', 'Check in after the first week: did the backup get used? Adjust.'], signs: ['Day 10: the plan is written and the family has used it at least once', 'Day 20: fewer missed mornings; tardies dropping', 'Day 30: absence rate trending down; plan still working without staff help'], res: [['Root-cause interview guide', '#tool/root-cause'], ['Attendance plan template', '#tool/plan']] },
     'Health / wellness': { why: 'Illness, a health condition or uncertainty about when to stay home keeps the scholar out.', steps: ['Have the nurse or health staff talk with the family about the scholar\'s health needs and absences.', 'Agree on clear "stay home / come to school" guidance for this scholar, in writing.', 'For an ongoing condition (asthma, diabetes, seizures), make a health plan with medicine, triggers and a school contact.', 'Connect to a provider or school-based health services if care is missing, and follow up.'], signs: ['Day 10: the family has the guidance and a health contact at school', 'Day 20: fewer one-day illness absences', 'Day 30: missed time reduced; the plan is in use'], res: [['When is sick too sick? (Attendance Works)', 'https://attendanceworks.org/wp-content/uploads/2019/06/Attendance-Works-When-Is-Sick-Too-Sick-092524.pdf'], ['Cherry Health school-based services', 'https://cherryhealth.org/services/school-based/']] },
     'Basic needs / housing': { why: 'Housing, food, clothing or money problems make school hard to reach.', steps: ['FSS meets with the family privately to learn the most urgent need.', 'Address one priority need first with a warm handoff to a partner (not just a phone number).', 'If housing is unstable, involve the McKinney-Vento liaison for transportation and school-stability rights.', 'Follow up within a week to confirm the help actually arrived.'], signs: ['Day 10: the priority need is connected to help', 'Day 20: the scholar is getting to school more consistently', 'Day 30: the need is stabilized; attendance improving'], res: [['Findhelp', 'https://www.findhelp.org/'], ['2-1-1', 'https://www.hwmuw.org/211'], ['FSS + KSSN: how we work together', 'https://melatkins2-ops.github.io/grps-fss-kssn-integration-test/']] },
     'Family routines / caregiving': { why: 'Mornings fall apart: sleep, siblings, work shifts or caring for others.', steps: ['Ask the family to walk through a typical school morning and evening.', 'Pick two or three changes together: bedtime, clothes and backpack ready the night before, alarm, who does drop-off.', 'Make a backup caregiving plan for days when the usual adult can\'t do it.', 'Check in after a week and celebrate what worked.'], signs: ['Day 10: the routine is written and tried', 'Day 20: on-time arrival improving', 'Day 30: missed days declining; the family says mornings are easier'], res: [['Student attendance success plans', 'https://www.attendanceworks.org/resources/student-attendance-success-plans/'], ['Families page tips', '#families']] },
@@ -143,7 +140,7 @@
     const needs = (typeof matcherNeeds !== 'undefined' && matcherNeeds[ivRoot]) || [];
     const map = typeof interventionMap !== 'undefined' ? interventionMap : {};
     const comm = typeof communityLinks !== 'undefined' ? communityLinks : {};
-    box.innerHTML = `<p class="crumbs"><a href="#library">Library</a> · Intervention library</p>
+    box.innerHTML = `<p class="crumbs"><a href="#library">Resources</a> · Intervention library</p>
       <p class="eyebrow">Tier 2 and 3</p><h1>Intervention library</h1>
       <p class="lead">An intervention changes the reason a scholar is missing school, and it is monitored. Start with the root cause, then use the steps below. Every plan has one owner and Day 10, 20 and 30 reviews.</p>
       <div class="chips" role="group" aria-label="Root cause">${Object.keys(ROOT_INFO).map((r) => `<button type="button" class="chip" data-ivroot="${r}" aria-pressed="${ivRoot === r}">${r}</button>`).join('')}</div>
@@ -188,7 +185,8 @@
     (window.PB && PB.links || []).forEach((l) => add(l.label, typeFromLink(l), 'Playbook ch. ' + l.ch + ' · ' + l.sec, [['Open', l.url]], true));
     return out;
   }
-  let libCat = 'all';
+  let libCat = '', showAll = false;
+  const CAT_NOTE = { msg: 'Texts, emails and call scripts, English and Español', letter: 'Letters to send home', fam: 'Tips to share with families', tpl: 'Agendas, plans and self-assessments', iv: 'Matched to the reason a scholar is absent', data: 'Attendance numbers and dashboards', guide: 'How-to guides, toolkits and websites', slides: 'For staff meetings and learning' };
   function renderLibrary() {
     const box = $('#catBox'); if (!box) return;
     const q = (($('#q') || {}).value || '').trim().toLowerCase();
@@ -198,15 +196,24 @@
     const SYN = { anxious: 'anxiety', anxiety: 'anxiety', worried: 'anxiety', worry: 'anxiety', scared: 'anxiety', ride: 'transportation', car: 'transportation', bus: 'transportation', sick: 'illness', ill: 'illness', illness: 'health', spanish: 'español', espanol: 'español', bully: 'safety', bullied: 'safety', fight: 'peer', evicted: 'housing', homeless: 'housing', shelter: 'housing', late: 'tardiness', tardy: 'tardiness', tardies: 'tardiness', failing: 'failure', grades: 'academic', bored: 'motivation', mentor: 'connection', };
     words.slice().forEach((w) => { if (SYN[w]) words.push(SYN[w]); });
     const hay = (x) => (x.t + ' ' + x.type + ' ' + x.note).toLowerCase();
-    const hits = all.filter((x) => (libCat === 'all' || CAT_OF[x.type] === libCat) && (!q || (words.length && words.some((w) => hay(x).includes(w.length > 6 ? w.slice(0, 6) : w)))));
+    const hits = all.filter((x) => (!libCat || libCat === 'all' || CAT_OF[x.type] === libCat) && (!q || (words.length && words.some((w) => hay(x).includes(w.length > 6 ? w.slice(0, 6) : w)))));
     const count = (c) => all.filter((x) => c === 'all' || CAT_OF[x.type] === c).length;
-    box.innerHTML = `<div class="chips cat-chips" role="group" aria-label="Filter by type">${CATS.map(([k, l]) => `<button type="button" class="chip" data-libcat="${k}" aria-pressed="${libCat === k}">${esc(l)} <span class="n">${count(k)}</span></button>`).join('')}</div>
-      <div class="lib-sec" style="margin-top:14px"><div class="spread"><h2>Tools and documents</h2><span class="muted small">${hits.length} of ${all.length}${q ? ` matching "${esc(q)}"` : ''}</span></div>
-      ${hits.length ? `<div class="res-grid">${hits.map((x) => `<div class="res"><span class="res-type rt-${x.type.toLowerCase()}">${esc(x.type)}</span><b>${esc(x.t)}</b>${x.note ? `<p>${esc(x.note)}</p>` : ''}<div class="res-links">${x.links.map(([l, h]) => `<a href="${esc(h)}"${linkA(h)}>${esc(l)}</a>`).join('')}</div></div>`).join('')}</div>` : '<p class="muted">Nothing matches. Try a different word or choose All.</p>'}</div>`;
-    $$('[data-libcat]', box).forEach((b) => b.onclick = () => { libCat = b.dataset.libcat; renderLibrary(); });
+    const filtered = ($('#topic') || {}).value || ($('#role') || {}).value;
+    const idle = !q && !libCat && !filtered;
+    const sec = $('#view-library'); sec.classList.toggle('idle', idle); sec.classList.toggle('no-guides', !idle && !q && !filtered && libCat !== 'guide' && libCat !== 'all');
+    if (idle) {
+      box.innerHTML = `<h2>Or browse by type</h2><div class="browse">${CATS.slice(1).map(([k, l]) => `<button type="button" data-libcat="${k}"><b>${esc(l)}</b><span>${esc(CAT_NOTE[k])}</span><em>${count(k)}</em></button>`).join('')}</div><p><button type="button" class="linkish" data-libcat="all">Show all ${all.length}</button></p>`;
+    } else {
+      const max = showAll ? hits.length : 10, name = (CATS.find((c) => c[0] === libCat) || [])[1];
+      box.innerHTML = `<div class="lib-sec"><p class="crumbs"><button type="button" class="linkish" data-libcat="">← All types</button></p><div class="spread"><h2>${esc(libCat && libCat !== 'all' ? name : 'Tools and documents')}</h2><span class="muted small">${hits.length} found</span></div>
+      ${hits.length ? `<div class="res-grid">${hits.slice(0, max).map((x) => `<div class="res"><span class="res-type rt-${x.type.toLowerCase()}">${esc(x.type)}</span><b>${esc(x.t)}</b>${x.note ? `<p>${esc(x.note)}</p>` : ''}<div class="res-links">${x.links.map(([l, h]) => `<a href="${esc(h)}"${linkA(h)}>${esc(l)}</a>`).join('')}</div></div>`).join('')}</div>${hits.length > max ? `<p><button type="button" class="btn secondary" data-libmore>Show ${hits.length - max} more</button></p>` : ''}` : '<p class="muted">No tools match those words. Try one word, or check the practice guides below.</p>'}</div>`;
+    }
+    $$('[data-libcat]', box).forEach((b) => b.onclick = () => { libCat = b.dataset.libcat; showAll = false; if (!libCat) { $('#reset').click(); } renderLibrary(); window.scrollTo(0, 0); });
+    const more = $('[data-libmore]', box); if (more) more.onclick = () => { showAll = true; renderLibrary(); };
   }
-  document.addEventListener('input', (e) => { if (e.target && e.target.id === 'q') renderLibrary(); });
-  document.addEventListener('click', (e) => { if (e.target && e.target.id === 'reset') setTimeout(renderLibrary, 0); });
+  document.addEventListener('input', (e) => { if (e.target && e.target.id === 'q') { showAll = false; libCat = ''; renderLibrary(); } });
+  document.addEventListener('change', (e) => { if (e.target && (e.target.id === 'topic' || e.target.id === 'role')) renderLibrary(); });
+  document.addEventListener('click', (e) => { if (e.target && e.target.id === 'reset') { libCat = ''; showAll = false; } if (e.target && e.target.id === 'reset') setTimeout(renderLibrary, 0); });
 
   window.KIT = { library: renderLibrary, messages: renderMessages, interventions: renderInterventions, msgIds: MSGS.map((m) => m.id), msgs: MSGS, how: HOW };
 })();

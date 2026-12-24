@@ -231,7 +231,7 @@
   function unsureHtml() {
     return `<div class="callout orange"><b>Find the reason before choosing an intervention.</b> A pattern tells you when, not why.
       <ol style="margin:8px 0 0 18px;padding:0"><li>Have a caring conversation with the scholar and family: share the pattern, ask what's getting in the way, listen.</li><li>Check the pattern in Synergy (days, periods, after weekends).</li><li>Bring what you learn back here and choose the pathway it supports.</li></ol>
-      <div class="row" style="margin-top:10px"><a class="btn secondary small" href="tools/Caring_Conversation_Guide.md" download>Caring conversation guide</a><a class="btn secondary small" href="tools/Root_Cause_Interview_Guide.md" download>Root-cause interview guide</a><button class="btn secondary small" type="button" data-open-res="Possible Root Causes to Explore">Possible root causes →</button></div></div>
+      <div class="row" style="margin-top:10px"><a class="btn secondary small" href="#tool/caring">Caring conversation guide</a><a class="btn secondary small" href="#tool/root-cause">Root-cause interview guide</a><button class="btn secondary small" type="button" data-open-res="Possible Root Causes to Explore">Possible root causes →</button></div></div>
       <label class="field" for="fDescribe" style="margin-top:12px">Or describe what you know in your own words</label><div class="row" style="flex-wrap:nowrap"><input class="input" id="fDescribe" placeholder="e.g., caregiver says sick a lot but scholar mentions being picked on"><button class="btn" type="button" id="fDescribeGo">Interpret</button></div><p class="hint">Opens the library, which explains what it understood and what to do first.</p>`;
   }
 
@@ -535,7 +535,7 @@
   function renderTeam(arg) { if (window.PB) { PB.render('team'); PB.challenge(scholars); } if (window.SYS) SYS.team(arg && arg[0]); }
 
   /* ---------- router ---------- */
-  const VIEWS = ['home', 'ch', 'support', 'cases', 'library', 'practice', 'team', 'families', 'calendar', 'learn', 'messages', 'interventions'];
+  const VIEWS = ['home', 'ch', 'support', 'cases', 'library', 'practice', 'team', 'families', 'calendar', 'learn', 'messages', 'interventions', 'tool'];
   function route() {
     const h = location.hash.replace(/^#/, '');
     if (h.startsWith('resource=')) { if (!$('.view.active')) showView('library'); return; } // detail modal opens over the current view
@@ -547,9 +547,10 @@
     showView(view, parts.slice(1));
   }
   function showView(v, arg) {
+    $('#detail').classList.remove('open');
     if (v !== 'families') document.documentElement.lang = 'en';
     $$('.view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
-    const tab = { cases: 'support', practice: 'support', ch: 'library', learn: 'home', messages: 'library', interventions: 'library' }[v] || v;
+    const tab = { cases: 'support', practice: 'support', ch: 'library', learn: 'home', messages: 'library', interventions: 'library', tool: 'library' }[v] || v;
     $$('.tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (v === 'home') { renderHome(); if (window.ROLES) ROLES.home(); }
     if (v === 'calendar' && window.ROLES) ROLES.calendar();
@@ -557,12 +558,13 @@
     if (v === 'messages' && window.KIT) KIT.messages(arg && arg[0]);
     if (v === 'interventions' && window.KIT) KIT.interventions(arg && arg[0]);
     if (v === 'library') { if (window.PB && PB.spine) PB.spine(); if (window.KIT) KIT.library(); if (typeof renderResources === 'function' && !$('#resourceGrid .card, #resourceGrid [data-open], #resourceGrid article')) renderResources(); }
+    if (v === 'tool' && window.TOOLS) TOOLS.render(arg && arg[0]);
     if (v === 'support') renderFlow();
     if (v === 'cases') { $('#casesList').hidden = false; $('#caseDetail').hidden = true; renderCases(); }
     if (v === 'practice') renderPractice();
     if (v === 'team') renderTeam(arg);
     if (v === 'ch' || v === 'families') PB.render(v, arg);
-    const titles = { home: 'My role', ch: 'Playbook', support: 'Support a scholar', cases: 'My plans', library: 'Library', practice: 'Practice cases', team: 'Schoolwide', families: 'Families', calendar: 'Attendance calendar', learn: 'Lesson', messages: 'Family message bank', interventions: 'Intervention library' };
+    const titles = { tool: 'Guide', home: 'Home', ch: 'Playbook', support: 'Support a scholar', cases: 'My plans', library: 'Resources', practice: 'Practice cases', team: 'Attendance Team meeting', families: 'Families', calendar: 'Attendance calendar', learn: 'Lesson', messages: 'Family message bank', interventions: 'Intervention library' };
     document.title = (titles[v] || 'GRPS Attendance Playbook') + ' | Strive for Less Than 5';
     if (!(v === 'ch' && arg && arg[1])) window.scrollTo(0, 0);
     renderChrome();
@@ -625,7 +627,7 @@
   function pbHits() {
     const q = document.getElementById('q').value; const host = $('#pbHits'); if (!window.PB) return;
     const secs = PB.searchChapters(q), lk = PB.searchLinks(q);
-    host.innerHTML = secs.length || lk.length ? `<div class="callout"><b>In the Playbook:</b> ${secs.map((x) => `<a href="#ch/${x.c.n}/${x.s.id}">${esc(x.s.t)}</a> <span class="small muted">(ch. ${x.c.n})</span>`).join(' · ')}${lk.length ? `<div class="readmore">${lk.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div>` : '';
+    host.innerHTML = secs.length || lk.length ? `<details class="drawer more"><summary>Also in the Playbook (${secs.length + lk.length})</summary><div>${secs.map((x) => `<a href="#ch/${x.c.n}/${x.s.id}">${esc(x.s.t)}</a> <span class="small muted">(ch. ${x.c.n})</span>`).join(' · ')}${lk.length ? `<div class="readmore">${lk.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div></details>` : '';
   }
   document.getElementById('q').addEventListener('input', pbHits);
   document.getElementById('reset').addEventListener('click', () => { $('#pbHits').innerHTML = ''; });

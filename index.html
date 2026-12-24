@@ -7,21 +7,19 @@
 <meta name="description" content="The GRPS Attendance Playbook, made interactive: learn it chapter by chapter, support a scholar with a matched plan and Day 10/20/30 reviews, run your Attendance Team, and help families.">
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=20261214a">
+<link rel="stylesheet" href="css/app.css?v=20261223a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="pilot no-print" role="note"><strong>PILOT</strong><span>The interactive GRPS Attendance Playbook. Tell us about corrections, confusing spots, or broken links.</span><a href="tools/Pilot_Feedback_Form.csv">Feedback form</a><a href="tools/Pilot_Testing_Guide.md">Testing guide</a></div>
-
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#home" aria-label="GRPS Strive for Less Than 5 Attendance Playbook, home"><img class="logo-grps" src="grps-logo.png?v=20261214a" alt="GRPS My Choice, Grand Rapids Public Schools" width="120" height="68"><span class="brand-div" aria-hidden="true"></span><img class="logo-s5" src="strive5-logo.png?v=20261214a" alt="Strive for Less Than Five" width="44" height="55"><span class="brand-name">Attendance Playbook</span></a>
+    <a class="brand" href="#home" aria-label="GRPS Strive for Less Than 5 Attendance Playbook, home"><img class="logo-grps" src="grps-logo.png?v=20261223a" alt="GRPS My Choice, Grand Rapids Public Schools" width="120" height="68"><span class="brand-div" aria-hidden="true"></span><img class="logo-s5" src="strive5-logo.png?v=20261223a" alt="Strive for Less Than Five" width="44" height="55"><span class="brand-name">Attendance Playbook</span></a>
     <nav class="tabs" aria-label="Main">
-      <a href="#home" data-tab="home"><span class="ico" aria-hidden="true">●</span>My role</a>
-      <a href="#team" data-tab="team"><span class="ico" aria-hidden="true">▦</span>Schoolwide</a>
-      <a href="#support" data-tab="support"><span class="ico" aria-hidden="true">✚</span>Scholars <span class="badge" id="dueBadge" hidden></span></a>
+      <a href="#home" data-tab="home"><span class="ico" aria-hidden="true">●</span>Home</a>
+      <a href="#team" data-tab="team"><span class="ico" aria-hidden="true">▦</span>Team meeting</a>
+      <a href="#support" data-tab="support"><span class="ico" aria-hidden="true">✚</span><span><span class="lg">Help a </span>scholar</span> <span class="badge" id="dueBadge" hidden></span></a>
       <a href="#calendar" data-tab="calendar"><span class="ico" aria-hidden="true">▤</span>Calendar</a>
-      <a href="#library" data-tab="library"><span class="ico" aria-hidden="true">⌕</span>Library</a>
+      <a href="#library" data-tab="library"><span class="ico" aria-hidden="true">⌕</span>Resources</a>
       <a href="#families" data-tab="families"><span class="ico" aria-hidden="true">♥</span>Families</a>
     </nav>
   </div>
@@ -32,7 +30,6 @@
 <!-- HOME: my role -->
 <section class="view" id="view-home" aria-labelledby="homeTitle">
   <div class="wrap page role-page">
-    <div class="role-pick" role="group" aria-label="Choose your role"><span class="muted">I am a…</span><div id="rolePick" class="chips"></div></div>
     <div id="roleBody"></div>
   </div>
 </section>
@@ -47,7 +44,7 @@
 
 <!-- SUPPORT: guided flow -->
 <section class="view" id="view-support" aria-labelledby="supportTitle">
-  <div class="band"><div class="wrap"><p class="eyebrow">Scholars · Tier 2 and 3</p><h1 id="supportTitle">Match the support to the reason</h1><p class="lead">One step at a time, ending in a matched plan you can save with Day 10/20/30 reviews.</p></div></div>
+  <div class="band"><div class="wrap"><p class="eyebrow">Help a scholar · Tier 2 and 3</p><h1 id="supportTitle">Match the support to the reason</h1><p class="lead">One step at a time, ending in a matched plan you can save with Day 10/20/30 reviews.</p></div></div>
   <div class="wrap page">
     <nav class="sub-tabs"><a href="#support" aria-current="page">Guided support</a><a href="#cases">My plans</a><a href="#practice">Practice cases</a></nav>
     <div class="stepper" id="stepper" role="list"></div>
@@ -60,7 +57,7 @@
 
 <!-- PLANS (cases) -->
 <section class="view" id="view-cases" aria-labelledby="casesTitle">
-  <div class="band"><div class="wrap"><p class="eyebrow">Scholars · Tier 2 and 3</p><h1 id="casesTitle">My plans &amp; reviews</h1><p class="lead">Every active plan and its next Day 10/20/30 checkpoint. Saved on this device only.</p></div></div>
+  <div class="band"><div class="wrap"><p class="eyebrow">Help a scholar · Tier 2 and 3</p><h1 id="casesTitle">My plans &amp; reviews</h1><p class="lead">Every active plan and its next Day 10/20/30 checkpoint. Saved on this device only.</p></div></div>
   <div class="wrap page">
     <nav class="sub-tabs"><a href="#support">Guided support</a><a href="#cases" aria-current="page">My plans</a><a href="#practice">Practice cases</a></nav>
     <div id="casesList">
@@ -82,7 +79,7 @@
 
 <!-- PRACTICE -->
 <section class="view" id="view-practice" aria-labelledby="pracTitle">
-  <div class="band"><div class="wrap"><p class="eyebrow">Scholars · Tier 2 and 3</p><h1 id="pracTitle">Practice cases</h1><p class="lead">Make the call, then compare with the suggested team response.</p></div></div>
+  <div class="band"><div class="wrap"><p class="eyebrow">Help a scholar · Tier 2 and 3</p><h1 id="pracTitle">Practice cases</h1><p class="lead">Make the call, then compare with the suggested team response.</p></div></div>
   <div class="wrap page">
     <nav class="sub-tabs"><a href="#support">Guided support</a><a href="#cases">My plans</a><a href="#practice" aria-current="page">Practice cases</a></nav>
     <div id="scenarioCards" style="border-top:2px solid var(--line)"></div>
@@ -95,7 +92,7 @@
 <section class="view" id="view-team" aria-labelledby="teamTitle">
   <div class="band cyc-band"><div class="wrap">
     <div class="cyc-intro">
-      <p class="eyebrow">Schoolwide · Attendance Team</p><h1 id="teamTitle">Your team's month</h1>
+      <p class="eyebrow">Attendance Team meeting</p><h1 id="teamTitle">Your team's month</h1>
       <p class="lead">One repeatable cycle. Start with the whole school, strengthen Tier 1, then narrow to groups and individual scholars.</p>
     </div>
     <nav class="cyc" id="cycNav" aria-label="Attendance Team cycle"></nav>
@@ -133,8 +130,8 @@
     <div class="section"><p class="eyebrow">GRPS Attendance Support &amp; Escalation Framework · April 2026</p><h2>Who owns what, by tier</h2><div class="esc" id="escBox"></div>
       <div class="readmore"><a href="https://drive.google.com/file/d/1F-wNamt2IWeF1FkubeOC7-vZ2T1Elltc/view" target="_blank" rel="noopener">Framework one-sheet</a><a href="https://melatkins2-ops.github.io/grps-fss-kssn-integration-test/" target="_blank" rel="noopener">FSS + KSSN: how we work together</a><a href="#ch/6/team">Building an effective team (Playbook p. 34)</a></div></div>
     </div>
-    <div class="section"><p class="eyebrow">Ready to use</p><h2>Scripts, letters &amp; handouts</h2>
-      <div class="readmore"><a href="https://drive.google.com/file/d/10csNmw6Jk6imqUhQyjwgJI5HV5RpfySD/view" target="_blank" rel="noopener">Phone call scripts</a><a href="https://drive.google.com/file/d/1ovJDrZJnd7O3kUrF7DcY9JrxiYoI54Gs/view" target="_blank" rel="noopener">Robocall script</a><a href="https://drive.google.com/file/d/1oChZkNGgm8356GYjHxZ44ZB22RiEEtVT/view" target="_blank" rel="noopener">Script for Tier II</a><a href="https://drive.google.com/file/d/1J2AaSOxpfirDoZHMWPt1J784af0fr3HY/view" target="_blank" rel="noopener">"Over 10 days or 5 in a row" letter</a><a href="https://drive.google.com/drive/folders/1oGadjP_ptnrLB5fbD7iIqitSX1Xfq1Ar" target="_blank" rel="noopener">GRPS break letters</a><a href="https://www.attendanceworks.org/resources/student-attendance-success-plans/" target="_blank" rel="noopener">Scholar success plans</a><a href="https://drive.google.com/file/d/1YjBbAqap5u7RN-4EayWhiVp9rwKQczzn/view" target="_blank" rel="noopener">K–5 tips handout</a><a href="https://drive.google.com/file/d/12YPW9UZ1AJrDj-0idnBp1cgqZRyikPTh/view" target="_blank" rel="noopener">6–12 tips handout</a><a href="tools/10_20_30_Day_Review_Template.csv">10/20/30 review template</a><a href="https://www.attendanceworks.org/resources/self-assessment/" target="_blank" rel="noopener">Self-assessments</a></div></div>
+    <details class="drawer more"><summary>Scripts, letters and handouts</summary><div>
+      <div class="readmore"><a href="https://drive.google.com/file/d/10csNmw6Jk6imqUhQyjwgJI5HV5RpfySD/view" target="_blank" rel="noopener">Phone call scripts</a><a href="https://drive.google.com/file/d/1ovJDrZJnd7O3kUrF7DcY9JrxiYoI54Gs/view" target="_blank" rel="noopener">Robocall script</a><a href="https://drive.google.com/file/d/1oChZkNGgm8356GYjHxZ44ZB22RiEEtVT/view" target="_blank" rel="noopener">Script for Tier II</a><a href="https://drive.google.com/file/d/1J2AaSOxpfirDoZHMWPt1J784af0fr3HY/view" target="_blank" rel="noopener">"Over 10 days or 5 in a row" letter</a><a href="https://drive.google.com/drive/folders/1oGadjP_ptnrLB5fbD7iIqitSX1Xfq1Ar" target="_blank" rel="noopener">GRPS break letters</a><a href="https://www.attendanceworks.org/resources/student-attendance-success-plans/" target="_blank" rel="noopener">Scholar success plans</a><a href="https://drive.google.com/file/d/1YjBbAqap5u7RN-4EayWhiVp9rwKQczzn/view" target="_blank" rel="noopener">K–5 tips handout</a><a href="https://drive.google.com/file/d/12YPW9UZ1AJrDj-0idnBp1cgqZRyikPTh/view" target="_blank" rel="noopener">6–12 tips handout</a><a href="#tool/review">10/20/30 review template</a><a href="https://www.attendanceworks.org/resources/self-assessment/" target="_blank" rel="noopener">Self-assessments</a></div></div></details>
   </div>
 </section>
 
@@ -149,6 +146,9 @@
   <div class="wrap page"><div id="learnBox"></div></div>
 </section>
 
+<!-- GUIDES AND TEMPLATES -->
+<section class="view" id="view-tool" aria-label="Guide or template"><div class="wrap page"><div id="toolBox"></div></div></section>
+
 <!-- MESSAGE BANK -->
 <section class="view" id="view-messages" aria-label="Family message bank"><div class="wrap page"><div id="messagesBox"></div></div></section>
 
@@ -160,30 +160,20 @@
 
 <!-- SEARCH (engine-driven; IDs required by js/engine.js and the QA runner) -->
 <section class="view" id="view-library" aria-labelledby="libTitle">
-  <div class="band"><div class="wrap"><p class="eyebrow">Library</p><h1 id="libTitle">Resource library</h1><p class="lead">Scripts, letters, family handouts, templates, Synergy reports, interventions and guides for every part of attendance work. Search, or filter by type.</p></div></div>
-  <div class="wrap page">
-  <div class="lib-feature">
-    <a href="#messages" class="lib-card"><b>Family message bank</b><span>Ready-to-send texts, emails and call scripts, English and Español.</span></a>
-    <a href="#interventions" class="lib-card"><b>Intervention library</b><span>Step-by-step interventions by root cause.</span></a>
-    <a href="#ch/5/synergy" class="lib-card"><b>Synergy report guide</b><span>Which report to run, daily or period, counts or names.</span></a>
-    <a href="#families" class="lib-card"><b>Families page</b><span>Should my child go today? Tips by age, English and Español.</span></a>
-    <a href="https://grps-strive-for-5-pilot.netlify.app/" class="lib-card pl-wide" target="_blank" rel="noopener"><b>Strive for 5 Professional Learning ↗</b><span>Positive Conditions for Learning, practice cases, field kit and team plan.</span></a>
-  </div>
-  <section id="resources" class="lib-sec" style="margin-top:8px"><h2 class="sr">Search all resources</h2>
-    <div class="search-bar">
-      <div class="q"><label class="field" for="q">Search all resources</label><input class="input" id="q" type="search" autocomplete="off" placeholder="e.g., scholar has missed 14% and the family's car broke down"></div>
-      <div><label class="field" for="topic">Topic</label><select class="input" id="topic"><option value="">All topics</option></select></div>
-      <div><label class="field" for="role">Role</label><select class="input" id="role"><option value="">All roles</option></select></div>
-      <button class="btn secondary" id="reset" type="button">Clear</button>
-    </div>
-    <div class="chips" id="libChips" aria-label="Common needs" hidden></div>
+  <div class="wrap page lib">
+  <h1 id="libTitle">What are you looking for?</h1>
+  <section id="resources">
+    <div class="lib-search"><label class="sr" for="q">Search all resources</label><input class="input" id="q" type="search" autocomplete="off" placeholder="Describe it in your own words, like: the family's car broke down"><button class="btn secondary" id="reset" type="button">Start over</button></div>
+    <details class="lib-filter"><summary>Narrow by topic or role</summary><div class="row"><div><label class="field" for="topic">Topic</label><select class="input" id="topic"><option value="">All topics</option></select></div>
+      <div><label class="field" for="role">Role</label><select class="input" id="role"><option value="">All roles</option></select></div></div></details>
+    <div class="lib-start"><p class="field">Common situations</p><div class="chips" id="libChips" aria-label="Common needs"></div></div>
     <div id="catBox"></div>
-    <div class="lib-sec"><h2>Practice guides</h2><p class="muted">How-to guides for common attendance situations: what it is, when to use it, and the steps.</p>
-    <div id="pbHits" hidden></div>
+    <div class="lib-sec" id="guideSec"><h2>Practice guides</h2><p class="muted">What it is, when to use it, and the steps.</p>
     <div id="meta" aria-live="polite"></div>
-    <div id="resourceGrid"></div></div>
+    <div id="resourceGrid"></div>
+    <div id="pbHits"></div></div>
   </section>
-  <section class="lib-sec" id="lib-pb"><h2>The Playbook</h2><p class="muted">The GRPS Strive for Less Than 5 Attendance Playbook, chapter by chapter. <a href="Strive_for_Less_Than_5_Playbook.pdf" target="_blank" rel="noopener">Original Playbook (PDF)</a></p><div class="spine" id="spine"></div></section>
+  <section class="lib-sec" id="lib-pb"><h2>Read the Playbook</h2><p class="muted">Seven chapters. <a href="Strive_for_Less_Than_5_Playbook.pdf" target="_blank" rel="noopener">Original Playbook (PDF)</a></p><div class="spine" id="spine"></div></section>
   </div>
 </section>
 
@@ -191,14 +181,15 @@
 
 <div id="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-panel"><div class="spread"><div><span class="tag" id="detailTopic"></span><h2 id="detailTitle" style="margin-top:8px"></h2></div><button class="btn secondary small" id="closeDetail" type="button">Close</button></div><div id="detailBody"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<footer class="site"><div class="wrap"><span>Grand Rapids Public Schools · GRPS Attendance Playbook · Strive for Less Than 5 · Pilot · <a href="https://grps-strive-for-5-pilot.netlify.app/" target="_blank" rel="noopener">Strive for 5 Professional Learning</a></span><span>Information you enter stays on this device. Use local IDs, not names. <a href="Strive_for_Less_Than_5_Playbook.pdf" target="_blank" rel="noopener">Original Playbook (PDF)</a></span></div></footer>
+<footer class="site"><div class="wrap"><span>Grand Rapids Public Schools · GRPS Attendance Playbook · Strive for Less Than 5 · Pilot · <a href="https://grps-strive-for-5-pilot.netlify.app/" target="_blank" rel="noopener">Strive for 5 Professional Learning</a></span><span>Information you enter stays on this device. Use local IDs, not names. <a href="Strive_for_Less_Than_5_Playbook.pdf" target="_blank" rel="noopener">Original Playbook (PDF)</a> · Pilot testers: <a href="tools/Pilot_Feedback_Form.csv" download>feedback form</a></span></div></footer>
 
-<script src="js/engine.js?v=20261214a"></script>
-<script src="js/playbook.js?v=20261214a"></script>
-<script src="js/systems.js?v=20261214a"></script>
-<script src="js/roles.js?v=20261214a"></script>
-<script src="js/kit.js?v=20261214a"></script>
-<script src="js/app.js?v=20261214a"></script>
-<script src="js/search.js?v=20261214a"></script>
+<script src="js/engine.js?v=20261223a"></script>
+<script src="js/playbook.js?v=20261223a"></script>
+<script src="js/systems.js?v=20261223a"></script>
+<script src="js/roles.js?v=20261223a"></script>
+<script src="js/kit.js?v=20261223a"></script>
+<script src="js/tools.js?v=20261223a"></script>
+<script src="js/app.js?v=20261223a"></script>
+<script src="js/search.js?v=20261223a"></script>
 </body>
 </html>
