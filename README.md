@@ -8,7 +8,7 @@ The GRPS Attendance Playbook made interactive and easier to use. It's a static s
 
 | Area | What it does |
 |---|---|
-| **Home** | Asks "What do you need to do?" and lists the five most common jobs for your role (Principal, Teacher, Family Support Specialist, Secretary, KSSN Coordinator, District staff). Your part by tier, tools and lessons open below. |
+| **Home** | First visit: pick your role with one of six buttons. After that it asks "What do you need to do?" and lists the five most common jobs for your role (Principal, Teacher, Family Support Specialist, Secretary, KSSN Coordinator, District staff). Your part by tier, tools and lessons open below. |
 | **Team meeting** | The Attendance Team's monthly cycle: 1 Look schoolwide (a four-question data talk using U-CHRON 028, 032, 031 and ATD406/ATP405 in Synergy; no typing, answers saved by month), 2 Strengthen Tier 1 (rate the six practices, choose one schoolwide move, grade-level challenge), 3 Target groups (where chronic absence is concentrated, early warning, systemic fixes), 4 Individual plans (reviews due, escalation framework). The timed meeting agenda follows the same steps. |
 | **Help a scholar** | Tier 2 and 3: a guided flow from days absent to a matched plan, My plans with Day 10/20/30 reviews (school days, from the district calendar), and practice cases. |
 | **Calendar** | The 2026-27 attendance calendar built on the GRPS district calendar: family messages before breaks, welcome-backs, team data reviews and recognition, filtered by role, downloadable as an .ics file. |
