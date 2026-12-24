@@ -155,7 +155,7 @@
   const ALIGN = {
     Anxiety: { i: ['Enlist trusted messengers to talk with families about health and safety', 'Meet with the school counselor, social worker or psychologist', 'Offer small groups that teach calming skills'], p: ['Local pediatricians', 'Cherry Health', 'Behavioral health clinicians'] },
     Disengaged: { i: ['Assign a peer group mentor', 'Create an individualized learning plan', 'Explore afterschool options (art, music, STEM)', 'Offer alternatives for credit recovery'], p: ['MENTOR', 'Parks & Rec programs', 'Boys & Girls Club'] },
-    'Health (flu / COVID)': { i: ['Messaging on how to stay healthy', 'School nurse educates on preventing the spread of flu or COVID', 'Make sure hygiene supplies are available (soap, tissues, hand sanitizer)', 'Onsite flu and COVID shots'], p: ['School-based health center', 'Local clinic / pediatrician'] },
+    'Health (flu)': { i: ['Messaging on how to stay healthy', 'School nurse educates on preventing the spread of flu', 'Make sure hygiene supplies are available (soap, tissues, hand sanitizer)', 'Onsite flu shots'], p: ['School-based health center', 'Local clinic / pediatrician'] },
     Transportation: { i: ['Walking school bus', 'Free municipal bus passes', 'Carpools'], p: ['Parents', 'AmeriCorps program', 'City government'] }
   };
   const ACTQ = [
