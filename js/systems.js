@@ -157,7 +157,6 @@
     success43: ['Attendance success toolkit (43 pp.)', 'Toolkit', '', [['Open', D('1wTjxtTEaHfmbEKI3rtMurPw0iEOOb73P')]]],
     strat16: ['Successful attendance strategies (16 pp.)', 'Guide', '', [['Open', D('1no51ZcvBdclLVxj8BNyzBNuDuYwy8vCU')]]],
     fss: ['Family Support Specialist overview', 'Guide', '', [['Open', D('1cC7onuuS8GkBDJguCNOMftWqGMpmkZO3')]]],
-    fssKssn: ['FSS + KSSN: how we work together', 'Guide', '', [['Open', 'https://melatkins2-ops.github.io/grps-fss-kssn-integration-test/']]],
     findhelp: ['Findhelp', 'Tool', 'Free and low-cost help near any address.', [['Open', 'https://www.findhelp.org/']]],
     two11: ['2-1-1 (Heart of West Michigan United Way)', 'Tool', '', [['Open', 'https://www.hwmuw.org/211']]],
     u032: ['U-CHRON 032 Chronic by Section', 'Report', 'Which sections have the most scholars at risk.', [['Report guide', '#ch/5/synergy']]],
