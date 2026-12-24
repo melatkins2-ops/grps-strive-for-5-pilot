@@ -27,6 +27,7 @@
     ['Synergy report guide', 'Which reports to run and what they show', '#ch/5/synergy'],
     ['Caring conversation guide', 'Five questions to ask, and what to write down', '#tool/caring'],
     ['Root cause interview guide', 'Find out why before choosing what to do', '#tool/root-cause'],
+    ['FSS + KSSN: check who\'s already helping', 'What to do before you contact a family', '#tool/fss-kssn'],
     ['Attendance plan', 'Printable one-page plan', '#tool/plan'],
     ['Attendance Team meeting agenda', 'Printable agenda in cycle order', '#tool/agenda'],
     ['Families', 'Tips and handouts for families by age', '#families'],

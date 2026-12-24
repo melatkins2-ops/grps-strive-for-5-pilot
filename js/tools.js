@@ -116,6 +116,19 @@
         + '<p class="muted small">Adapted from the Strive for 5 Attendance Toolkit (Attendance Works).</p>',
       next: [['Run the meeting on screen', '#team/1'], ['Choose this month\'s Tier 1 move', '#team/2']] }
   };
+  const F = () => ICON('heart', 'blue'), K = () => ICON('link', 'orange');
+  TOOLS['fss-kssn'] = { plain: 1, icon: ['people', 'green'], t: 'Check who\'s already helping', lead: 'For FSS and KSSN coordinators. Before you contact a family, open the GRPS interventions log. What does it show?',
+    html: () => `<p class="draft"><b>Draft</b> for FSS and KSSN to review together.</p>
+      <div class="who4">
+        <section class="w-fss"><span class="pp">${F()}</span><h2>FSS is helping</h2><p>Talk with the FSS before you call the family.</p></section>
+        <section class="w-kssn"><span class="pp">${K()}</span><h2>KSSN is helping</h2><p>Talk with the KSSN coordinator before you call the family.</p></section>
+        <section class="w-both"><span class="pp">${F()}${K()}</span><h2>Both are helping</h2><p>Choose one main contact for the family.</p></section>
+        <section class="w-none"><span class="pp"><i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 7v10M7 12h10"/></svg></i></span><h2>No one yet</h2><p>Reach out, and let the other person know.</p></section>
+      </div>
+      <p class="teamline"><b>Does the scholar need a plan?</b> Bring what you know to the Attendance Team. The plan comes from the team.</p>
+      <section class="weekly"><h2>Once a week, keep it current</h2><div><section><h3 class="k">KSSN coordinator</h3><p>Tell the FSS which scholars you started working with. Names only. Your notes stay with KSSN.</p></section><section><h3 class="f">FSS</h3><p>Add one entry for each in the log: "KSSN is working with this scholar."</p></section></div></section>
+      <p class="muted small">Scholar names belong in the log, never on this site.</p>`,
+    next: [['Run the Attendance Team meeting', '#team/1'], ['Caring conversation guide', '#tool/caring']] };
   TOOLS['root-cause'].next = [['See all matched interventions', '#interventions'], ['Write the attendance plan', '#tool/plan']];
 
   function grow(t) { if (t.tagName !== 'TEXTAREA') return; t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 2, 40) + 'px'; }
@@ -132,9 +145,9 @@
     const x = TOOLS[cur], host = $('#toolBox'); if (!host) return;
     host.innerHTML = `<p class="crumbs no-print"><a href="#home">Home</a> · <a href="#library">Resources</a></p>
       <article class="tool-page tool-${cur}"><div class="th">${ICON(...x.icon)}<div><h1>${x.t}</h1><p class="lead">${x.lead}</p></div></div>
-      <dl class="facts"><div><dt>Use it when</dt><dd>${x.when}</dd></div><div><dt>Who</dt><dd>${x.who}</dd></div><div><dt>Time</dt><dd>${x.time}</dd></div></dl>
+      ${x.plain ? '<div class="row tool-acts no-print"><button type="button" class="btn orange" data-toolact="print">Print</button></div>' : `<dl class="facts"><div><dt>Use it when</dt><dd>${x.when}</dd></div><div><dt>Who</dt><dd>${x.who}</dd></div><div><dt>Time</dt><dd>${x.time}</dd></div></dl>
       <div class="row tool-acts no-print"><button type="button" class="btn orange" data-toolact="print">Print</button>${x.example ? '<button type="button" class="btn secondary" data-toolact="example">See an example</button>' : ''}<button type="button" class="btn secondary" data-toolact="clear">Clear my notes</button>${x.csv ? `<a class="btn secondary" href="${x.csv}" download>Download as spreadsheet</a>` : ''}</div>
-      <p class="muted small no-print">Type here or print it blank. Notes aren't saved or sent, and they clear when you close or refresh the page. Don't type scholar names.</p>
+      <p class="muted small no-print">Type here or print it blank. Notes aren't saved or sent, and they clear when you close or refresh the page. Don't type scholar names.</p>`}
       ${x.html()}
       <div class="tool-next no-print"><h2>Next</h2>${x.next.map(([l, h]) => `<a href="${h}">${l} →</a>`).join('')}</div></article>`;
     showWho(); $$('textarea', host).forEach(grow);

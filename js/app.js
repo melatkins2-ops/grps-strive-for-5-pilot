@@ -628,7 +628,7 @@
   function pbHits() {
     const q = document.getElementById('q').value; const host = $('#pbHits'); if (!window.PB) return;
     const secs = PB.searchChapters(q), lk = PB.searchLinks(q);
-    host.innerHTML = secs.length || lk.length ? `<details class="drawer more"><summary>Also in the Playbook (${secs.length + lk.length})</summary><div>${secs.map((x) => `<a href="#ch/${x.c.n}/${x.s.id}">${esc(x.s.t)}</a> <span class="small muted">(ch. ${x.c.n})</span>`).join(' · ')}${lk.length ? `<div class="readmore">${lk.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>` : ''}</div></details>` : '';
+    host.innerHTML = secs.length || lk.length ? `<details class="drawer more"><summary>Also in the Playbook (${secs.length + lk.length})</summary><div>${secs.map((x) => `<a href="#ch/${x.c.n}/${x.s.id}">${esc(x.s.t)}</a> <span class="small muted">(ch. ${x.c.n})</span>`).join(' · ')}${lk.length ? `<div class="readmore">${lk.map((l) => `<a href="${esc(l.url)}"${l.url[0] === "#" ? "" : " target=_blank rel=noopener"}>${esc(l.label)}</a>`).join('')}</div>` : ''}</div></details>` : '';
   }
   document.getElementById('q').addEventListener('input', pbHits);
   document.getElementById('reset').addEventListener('click', () => { $('#pbHits').innerHTML = ''; });

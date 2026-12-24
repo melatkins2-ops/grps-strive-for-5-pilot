@@ -232,7 +232,7 @@
       idea: 'Many barriers sit outside school: housing, health, food, transportation. Partners help solve them, for one family or for many at once.',
       do: ['Look for barriers many families share and bring partners in for a program-level fix.', 'Use McKinney-Vento support when a housing barrier is identified.', 'Opening a link or making a referral is an action; the intervention is the plan you carry out and monitor.', 'Coordinate KSSN and FSS so families get one plan, not two.'],
       q: ['Ten families at one bus stop report rides falling through. Best first move?', ['Ten separate referrals', 'A group transportation fix such as a walking school bus, with partners', 'A letter home'], 1, 'A shared barrier is best solved once, for the whole group.'],
-      go: [['Target groups', '#team/3'], ['Find a resource', '#library'], ['FSS + KSSN: how we work together', 'https://melatkins2-ops.github.io/grps-fss-kssn-integration-test/']] }
+      go: [['Target groups', '#team/3'], ['Find a resource', '#library'], ['FSS + KSSN: check who\'s already helping', '#tool/fss-kssn']] }
   ];
   const done = () => store.get('s5_lessons_done', []);
   const linkAttrs = (h) => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : /\.md$/.test(h) ? ' download' : '';
