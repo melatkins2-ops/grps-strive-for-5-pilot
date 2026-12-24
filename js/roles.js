@@ -51,6 +51,7 @@
       tools: [['Look schoolwide', '#team/1'], ['Escalation framework', '#team/4'], ['The Playbook', '#ch/1']] }
   ];
   /* ---------- what each role most often needs to do ---------- */
+  const ROLE_ICON = { principal: ['star', 'blue'], teacher: ['book', 'green'], fss: ['heart', 'berry'], secretary: ['phone', 'teal'], kssn: ['link', 'orange'], district: ['layers', 'gold'] };
   const TASKS = {
     principal: [['Run our Attendance Team meeting', 'Four steps with an agenda and timer', '#team/1'], ['Choose this month\'s Tier 1 move', 'Rate six practices and pick one for the whole school', '#team/2'], ['Plan a fix for a grade or group', 'When many scholars share the same pattern', '#team/3'], ['Send families a message', 'Texts, emails and call scripts, English and Español', '#messages'], ['Help one scholar', 'Find the reason and build a matched plan', '#support']],
     teacher: [['Reach out after an absence', 'A caring text, email or call script', '#messages/missed-today'], ['Find out what\'s getting in the way', 'Five questions for a caring conversation', '#tool/caring'], ['Celebrate improvement', 'A message families will want to read', '#messages/improved'], ['Help one scholar', 'Find the reason and build a matched plan', '#support'], ['Share tips with families', 'Handouts by age, English and Español', '#families']],
@@ -278,12 +279,14 @@
     soon.slice(0, 4).forEach((m) => week.push(`<div class="wk"><span><span class="kind k-${m.kind}">${KIND[m.kind]}</span> ${esc(m.t)}</span><span class="when">${nice(m.d)}</span></div>`));
     if (!week.length) week.push('<p class="muted">Nothing due in the next three weeks.</p>');
     const myLessons = LESSONS.filter((l) => l.roles.includes(r.k)), d = done();
+    const picked = !!store.get('s5_role_k', null);
     const opened = $$('#roleBody details[open]').map((x) => x.id);
     const openAttr = (id) => `id="${id}"${opened.includes(id) ? ' open' : ''}`;
     $('#roleBody').innerHTML = `
-      <div class="start"><div>
+      <section class="roles${picked ? '' : ' first'}" aria-labelledby="roleQ">${picked ? '<h2 id="roleQ">Your role</h2>' : '<h1 id="roleQ">Start by picking your role</h1><p class="lead">You\'ll see the jobs, tools and dates that fit your part in attendance.</p>'}
+        <div class="role-btns" role="group" aria-labelledby="roleQ">${ROLES.map((x) => `<button type="button" data-rolek="${x.k}" aria-pressed="${picked && x.k === role}">${ICON(...ROLE_ICON[x.k])}<b>${esc(x.name)}</b></button>`).join('')}</div></section>
+      ${picked ? `<div class="start"><div>
         <h1 id="homeTitle">What do you need to do?</h1>
-        <p class="who"><label for="rolePick">I'm a</label> <select id="rolePick">${ROLES.map((x) => `<option value="${x.k}"${x.k === role ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></p>
         <nav class="tasks" aria-label="Start here">${TASKS[r.k].map(([t, n, h]) => `<a href="${h}">${ICON.forLink(h)}<b>${esc(t)}</b><span>${esc(n)}</span></a>`).join('')}</nav>
         <button type="button" class="ask" data-opensearch>Something else? Search the playbook</button>
       </div>
@@ -295,7 +298,7 @@
           <p class="muted">In 2025-26, 40.6% of GRPS scholars were chronically absent, about 5,342. That is too many to reach one at a time, so Tier 1 comes first. <a href="#team/4">See every role by tier</a></p></div></details>
         <details class="drawer more" ${openAttr('hmKit')}><summary>Tools for my role</summary><div>${toolkit(r)}</div></details>
         <details class="drawer more" ${openAttr('hmLearn')}><summary>Short lessons (${myLessons.filter((l) => d.includes(l.id)).length} of ${myLessons.length} done)</summary><div>${lessonRows(myLessons)}<p style="margin-top:14px"><a href="https://grps-strive-for-5-pilot.netlify.app/" target="_blank" rel="noopener">Go deeper with Strive for 5 Professional Learning ↗</a></p></div></details>
-      </div>`;
+      </div>` : '<p class="or-search"><button type="button" class="ask" data-opensearch>Not sure? Search the whole playbook</button></p>'}`;
   }
 
   /* ---------- events ---------- */
@@ -305,7 +308,7 @@
     if (t.dataset.jump) { const el = document.getElementById(t.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 
-  document.addEventListener('change', (e) => { if (e.target.id !== 'rolePick') return; role = e.target.value; store.set('s5_role_k', role); kitTier = 1; renderHome(); $('#rolePick').focus(); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-rolek]'); if (!b) return; const first = !store.get('s5_role_k', null); role = b.dataset.rolek; store.set('s5_role_k', role); kitTier = 1; renderHome(); const n = $(`[data-rolek="${role}"]`); if (n) n.focus({ preventScroll: true }); if (first) window.scrollTo(0, 0); });
 
   window.ROLES = { home: renderHome, calendar: renderCalendar, lesson: renderLesson, lessons: renderLessonList, lessonData: LESSONS, moments: MOMENTS, list: ROLES };
 })();
