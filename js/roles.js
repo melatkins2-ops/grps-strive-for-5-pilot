@@ -61,41 +61,18 @@
     district: [['Help a school run its team meeting', 'Four steps with an agenda and timer', '#team/1'], ['See who does what at each tier', 'The GRPS escalation framework', '#team/4'], ['Find the right Synergy report', 'Daily or period, counts or names', '#ch/5/synergy'], ['Help a school strengthen Tier 1', 'Six practices that reach every scholar', '#team/2'], ['Read the Playbook', 'Seven chapters', '#ch/1']]
   };
 
-  /* ---------- toolkit by role and tier (ids from SYS resources) ---------- */
-  const KITS = {
-    principal: {
-      1: ['pl', 'selfAssess', 'seat', 'awYear', 'condBrief', 'pclSlides', 'recog', 'incent', 'welcome', 'burton', 'agendaCycle', 'teaming'],
-      2: ['u032', 'synPage', 'teamAssess', 'tiered', 'avi', 'evidence', 'lessonData'],
-      3: ['framework', 'successPlan', 'review', 'fssKssn', 'makingCase', 'lessonWork'] },
-    teacher: {
-      1: ['relmap', 'welcome', 'circles', 'q50', 'recog', 'cert', 'msgSame', 'msgTeen', 'exercises', 'sick', 'famPage', 'pl'],
-      2: ['caring', 'avi', 'tiered', 'playlist', 'ivLib', 'lessonRC'],
-      3: ['successPlan', 'review', 'ivLib', 'caring'] },
-    fss: {
-      1: ['msgBank', 'brochure', 'awFam', 'famPage', 'breakLetters', 'winter', 'sick', 'kinder', 'spring', 'pl'],
-      2: ['rootcause', 'caring', 'phone', 'tier2', 'over10', 'msgNear', 'successPlan', 'findhelp', 'two11'],
-      3: ['planCsv', 'review', 'ivLib', 'healthy', 'fssKssn', 'fss', 'lessonWork'] },
-    secretary: {
-      1: ['msgSame', 'phone', 'robo', 'synPage', 'synPdf', 'leader', 'breakLetters', 'msgBank'],
-      2: ['near', 'msgNear', 'tru', 'synMore', 'over10'],
-      3: ['review', 'planCsv', 'synPage'] },
-    kssn: {
-      1: ['makingCase', 'findhelp', 'two11', 'healthy', 'spring', 'exercises', 'awVideos', 'pl'],
-      2: ['u032', 'fssKssn', 'tiered', 'ivLib', 'evidence'],
-      3: ['fssKssn', 'findhelp', 'two11', 'successPlan', 'makingCase'] },
-    district: {
-      1: ['framework', 'strategic', 'misd', 'fifty', 'awYearDist', 'analytics', 'elearn', 'pl', 'customize'],
-      2: ['u032', 'analytics', 'awData', 'evidence', 'tiered'],
-      3: ['framework', 'fss', 'fssKssn', 'review', 'toolkit56', 'success43', 'strat16'] }
-  };
-  const TIER_NOTE = { 1: 'For every scholar: prevention, welcome, recognition and family messages.', 2: 'For scholars or groups at 10–19%: finding the reason and matching a support.', 3: 'For scholars at 20%+: individualized plans, reviews and partners.' };
-  let kitTier = 1;
-  function toolkit(r) {
-    const k = KITS[r.k]; if (!k || !window.SYS || !SYS.cards) return '';
-    const R = SYS.res(), n = (t) => k[t].filter((id) => R[id]).length;
-    return `<section class="role-kit" id="roleKit">
-      <div class="kit-tabs" role="tablist" aria-label="Tier">${[1, 2, 3].map((t) => `<button type="button" role="tab" class="kt kt${t}${kitTier === t ? ' on' : ''}" aria-selected="${kitTier === t}" data-kittier="${t}">Tier ${t} <span>${n(t)}</span></button>`).join('')}</div>
-      <p class="muted small kit-note">${esc(TIER_NOTE[kitTier])}</p>${SYS.cards(k[kitTier])}</section>`;
+  /* ---------- resources for each role (groups live in role-tools.js) ---------- */
+  const PLURAL = { principal: 'principals', teacher: 'teachers', fss: 'Family Support Specialists', secretary: 'secretaries', kssn: 'KSSN Coordinators', district: 'district staff' };
+  let openGroup = -1;
+  const resCount = (r) => { const R = SYS.res(); return new Set([...ROLEKIT.mine[r.k], ...ROLEKIT.groups[r.k].flatMap((g) => g[4])].filter((id) => R[id])).size; };
+  function roleResources(r) {
+    if (!window.ROLEKIT || !window.SYS || !SYS.cards) return '';
+    const R = SYS.res(), mine = ROLEKIT.mine[r.k], groups = ROLEKIT.groups[r.k].map((g) => [...g.slice(0, 4), g[4].filter((id) => R[id])]);
+    return `<section class="role-res" id="roleRes" aria-labelledby="rrT"><div class="spread"><h2 id="rrT">Resources for ${esc(PLURAL[r.k])}</h2><span class="muted">${resCount(r)} in all</span></div>
+      <h3 class="rr-sub">Made for your job. Use on screen or print.</h3>
+      <div class="mine">${mine.map((id) => { const x = TOOLS.list[id]; return `<a href="#tool/${id}">${ICON(...x.icon)}<b>${x.t}</b><span>${x.lead}</span></a>`; }).join('')}</div>
+      <h3 class="rr-sub">What are you working on?</h3>
+      <div class="rgs">${groups.map(([t, tier, ic, c, ids], i) => `<button type="button" class="rg rg-${c}" data-rg="${i}" aria-expanded="${openGroup === i}"${openGroup === i ? ' aria-controls="rgPanel"' : ''}>${ICON(ic, c)}<b>${esc(t)}</b><span>${tier} · ${ids.length} resources</span></button>${openGroup === i ? `<div class="rg-panel" id="rgPanel">${SYS.cards(ids)}</div>` : ''}`).join('')}</div></section>`;
   }
   const roleOf = (k) => ROLES.find((r) => r.k === k) || ROLES[0];
   let role = store.get('s5_role_k', 'principal');
@@ -287,28 +264,29 @@
         <div class="role-btns" role="group" aria-labelledby="roleQ">${ROLES.map((x) => `<button type="button" data-rolek="${x.k}" aria-pressed="${picked && x.k === role}">${ICON(...ROLE_ICON[x.k])}<b>${esc(x.name)}</b></button>`).join('')}</div></section>
       ${picked ? `<div class="start"><div>
         <h1 id="homeTitle">What do you need to do?</h1>
+        <p class="to-res"><button type="button" class="linkish" data-jump="roleRes">See all ${resCount(r)} resources for ${esc(PLURAL[r.k])} ↓</button></p>
         <nav class="tasks" aria-label="Start here">${TASKS[r.k].map(([t, n, h]) => `<a href="${h}">${ICON.forLink(h)}<b>${esc(t)}</b><span>${esc(n)}</span></a>`).join('')}</nav>
         <button type="button" class="ask" data-opensearch>Something else? Search the playbook</button>
       </div>
       <aside><img src="photos/scholars-learning.jpg" alt="GRPS scholars and a teacher working on a robotics project" width="900" height="450">
         <h2>Coming up</h2>${week.slice(0, 3).join('')}<p><a href="#calendar">See the calendar</a></p></aside></div>
+      ${roleResources(r)}
       <div class="home-more">
         <details class="drawer more" ${openAttr('hmPart')}><summary>My part at each tier</summary><div><p>${esc(r.lead)}</p>
           <div class="tier-row">${[['Tier 1 · Every scholar', r.t1], ['Tier 2 · Targeted', r.t2], ['Tier 3 · Intensive', r.t3]].map(([h, l], i) => `<section class="tier-box tb${i + 1}"><h3>${h}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
           <p class="muted">In 2025-26, 40.6% of GRPS scholars were chronically absent, about 5,342. That is too many to reach one at a time, so Tier 1 comes first. <a href="#team/4">See every role by tier</a></p></div></details>
-        <details class="drawer more" ${openAttr('hmKit')}><summary>Tools for my role</summary><div>${toolkit(r)}</div></details>
         <details class="drawer more" ${openAttr('hmLearn')}><summary>Short lessons (${myLessons.filter((l) => d.includes(l.id)).length} of ${myLessons.length} done)</summary><div>${lessonRows(myLessons)}<p style="margin-top:14px"><a href="https://grps-strive-for-5-pilot.netlify.app/" target="_blank" rel="noopener">Go deeper with Strive for 5 Professional Learning ↗</a></p></div></details>
       </div>` : '<p class="or-search"><button type="button" class="ask" data-opensearch>Not sure? Search the whole playbook</button></p>'}`;
   }
 
   /* ---------- events ---------- */
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-jump],[data-kittier]'); if (!t) return;
-    if (t.dataset.kittier) { kitTier = Number(t.dataset.kittier); const y = window.scrollY; renderHome(); window.scrollTo(0, y); const b = document.querySelector('[data-kittier="' + kitTier + '"]'); if (b) b.focus(); return; }
+    const t = e.target.closest('[data-jump],[data-rg]'); if (!t) return;
+    if (t.dataset.rg) { const i = Number(t.dataset.rg), top = t.getBoundingClientRect().top; openGroup = openGroup === i ? -1 : i; renderHome(); const n = $(`[data-rg="${i}"]`); if (n) { window.scrollBy(0, n.getBoundingClientRect().top - top); n.focus({ preventScroll: true }); } return; }
     if (t.dataset.jump) { const el = document.getElementById(t.dataset.jump); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-rolek]'); if (!b) return; const first = !store.get('s5_role_k', null); role = b.dataset.rolek; store.set('s5_role_k', role); kitTier = 1; renderHome(); const n = $(`[data-rolek="${role}"]`); if (n) n.focus({ preventScroll: true }); if (first) window.scrollTo(0, 0); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-rolek]'); if (!b) return; const first = !store.get('s5_role_k', null); role = b.dataset.rolek; store.set('s5_role_k', role); openGroup = -1; renderHome(); const n = $(`[data-rolek="${role}"]`); if (n) n.focus({ preventScroll: true }); if (first) window.scrollTo(0, 0); });
 
   window.ROLES = { home: renderHome, calendar: renderCalendar, lesson: renderLesson, lessons: renderLessonList, lessonData: LESSONS, moments: MOMENTS, list: ROLES };
 })();

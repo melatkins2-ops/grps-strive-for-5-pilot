@@ -20,9 +20,11 @@
     arrow: '<path d="M5 17V7h11l3 4v6z"/><circle cx="8.500" cy="17.500" r="1.800"/><circle cx="15.500" cy="17.500" r="1.800"/><path d="M5 11.500h14"/>',
     clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>',
     shield: '<path d="M12 4 5.500 6.500V12c0 4 2.700 6.600 6.500 8 3.800-1.400 6.500-4 6.500-8V6.500z"/>',
+    family: '<circle cx="7" cy="7" r="2.600"/><circle cx="17" cy="7" r="2.600"/><circle cx="12" cy="13" r="2"/><path d="M2.500 19v-3.500A3.500 3.500 0 0 1 6 12h1.500M21.500 19v-3.500A3.500 3.500 0 0 0 18 12h-1.500M8.500 20c0-2 1.500-3.200 3.500-3.200s3.500 1.200 3.500 3.200"/>',
     cal: '<path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V8M15.500 3.500V8"/>'
   };
   window.ICON = (name, color) => `<i class="ic ic-${color}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[name] || P.star}</svg></i>`;
+  document.querySelectorAll('[data-ico]').forEach((e) => { e.innerHTML = ICON(e.dataset.ico, 'nav'); });
   /* resource types: icon and color */
   const TYPE = { Script: ['chat', 'teal'], Letter: ['mail', 'orange'], Handout: ['home', 'gold'], Template: ['check', 'green'], Checklist: ['check', 'green'], Form: ['check', 'green'], Report: ['chart', 'gold'], Guide: ['book', 'blue'], Toolkit: ['layers', 'blue'], Tool: ['link', 'blue'], Website: ['link', 'blue'], Slides: ['play', 'orange'], Video: ['play', 'orange'], Training: ['play', 'orange'], Lesson: ['book', 'green'], Intervention: ['link', 'berry'] };
   window.ICON.type = (t) => { const x = TYPE[t] || ['book', 'blue']; return `<span class="res-ic">${ICON(...x)}</span><span class="res-type tx-${x[1]}">${t}</span>`; };
