@@ -159,5 +159,5 @@
   /* Blank fields print as short writing lines; filled ones keep the height of their text. */
   window.addEventListener('beforeprint', () => $$('#toolBox textarea, #toolBox select, #toolBox input[type=date]').forEach((t) => { t.classList.toggle('mt', !t.value); if (!t.value || (window.CSS && CSS.supports('field-sizing', 'content'))) t.style.height = ''; }));
   window.addEventListener('afterprint', () => $$('#toolBox textarea').forEach(grow));
-  window.TOOLS = { render, list: TOOLS };
+  window.TOOLS = { render, list: TOOLS, kit: { note, box, pick, step, say, SAFE, esc, val } };
 })();
