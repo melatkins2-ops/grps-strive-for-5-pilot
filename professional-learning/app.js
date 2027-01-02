@@ -104,8 +104,7 @@ function hand() {
   const total = m.reduce((a, x) => a + x.frac, 0) + teamFrac;
   const pct = Math.round(total / 6 * 100);
   const keys = m.map((x, i) => ({ n: i === 0 ? "F" : String(i), l: x.label, h: x.hash, s: x.done ? "done" : x.started ? "now" : "" })).concat([{ n: "T", l: "Team", h: t.done ? "plan" : "team", s: teamFrac >= 1 ? "done" : teamFrac > 0 ? "now" : "" }]);
-  return `<div class="handfill" style="--p:${pct}%" role="img" aria-label="Strive for less than Five hand, ${pct}% filled: ${m.filter(x => x.done).length} of 5 modules complete${teamFrac >= 1 ? ", attendance team and plan complete" : ""}"></div>
-  <ol class="handkey">${keys.map(k => `<li><a href="#${k.h}" class="${k.s}"><b>${k.n}</b>${esc(k.l)}</a></li>`).join("")}</ol>`;
+  return `<div class="handfill" style="--p:${pct}%" role="img" aria-label="Strive for less than Five hand, ${pct}% filled: ${m.filter(x => x.done).length} of 5 modules complete${teamFrac >= 1 ? ", attendance team and plan complete" : ""}"></div>`;
 }
 function allModules() { return modules().every(x => x.done); }
 
@@ -120,26 +119,25 @@ views.home = () => {
     { h: "foundation", t: "Foundation", s: "Positive Conditions for Learning, the GRPS Pathway for Change, and your building’s focus condition.", min: "20 min", mm: m[0] }
   ].concat(C.cases.map((k, i) => ({ h: "case-" + k.id, t: k.person + " · " + k.grade, s: C.causes[k.cause] + ". " + k.teaser, min: "30 min", mm: m[i + 1] })));
   return `
-  <section class="band"><div class="wrap hero">
+  <section class="band top1"><div class="wrap hero">
     <div>
       <p class="kicker">GRPS · Strive for less than Five</p>
       <h1>${allDone() ? "You’ve completed Strive for 5. Keep the tools close." : role ? (doneN ? "Welcome back. Your next step is ready." : "Let’s start with the foundation.") : "Learn to see what’s behind an absence, and what to do about it."}</h1>
       <p class="lead">${role ? `${doneN} of 5 modules done${st.t && st.t.done ? ", attendance team module done" : ""}${st.planDone ? " and your team plan saved" : ""}. Each case asks you to diagnose, respond, scale up and apply it to your own scholars.` : "Five modules built on GRPS’s Positive Conditions for Learning. Real decisions, honest feedback and tools you’ll use with your own team."}</p>
       <div class="cta">${role ? `<a class="btn" href="#${nx.hash}">${allDone() ? "View your completion record" : (nx.plan ? "Next: " + esc(nx.label) + " →" : (m.find(x => x.hash === nx.hash && x.started) ? "Continue: " : "Start: ") + esc(nx.label) + (nx.plan ? "" : " →"))}</a><a class="btn ghost" href="#kit">Open the Field Kit</a>` : `<a class="btn" href="#role">Choose your role to begin →</a>`}</div>
-      <div class="statline"><div class="stat"><b>5,342</b><span>GRPS scholars chronically absent, 2025–26 (40.7%)</span></div><div class="stat"><b>34.8%</b><span>after Semester 1 this year (35.0% at the same point last year)</span></div><div class="stat"><b>18 days</b><span>is 10% of a 180-day year</span></div></div><p class="muted" style="margin-top:8px"><a href="#data">See what our data says →</a></p>
     </div>
     <div class="handwrap">${hand()}<p class="muted" style="text-align:center;margin-top:8px">The fingers are the Foundation and four cases. The palm is your attendance team: it holds the work together.</p></div>
   </div></section>
-  ${(!role || route() === "role") ? roleBand() : ""}
-  <section class="band alt"><div class="wrap stack">
+  <section class="band quiet"><div class="wrap"><div class="statline"><div class="stat"><b>5,342</b><span>GRPS scholars chronically absent, 2025–26 (40.7%)</span></div><div class="stat"><b>34.8%</b><span>after Semester 1 this year (35.0% at the same point last year)</span></div><div class="stat"><b>18 days</b><span>is 10% of a 180-day year</span></div></div><p class="muted" style="margin-top:8px"><a href="#data">See what our data says →</a></p></div></section>
+  <section class="band"><div class="wrap stack">
     <div class="row" style="justify-content:space-between;align-items:flex-end"><h2>Your learning path</h2>${role ? `<span class="muted">Learning as: <strong>${esc(role.name)}</strong> · <button class="linkbtn" data-act="changeRole" style="padding:0;min-height:0;font-size:15px;text-decoration:underline">change</button></span>` : ""}</div>
-    <div class="path">${cards.map((c, i) => `<a class="step" href="#${c.h}"><span class="st ${c.mm.done ? "done" : c.mm.started ? "now" : "no"}">${c.mm.done ? "✓ Complete" : c.mm.started ? "In progress" : (i === 0 ? "Start here" : "Not started")} · ${c.min}</span><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p><div class="bar"><i style="width:${Math.round(c.mm.frac * 100)}%"></i></div></a>`).join("")}
+    <div class="path list">${cards.map((c, i) => `<a class="step" href="#${c.h}"><span class="st ${c.mm.done ? "done" : c.mm.started ? "now" : "no"}">${c.mm.done ? "✓ Complete" : c.mm.started ? "In progress" : (i === 0 ? "Start here" : "Not started")} · ${c.min}</span><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p><div class="bar"><i style="width:${Math.round(c.mm.frac * 100)}%"></i></div></a>`).join("")}
     ${(() => { const t = st.t || {}; const fr = (t.done ? 0.5 : (t.step || 0) / 6) + (st.planDone ? 0.5 : 0); return `<a class="step" href="#${t.done ? "plan" : "team"}"><span class="st ${fr >= 1 ? "done" : fr > 0 ? "now" : "no"}">${fr >= 1 ? "✓ Complete" : fr > 0 ? "In progress" : "Capstone"} · 55 min</span><h3>Your attendance team</h3><p>Why a team, who’s at the table, a practice monthly meeting on the GRPS agenda, then your team plan.</p><div class="bar"><i style="width:${Math.round(fr * 100)}%"></i></div></a>`; })()}</div>
   </div></section>
   ${hasRec ? `<section class="band"><div class="wrap row"><div class="grow stack"><h2>Your diagnostic record</h2><p class="muted">Your first answer on each case’s root cause. It shows which causes you read well and which to practice.</p><div class="grid4">${C.causes.map((c, i) => `<div class="tile ${rec[i].n && rec[i].right === rec[i].n ? "ok" : rec[i].n ? "warn" : ""}"><strong>${c}</strong><span>${rec[i].n ? rec[i].right + " of " + rec[i].n + " read correctly" : "No case yet"}</span></div>`).join("")}</div></div></div></section>` : ""}
-  <section class="band"><div class="wrap stack"><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="stack" style="gap:6px"><p class="kicker">Our theory of change</p><h2>The Effective Practice Pathway</h2></div><a class="linkbtn" href="#foundation" style="text-decoration:underline">How each module builds it</a></div>${tocHTML(false)}</div></section>
-  <section class="band dark"><div class="wrap split" style="align-items:center">
-    <div class="stack"><h2>Absence is a signal about conditions, not a verdict on families.</h2><p style="color:#d6dfeb">Scholars come more often when school is safe and healthy, when they belong, when the work is worth it, and when the adults around them are well enough to build relationships. This learning starts there.</p><div><a class="btn light" href="#foundation">${st.f.done ? "Revisit the Foundation" : "Start the Foundation"}</a></div></div>
+  <section class="band quiet"><div class="wrap"><details class="more"><summary><span><span class="kicker">Our theory of change</span><strong>The Effective Practice Pathway</strong></span></summary><div class="stack">${tocHTML(false)}<a class="linkbtn" href="#foundation" style="text-decoration:underline">How each module builds it</a></div></details></div></section>
+  <section class="band closing"><div class="wrap split" style="align-items:center">
+    <div class="stack"><h2>Absence is a signal about conditions, not a verdict on families.</h2><p >Scholars come more often when school is safe and healthy, when they belong, when the work is worth it, and when the adults around them are well enough to build relationships. This learning starts there.</p><div><a class="btn ghost" href="#foundation">${st.f.done ? "Revisit the Foundation" : "Start the Foundation"}</a></div></div>
     ${photo("assets/photo-playground.jpg", "GRPS scholars smiling together on a school playground")}
   </div></section>`;
 };
@@ -150,7 +148,7 @@ function roleBand() {
     <div class="roles">${Object.entries(C.roles).map(([k, r]) => `<button class="rolebtn" data-act="role" data-role="${k}" aria-pressed="${st.role === k}"><b>${esc(r.name)}</b><span>${esc(r.hint || (k === "leader" ? "Principal, assistant principal, dean" : "Classroom and specials teachers"))}</span></button>`).join("")}</div>
   </div></section>`;
 }
-views.role = () => views.home();
+views.role = () => roleBand();
 
 /* ---------- foundation ---------- */
 views.foundation = () => {
@@ -304,7 +302,7 @@ views.team = () => {
   } else {
     const tasks = teamTasks(t);
     body = `<div class="stack"><p class="kicker">3 · Run the meeting</p><h1>Practice a monthly attendance meeting, using the GRPS agenda.</h1><p class="muted" style="font-size:17px;max-width:820px">A sample K–5 building of 410 scholars. Work through each section. Your decisions become the action items, just like the template.</p></div>
-    <div class="card stack"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Action items</h2><span class="muted">Task · staff assigned · due date</span></div>${tasks.length ? `<div class="scroll"><table class="stack-t"><thead><tr><th>Task</th><th>Staff assigned</th><th>Due date</th></tr></thead><tbody>${tasks.map(k => `<tr><td data-l="Task"><strong>${esc(k[0])}</strong></td><td data-l="Staff">${esc(k[1])}</td><td data-l="Due">${esc(k[2])}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Empty for now. Decisions you make below land here.</p>`}</div>
+    <div class="card stack keep"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Action items</h2><span class="muted">Task · staff assigned · due date</span></div>${tasks.length ? `<div class="scroll"><table class="stack-t"><thead><tr><th>Task</th><th>Staff assigned</th><th>Due date</th></tr></thead><tbody>${tasks.map(k => `<tr><td data-l="Task"><strong>${esc(k[0])}</strong></td><td data-l="Staff">${esc(k[1])}</td><td data-l="Due">${esc(k[2])}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Empty for now. Decisions you make below land here.</p>`}</div>
     ${T.meeting.map(m => `<section class="card stack"><div class="row" style="gap:12px;align-items:baseline"><span class="agn">${m.n}</span><h3 style="flex:1 1 300px">${esc(m.t)}</h3></div><p>${esc(m.p)}</p>${m.ex ? `<p class="tile" style="font-style:italic">${esc(m.ex)}</p>` : ""}${m.data ? `<div class="bands">${T.bands.map(b => `<div class="${b[2]}"><b>${b[0]}</b>${b[1]}% of scholars</div>`).join("")}</div><p class="muted" style="font-size:14px">Sample data. Chronic absence is 30%, down from 32% last month. Kindergarten Mondays are up.</p>` : ""}${m.q ? quizBlock("t", "m" + m.n, m.q, t) : ""}${m.n === 8 ? `<div class="row"><button class="btn ghost small" data-act="agendacopy">Copy these notes</button><a class="btn ghost small" href="#kit-agenda">Open the agenda tool</a></div>` : ""}</section>`).join("")}`;
   }
   const meetDone = C.team.meeting.filter(m => m.q).every(m => t.a["m" + m.n] !== undefined);
@@ -367,22 +365,22 @@ views.data = () => {
   <div class="card stack" id="mybuilding"><h2>Your building</h2><p class="muted">Pick your school to compare Semester 1 this year with the same point last year, and with where last year ended. Bring it to your team’s data share-out.</p>
     <div class="fields"><div><label for="schoolpick">School</label><select id="schoolpick" data-act-change="school"><option value="">Choose your school…</option>${[["Elementary", "Elementary and K–8"], ["Middle", "Middle"], ["High", "High and middle/high"], ["Alternative", "Alternative"], ["Special Education", "Transition programs"]].map(([k, l]) => `<optgroup label="${l}">${D.schools.filter(x => x[1] === k).map(x => `<option value="${esc(x[0])}" ${sel === x[0] ? "selected" : ""}>${esc(x[0])}</option>`).join("")}</optgroup>`).join("")}</select></div></div>
     ${bld}</div>
-  <div class="card stack"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Chronic absence by grade, Semester 1</h2><div class="legend"><span><i style="background:var(--blue)"></i>2025–26</span><span><i style="background:var(--orange)"></i>2026–27</span><span><i class="tick"></i>2025–26, end of year</span></div></div>
+  <details class="more"><summary><strong>Chronic absence by grade</strong></summary><div class="card stack"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Chronic absence by grade, Semester 1</h2><div class="legend"><span><i style="background:var(--blue)"></i>2025–26</span><span><i style="background:var(--orange)"></i>2026–27</span><span><i class="tick"></i>2025–26, end of year</span></div></div>
     <div class="gbars">${D.grades.map((g, i) => `<div class="gcol"><div class="gpair"><i style="height:${D.gradeS1Last[i] / maxG * 100}%;background:var(--blue)" title="Semester 1, 2025–26: ${D.gradeS1Last[i]}%"><span>${Math.round(D.gradeS1Last[i])}</span></i><i style="height:${D.gradeS1[i] / maxG * 100}%;background:var(--orange)" title="Semester 1, 2026–27: ${D.gradeS1[i]}%"><span>${Math.round(D.gradeS1[i])}</span></i><em class="eoy" style="bottom:${D.gradeEnd[i] / maxG * 100}%" title="End of 2025–26: ${D.gradeEnd[i]}%"></em></div><b>${g}</b></div>`).join("")}</div>
     <p><strong>${upN} of 13 grades are higher than at this point last year.</strong> The biggest increases are ${gsay(ch[0])}, ${gsay(ch[1])} and ${gsay(ch[2])}. The biggest drops are ${gsay(ch[12])} and ${gsay(ch[11])}.</p>
     <p class="muted" style="font-size:14px">The dark marks show where each grade ended last June.</p></div>
-  <div class="grid2"><div class="card stack"><h2>Semester 1, five years</h2><p class="muted">Chronically absent after Semester 1, all grades.</p>
+  </details><details class="more"><summary><strong>Change over time</strong></summary><div class="grid2"><div class="card stack"><h2>Semester 1, five years</h2><p class="muted">Chronically absent after Semester 1, all grades.</p>
     <div class="mp3 years">${D.s1trend.map(([y, c, t], i) => `<div class="meter wide"><span>${y}</span><div><i class="${i === D.s1trend.length - 1 ? "o" : "n"}" style="width:${c / t * 100 / maxT * 100}%"></i></div><b>${f1(c / t * 100)}</b></div>`).join("")}</div>
     <p>The Semester 1 rate fell for two years and has held at about 35% since 2024–25. The year-end count kept falling: ${D.trend.map(x => x[1].toLocaleString("en-US")).join(", then ")}.</p></div>
   <div class="card stack"><h2>Semester 1 by grade level</h2><p class="muted">Three years at the same point.</p>
     <div class="mp3 two">${["K-5", "6-8", "9-12"].map(l => `<div class="mp3row"><span>Grades ${l.replace("-", "–")}</span>${[[D.levelS1Prev[l], "2024–25", "p"], [D.levelS1Last[l], "2025–26", "n"], [D.levelS1[l], "2026–27", "o"]].map(([a, y, c]) => `<div class="meter wide"><span>${y}</span><div><i class="${c}" style="width:${chronic(a)}%"></i></div><b>${f1(chronic(a))}</b></div>`).join("")}</div>`).join("")}</div>
     <p>Grades 9–12 are the highest, and up from last year. K–5 and 6–8 are slightly lower.</p></div></div>
-  <div class="stack" style="gap:4px;margin-top:8px"><h2>The gaps between groups</h2><p class="muted">From the end of 2025–26, the most recent full-year results by group.</p></div>
+  </details><details class="more"><summary><strong>The gaps between groups</strong></summary><div class="stack" style="gap:4px;margin-top:8px"><h2 class="vh">The gaps between groups</h2><p class="muted">From the end of 2025–26, the most recent full-year results by group.</p></div>
   <div class="grid2"><div class="card stack"><h2>Scholars experiencing homelessness</h2><p class="muted">Chronically absent, 2025–26 end of year, compared with all scholars at that level.</p>${D.homeless.map(h => pairRow(h[0] + " · experiencing homelessness", h[1], h[2], h[0] + " · all scholars")).join("")}<p>The gap is the widest of any group. It points to access: transportation, records and basic needs. <a href="#case-destiny">Case 3 · Destiny</a></p></div>
   <div class="card stack"><h2>Scholars with a suspension</h2><p class="muted">Chronically absent among scholars with 1 or more suspensions, 2025–26 end of year.</p>${D.suspended.map(h => pairRow(h[0] + " · 1+ suspension", h[1], h[2], h[0] + " · all scholars")).join("")}<p>Suspension days count as absences, and removal can make school harder to come back to. <a href="#case-marcus">Case 2 · Marcus</a></p></div></div>
   <div class="grid2"><div class="card stack"><h2>By group</h2><p class="muted">Chronically absent, K–12, 2025–26 end of year.</p>${[[0, 1], [2, 3], [4, 5]].map(([a, b]) => pairRow(D.groups[a][0], D.groups[a][1], D.groups[b][1], D.groups[b][0])).join("")}<p class="muted" style="font-size:14px">English learners are less likely to be chronically absent overall, but the gap reverses in high school, where 57.9% of English learners were chronically absent.</p></div>
   <div class="card stack"><h2>By race and ethnicity</h2><p class="muted">Chronically absent, K–12, 2025–26 end of year.</p>${D.race.map(r => `<div class="meter wide"><span>${esc(r[0])}</span><div><i class="${r[1] > 40.7 ? "r" : "n"}" style="width:${r[1]}%"></i></div><b>${r[1].toFixed(1)}%</b></div>`).join("")}<p>These gaps are a signal about conditions and access, not about families’ values. Use them to ask which conditions your building has built for some scholars but not others.</p></div></div>
-  <p class="muted" style="font-size:14px">Sources: Semester 1, 2026–27: Synergy chronic absence report (${esc(D.asOf)}), totaled by grade and school. Earlier semesters, marking periods and year ends: GRPS DATT and SATT reports from Synergy. Groups: GRPS Scholar Attendance Data, End of Year 2025–26 (August 2026). Totals only. No scholar names or records are in this site.</p>
+  </details><p class="muted" style="font-size:14px;margin-top:20px">Sources: Semester 1, 2026–27: Synergy chronic absence report (${esc(D.asOf)}), totaled by grade and school. Earlier semesters, marking periods and year ends: GRPS DATT and SATT reports from Synergy. Groups: GRPS Scholar Attendance Data, End of Year 2025–26 (August 2026). Totals only. No scholar names or records are in this site.</p>
   </div></section>`;
 };
 
@@ -399,7 +397,7 @@ const KIT = [
   ["kit-library", "GRPS resource library", "The Playbook, tier tools, Synergy and team routines in one place."]
 ];
 function kitShell(cur, inner) {
-  return `<section class="band" style="padding-bottom:12px"><div class="wrap stack"><p class="kicker">Field Kit</p><h1>${cur ? esc(KIT.find(x => x[0] === cur)[1]) : "Tools for the work, not just the course"}</h1>${cur ? "" : `<p class="muted" style="font-size:17px;max-width:760px">Everything here saves on this device only. Use scholar ID numbers or initials, never full names.</p>`}<nav class="kitnav noprint" aria-label="Field Kit tools"><a href="#kit" ${!cur ? 'aria-current="page"' : ""}>All tools</a>${KIT.map(t => `<a href="#${t[0]}" ${cur === t[0] ? 'aria-current="page"' : ""}>${esc(t[1])}</a>`).join("")}</nav></div></section><section class="band" style="padding-top:12px"><div class="wrap stack">${inner}</div></section>`;
+  return `<section class="band" style="padding-bottom:12px"><div class="wrap stack"><p class="kicker">Field Kit</p><h1>${cur ? esc(KIT.find(x => x[0] === cur)[1]) : "Tools for the work, not just the course"}</h1>${cur ? "" : `<p class="muted" style="font-size:17px;max-width:760px">Everything here saves on this device only. Use scholar ID numbers or initials, never full names.</p>`}${cur ? `<a class="backlink noprint" href="#kit">← All tools</a>` : ""}</div></section><section class="band" style="padding-top:12px"><div class="wrap stack">${inner}</div></section>`;
 }
 views.kit = () => kitShell(null, `<div class="res">${KIT.map(t => `<a href="#${t[0]}"><strong style="font-size:18px">${esc(t[1])}</strong><span>${esc(t[2])}</span></a>`).join("")}</div><div class="split" style="margin-top:10px">${photo("assets/photo-classroom.jpg", "A GRPS kindergartner coloring at a classroom table")}<div class="card stack"><h2>Where these tools come from</h2><p>Each tool turns a move from the cases into something your team can do this week. They follow the GRPS Attendance Resources and Attendance Works practices your team already uses.</p><a class="btn ghost" href="#kit-library">See the GRPS resource library</a></div></div>`);
 
@@ -517,6 +515,33 @@ views.record = () => {
 
 views.sources = () => `<section class="band"><div class="wrap stack"><p class="kicker">About this learning</p><h1>Sources and notes</h1><div class="card stack"><p>Built from the GRPS Attendance Resources hub, the GRPS Positive Conditions for Learning deck, the Pathway for Change and Attendance Works tools, with research cited below. Case scholars, rows and projections are realistic samples for practice, not real scholars.</p><p>Progress, plans and Field Kit entries save in this browser only. Clearing your browser data or switching devices starts fresh. Never enter full scholar names.</p><div class="row"><button class="btn ghost" data-act="reset">Reset all my progress</button></div></div><div class="card"><h3>Research and guidance</h3><ul>${C.sources.map(s => `<li style="margin:6px 0"><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")}</ul></div></div></section>`;
 
+/* ---------- one part at a time ----------
+   Long steps show one part per screen. Nothing is removed: Continue and Back move through the parts. */
+let part = 0;
+function paginate() {
+  const w = main.querySelector(".modbody .wrap"); if (!w) return;
+  const pg = w.querySelector(":scope > .pager");
+  const kids = [...w.children].filter(x => x !== pg && !x.classList.contains("keep"));
+  const light = x => !x.matches(".choices") && !x.querySelector("h1,h2,h3,.choices,table,input,textarea,.ynq,.stack>.q");
+  const groups = []; let hold = [];
+  kids.forEach((x, i) => {
+    hold.push(x);
+    if ((i === 0 && x.querySelector("h1") && kids.length > 1) || (light(x) && i < kids.length - 1)) return;
+    if (light(x) && groups.length && hold.length === 1) groups[groups.length - 1].push(x); else groups.push(hold);
+    hold = [];
+  });
+  if (hold.length) { if (groups.length && hold.every(light)) groups[groups.length - 1].push(...hold); else groups.push(hold); }
+  if (groups.length < 2) return;
+  part = Math.min(part, groups.length - 1);
+  groups.forEach((g, i) => g.forEach(x => { x.hidden = i !== part; }));
+  const open = groups[part].some(x => [x, ...x.querySelectorAll("*")].some(y => (y.matches(".choices") && !y.querySelector(".picked,.right")) || (y.matches(".yn") && !y.querySelector("[aria-pressed=true]"))));
+  const last = part === groups.length - 1;
+  const note = `<span class="saved">${part + 1} of ${groups.length}${open && !last ? " · Answer to continue" : ""}</span>`;
+  if (!last) pg.innerHTML = `<button class="linkbtn" data-act="${part ? "pprev" : pg.querySelector(".linkbtn").dataset.act}" ${part || !pg.querySelector(".linkbtn").disabled ? "" : "disabled"}>← Back</button>${note}<button class="btn" data-act="pnext" ${open ? "disabled" : ""}>Continue</button>`;
+  else { const b = pg.querySelector(".linkbtn"); b.dataset.act = "pprev"; b.disabled = false; }
+}
+function goPart(n) { part = n; render(true); window.scrollTo(0, 0); const h = main.querySelector(".modbody .wrap > :not([hidden])"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+
 /* ---------- router ---------- */
 function route() { const h = (location.hash || "#home").slice(1); return h || "home"; }
 function render(keepScroll) {
@@ -525,7 +550,11 @@ function render(keepScroll) {
   if (r.startsWith("case-")) { const k = C.cases.find(x => "case-" + x.id === r); html = k ? caseView(k) : views.home(); }
   else html = (views[r] || views.home)();
   const y = window.scrollY;
+  const openD = keepScroll ? [...main.querySelectorAll("details")].map(x => x.open) : [];
   main.innerHTML = html;
+  if (keepScroll) main.querySelectorAll("details").forEach((x, i) => { if (openD[i]) x.open = true; });
+  if (!keepScroll) part = 0;
+  paginate();
   document.querySelectorAll(".nav a").forEach(a => { const t = a.getAttribute("href").slice(1); a.setAttribute("aria-current", (r === t || (t === "learn" && (r.startsWith("case-") || r === "foundation")) || (t === "kit" && r.startsWith("kit")) || (t === "team" && r === "plan")) ? "page" : "false"); });
   const rc = document.getElementById("roleChip"); rc.textContent = st.role ? C.roles[st.role].short : "Choose role";
   const titles = { data: "Our data", team: "Attendance team", home: "Home", foundation: "Foundation", kit: "Field Kit", plan: "Team Plan", record: "Completion record", sources: "Sources" };
@@ -551,6 +580,8 @@ const act = {
     const i = +d.i; store.a[d.key] = i; if (store.first && store.first[d.key] === undefined) store.first[d.key] = i;
     save(); render(true);
   },
+  pnext() { goPart(part + 1); },
+  pprev() { goPart(part - 1); },
   fgo(d) { st.f.step = +d.i; save(); render(false); },
   fback() { if (st.f.step > 0) { st.f.step--; save(); render(false); } },
   fnext() { const f = st.f; if (f.step < 4) { f.step++; f.max = Math.max(f.max || 0, f.step); save(); render(false); } else { if (!f.done) { f.done = true; f.doneAt = today(); } save(); toast("Foundation complete"); location.hash = "case-" + C.cases[0].id; } },
