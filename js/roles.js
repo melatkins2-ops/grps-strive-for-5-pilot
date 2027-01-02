@@ -274,8 +274,8 @@
       <div class="home-more">
         <details class="drawer more" ${openAttr('hmPart')}><summary>My part at each tier</summary><div><p>${esc(r.lead)}</p>
           <div class="tier-row">${[['Tier 1 · Every scholar', r.t1], ['Tier 2 · Targeted', r.t2], ['Tier 3 · Intensive', r.t3]].map(([h, l], i) => `<section class="tier-box tb${i + 1}"><h3>${h}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
-          <p class="muted">In 2025-26, 40.6% of GRPS scholars were chronically absent, about 5,342. That is too many to reach one at a time, so Tier 1 comes first. <a href="#team/4">See every role by tier</a></p></div></details>
-        <details class="drawer more" ${openAttr('hmLearn')}><summary>Short lessons (${myLessons.filter((l) => d.includes(l.id)).length} of ${myLessons.length} done)</summary><div>${lessonRows(myLessons)}<p style="margin-top:14px"><a href="https://grps-strive-for-5-pilot.netlify.app/" target="_blank" rel="noopener">Go deeper with Strive for 5 Professional Learning ↗</a></p></div></details>
+          <p class="muted">After Semester 1 this year, 34.8% of GRPS scholars are chronically absent, about 4,590. Last year ended at 40.7%. That is too many to reach one at a time, so Tier 1 comes first. <a href="#team/4">See every role by tier</a></p></div></details>
+        <details class="drawer more" ${openAttr('hmLearn')}><summary>Short lessons (${myLessons.filter((l) => d.includes(l.id)).length} of ${myLessons.length} done)</summary><div>${lessonRows(myLessons)}<p style="margin-top:14px"><a href="https://melatkins2-ops.github.io/grps-strive-for-5-pilot/professional-learning/" target="_blank" rel="noopener">Go deeper with Strive for 5 Professional Learning ↗</a></p></div></details>
       </div>` : '<p class="or-search"><button type="button" class="ask" data-opensearch>Not sure? Search the whole playbook</button></p>'}`;
   }
 

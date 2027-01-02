@@ -15,6 +15,13 @@ The GRPS Attendance Playbook made interactive and easier to use. It's a static s
 | **Resources** | The family message bank (texts, emails and call scripts for each attendance moment, English and Spanish, with copy buttons), the intervention library (17 needs by root cause, with steps, owner and signs it's working), the seven Playbook chapters, the Synergy attendance report guide (filtered by daily or period schools, tagged counts-only vs. lists scholars), nine short lessons by role (with a check-yourself question), the resource search, and scripts and handouts. |
 | **Families** | "Should my child go to school today?", why every day counts, tips and where to get help, in English and Spanish. |
 
+## Strive for 5 Professional Learning
+**Live:** https://melatkins2-ops.github.io/grps-strive-for-5-pilot/professional-learning/
+
+The course is in `professional-learning/`: the Foundation, four practice cases, the attendance team module, the Field Kit and the Our data page.
+
+**To update the data after each checkpoint:** change `professional-learning/data.js`, then the checkpoint wording in `views.data` and the home page rate in `professional-learning/app.js`, then the `?v=` tag in `professional-learning/index.html`. Use totals by grade and school only. Never add a file that lists scholars. Compare the same checkpoint year to year (Semester 1 with Semester 1).
+
 ## Absence levels
 - **Tiers** follow the GRPS Attendance Support & Escalation Framework (April 2026): Tier 1 is 0–9%, Tier 2 is 10–19% and Tier 3 is 20% or more.
 - **Category names** follow the Playbook: Satisfactory (under 5%), At risk (5–9.9%), Moderate chronic (10–19.9%) and Severe chronic (20% or more).
