@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { readdirSync } from 'node:fs';
 
 const BASE = process.env.SITE_URL || 'http://localhost:8000/';
-const pages = readdirSync('.').filter(f => f.endsWith('.html') && !/[()]/.test(f)).sort();
+const pages = readdirSync('.').filter(f => f.endsWith('.html') && !/[()]/.test(f)).sort().concat('professional-learning/', 'professional-learning/#data');
 const widths = [1366, 390];
 const problems = [];
 

@@ -30,7 +30,7 @@
     ['Attendance plan', 'Printable one-page plan', '#tool/plan'],
     ['Attendance Team meeting agenda', 'Printable agenda in cycle order', '#tool/agenda'],
     ['Families', 'Tips and handouts for families by age', '#families'],
-    ['Strive for 5 Professional Learning', 'GRPS course: Positive Conditions for Learning, practice cases, field kit, team plan · opens in a new tab', 'https://grps-strive-for-5-pilot.netlify.app/']
+    ['Strive for 5 Professional Learning', 'GRPS course: Positive Conditions for Learning, practice cases, field kit, team plan · opens in a new tab', 'https://melatkins2-ops.github.io/grps-strive-for-5-pilot/professional-learning/']
   ];
 
   let IDX = null;
